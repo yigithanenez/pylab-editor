@@ -536,6 +536,44 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
 .rep-fld input{width:100%}
 .rep-foot{padding:10px 14px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:6px}
 
+/* ====================== 6. Remote Access (☁️ Uzak Erişim) ====================== */
+.act-badge.ok{background:#16a34a;color:#fff;min-width:12px;height:12px;font-size:8px;padding:0;right:7px;bottom:7px}
+.rm-sec-banner{margin:7px 9px 6px;padding:6px 8px;border:1px solid color-mix(in srgb,var(--ok) 40%,var(--border));border-radius:5px;background:var(--ok-soft);color:var(--ok);font-size:11px;font-weight:700;line-height:1.35;flex:none}
+.rm-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border);flex:none;background:color-mix(in srgb,var(--wb-text) 3%,transparent)}
+.rm-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:700;padding:7px 4px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-tab:hover{color:var(--text);background:var(--wb-hover)}
+.rm-tab.on{color:var(--text);border-bottom-color:var(--accent);background:var(--wb-side)}
+.rm-pane{flex:1;min-height:0;overflow:auto;padding:8px 9px 12px;display:flex;flex-direction:column;gap:7px}
+.rm-fld{display:flex;flex-direction:column;gap:3px}
+.rm-lbl{font-size:11px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:4px}
+.rm-row{display:flex;gap:4px;align-items:center}
+.rm-grid2{display:grid;grid-template-columns:1fr 68px;gap:5px}
+.rm-btn-row{display:flex;flex-wrap:wrap;gap:5px}
+.rm-btn-row .btn{flex:1;justify-content:center}
+.rm-help-box{padding:7px 8px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:5px;background:color-mix(in srgb,var(--code-bg) 70%,var(--wb-side));font-size:11px;line-height:1.45;color:var(--text)}
+.rm-help-box ol{margin:4px 0 0;padding-left:16px}
+.rm-warn-box{padding:7px 8px;border:1px solid color-mix(in srgb,var(--tk-hint) 55%,var(--border));border-left:3px solid var(--tk-hint);border-radius:5px;background:var(--tip-soft);color:var(--text);font-size:11px;line-height:1.4}
+.rm-err-box{padding:7px 8px;border:1px solid color-mix(in srgb,var(--bad) 55%,var(--border));border-left:3px solid var(--bad);border-radius:5px;background:var(--bad-soft);color:var(--bad);font-size:11px;line-height:1.4}
+.rm-ok-box{padding:6px 8px;border:1px solid color-mix(in srgb,var(--ok) 45%,var(--border));border-left:3px solid var(--ok);border-radius:5px;background:var(--ok-soft);color:var(--ok);font-size:11px;font-weight:600;line-height:1.4}
+.rm-note{font-size:11px;color:var(--muted);line-height:1.4;margin:0}
+.rm-status-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--border);background:var(--wb-input);color:var(--muted);white-space:nowrap}
+.rm-status-pill.on{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.rm-repo-bar{display:flex;flex-direction:column;gap:5px;padding:6px 7px;border:1px solid var(--border);border-radius:5px;background:color-mix(in srgb,var(--code-bg) 55%,var(--wb-side))}
+.rm-conn-info{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-toolbar{display:flex;flex-wrap:wrap;gap:4px}
+.rm-tree{display:flex;flex-direction:column;gap:1px;border:1px solid var(--border);border-radius:5px;background:color-mix(in srgb,var(--code-bg) 50%,transparent);padding:3px;min-height:60px}
+.rm-item{display:flex;align-items:center;gap:5px;width:100%;border:0;background:transparent;color:var(--text);font-family:var(--mono);font-size:11.5px;padding:4px 6px;border-radius:4px;cursor:pointer;text-align:left;white-space:nowrap;overflow:hidden}
+.rm-item:hover{background:var(--wb-hover)}
+.rm-item.hl{color:var(--accent);font-weight:700}
+.rm-item .rm-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rm-item .rm-ext{font-size:9.5px;font-weight:800;padding:0 4px;border-radius:3px;border:1px solid currentColor;opacity:.75;flex:none}
+.rm-item .rm-sz{font-size:10px;color:var(--muted);flex:none}
+.rm-ta{width:100%;min-height:68px;resize:vertical;font-family:var(--mono);font-size:11px;background:var(--wb-input);color:var(--text);border:1px solid var(--border);border-radius:4px;padding:5px 7px;outline:none}
+.rm-ta:focus{border-color:var(--accent)}
+.rm-path{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 5px;background:var(--code-bg);border:1px solid var(--border);border-radius:4px}
+.st-remote{background:rgba(255,255,255,.14)!important;font-weight:700;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.bridge-code{margin:0;padding:10px 12px;border-radius:6px;border:1px solid var(--border);background:var(--code-bg);color:var(--code-text);font-family:var(--mono);font-size:12.5px;line-height:1.55;overflow:auto;user-select:all}
+
 @media (max-width:900px){
   .titlebar{grid-template-columns:auto 1fr auto}
   .tb-sub{display:none}
@@ -590,6 +628,9 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <button type="button" class="act-btn" data-act="templates" title="Hazır Lab Şablonları & Kod Parçacıkları" aria-label="Şablonlar ve Kod Parçacıkları">🧩</button>
     <button type="button" class="act-btn" data-act="security" title="Kod Kalitesi & Güvenlik Analizi" aria-label="Kod Kalitesi ve Güvenlik Analizi">
       🛡️<span class="act-badge" id="actSecBadge" hidden>0</span>
+    </button>
+    <button type="button" class="act-btn" data-act="remote" title="Uzak Erişim (GitHub, Bulut Linki, SSH/FTP)" aria-label="Uzak Erişim">
+      ☁️<span class="act-badge ok" id="actRemoteBadge" hidden>●</span>
     </button>
     <span class="act-spacer"></span>
     <button type="button" class="act-btn" id="welcomeActBtn" title="Hoş Geldiniz Ekranı" aria-label="Hoş Geldiniz Ekranı">👋</button>
@@ -654,6 +695,149 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
         </div>
       </div>
       <div class="sb-scroll" id="sbSecList"></div>
+    </div>
+
+    <!-- View 5: Remote Access (GitHub, Cloud Links, SSH/FTP) -->
+    <div class="sb-view" data-sb="remote" hidden>
+      <div class="sb-head">
+        <span class="sb-title">Uzak Erişim &amp; Yönetim</span>
+        <div class="sb-tools">
+          <button type="button" class="icon-btn" id="rmBridgeHelpBtn" title="Köprü Kurulumu">📖</button>
+          <button type="button" class="icon-btn" id="rmDisconnectAllBtn" title="Tüm Uzak Bağlantıları Kes &amp; Temizle">🔌</button>
+        </div>
+      </div>
+      <div class="rm-sec-banner" id="rmSecBanner">🔒 Kimlik bilgileri tarayıcıda kalıcı saklanmaz; sekme kapanınca silinir.</div>
+      <div class="rm-tabs" role="tablist" aria-label="Uzak erişim kaynakları">
+        <button type="button" class="rm-tab on" role="tab" data-rtab="github" aria-selected="true">🐙 GitHub</button>
+        <button type="button" class="rm-tab" role="tab" data-rtab="cloud" aria-selected="false">🔗 Bulut Linki</button>
+        <button type="button" class="rm-tab" role="tab" data-rtab="ssh" aria-selected="false">🖥️ SSH / FTP</button>
+      </div>
+
+      <!-- Sub-tab A: GitHub -->
+      <div class="rm-pane" data-rpane="github">
+        <div class="rm-fld">
+          <label class="rm-lbl" for="ghRepo">Repo (sahip/repo)</label>
+          <input type="text" class="wb-inp" id="ghRepo" placeholder="yigithanenez/pylab-editor" autocomplete="off">
+        </div>
+        <div class="rm-fld">
+          <label class="rm-lbl" for="ghBranch">Dal / Branch <span style="font-weight:400">(isteğe bağlı)</span></label>
+          <input type="text" class="wb-inp" id="ghBranch" placeholder="Varsayılan dal (otomatik)" autocomplete="off">
+        </div>
+        <div class="rm-fld">
+          <label class="rm-lbl" for="ghToken">
+            <span>GitHub Token (PAT)</span>
+            <button type="button" class="icon-btn" id="ghPatHelpBtn" title="Fine-Grained PAT nasıl oluşturulur?" style="width:20px;height:20px;font-size:11px;border:1px solid var(--border);border-radius:999px">?</button>
+          </label>
+          <input type="password" class="wb-inp" id="ghToken" placeholder="Özel repo / Push için isteğe bağlı" autocomplete="off">
+        </div>
+        <div class="rm-help-box" id="ghPatHelp" hidden>
+          <b>Fine-Grained PAT (En Az Yetki):</b>
+          <ol>
+            <li>GitHub → Settings → Developer settings → <b>Fine-grained tokens</b>.</li>
+            <li><b>Repository access</b>: yalnızca çalışacağınız repoyu seçin.</li>
+            <li><b>Permissions → Contents</b>: yalnızca okuma için <i>Read-only</i>, Commit/Push için <i>Read and write</i>.</li>
+          </ol>
+          <div style="margin-top:4px;color:var(--muted)">Token yalnızca bu sekmenin belleğinde tutulur; <code>localStorage</code>’a asla yazılmaz.</div>
+        </div>
+        <div class="rm-btn-row">
+          <button type="button" class="btn run sm" id="ghConnectBtn">🔗 Bağlan &amp; Listele</button>
+          <button type="button" class="btn stop sm" id="ghDisconnectBtn" hidden>Bağlantıyı Kes &amp; Temizle</button>
+        </div>
+        <div id="ghStatus"></div>
+        <div class="rm-repo-bar" id="ghToolbar" hidden>
+          <div class="rm-conn-info" id="ghConnInfo"></div>
+          <div class="rm-toolbar">
+            <button type="button" class="btn sm" id="ghPushBtn" title="Aktif GitHub dosyasını Commit & Push yap (Ctrl+Alt+S)">⬆️ Commit &amp; Push</button>
+            <button type="button" class="btn sm" id="ghNewFileBtn" title="Repo içine yeni dosya oluştur">➕ Yeni</button>
+            <button type="button" class="btn sm" id="ghRefreshBtn" title="Dosya ağacını yenile (Pull)">🔄 Yenile</button>
+          </div>
+          <input type="search" class="wb-inp" id="ghFilter" placeholder="Dosya filtrele (.py, .md...)">
+        </div>
+        <div class="rm-tree" id="ghTree" hidden></div>
+      </div>
+
+      <!-- Sub-tab B: Cloud Link -->
+      <div class="rm-pane" data-rpane="cloud" hidden>
+        <div class="rm-fld">
+          <label class="rm-lbl" for="cloudUrl">Herkese Açık Paylaşım Linki</label>
+          <input type="url" class="wb-inp" id="cloudUrl" placeholder="GitHub, Gist, Google Drive veya OneDrive linki..." autocomplete="off">
+        </div>
+        <div class="rm-btn-row">
+          <button type="button" class="btn run sm" id="cloudFetchBtn">☁️ Dosyayı Getir</button>
+        </div>
+        <p class="rm-note">Desteklenenler: <b>GitHub</b> (<code>blob</code> otomatik <code>raw</code> olur), <b>GitHub Gist</b>, <b>Google Drive</b> (<code>/file/d/...</code> veya <code>?id=...</code>), <b>OneDrive</b> ve doğrudan metin linkleri.</p>
+        <div id="cloudMsg"></div>
+      </div>
+
+      <!-- Sub-tab C: SSH / FTP -->
+      <div class="rm-pane" data-rpane="ssh" hidden>
+        <div class="rm-fld">
+          <label class="rm-lbl" for="rmBridgeUrl">
+            <span>Köprü Adresi</span>
+            <span class="rm-status-pill" id="rmBridgeStatus">⚪ Köprü Çevrimdışı</span>
+          </label>
+          <div class="rm-row">
+            <input type="text" class="wb-inp" id="rmBridgeUrl" value="http://localhost:8787" autocomplete="off">
+            <button type="button" class="icon-btn" id="rmBridgeCheckBtn" title="Köprü durumunu kontrol et">🔄</button>
+          </div>
+          <div class="rm-btn-row" style="margin-top:2px">
+            <button type="button" class="btn sm" id="rmBridgeSetupBtn">📖 Köprü Kurulumu</button>
+          </div>
+        </div>
+        <div class="rm-warn-box" id="rmHttpWarn" hidden>⚠️ Şifresiz HTTP köprüsü tespit edildi; canlı ortamda HTTPS kullanın.</div>
+        <div class="rm-fld">
+          <label class="rm-lbl" for="sshProto">Protokol</label>
+          <select class="pop-sel" id="sshProto" style="padding:4px 7px;font-size:12px">
+            <option value="sftp">SFTP (SSH)</option>
+            <option value="ftp">FTP / FTPS</option>
+          </select>
+        </div>
+        <label id="sshSecureWrap" hidden style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)">
+          <input type="checkbox" id="sshSecure"> FTPS (TLS şifreli bağlantı) kullan
+        </label>
+        <div class="rm-grid2">
+          <div class="rm-fld">
+            <label class="rm-lbl" for="sshHost">Sunucu (Host)</label>
+            <input type="text" class="wb-inp" id="sshHost" placeholder="192.168.1.10" autocomplete="off">
+          </div>
+          <div class="rm-fld">
+            <label class="rm-lbl" for="sshPort">Port</label>
+            <input type="number" class="wb-inp" id="sshPort" value="22" min="1" max="65535">
+          </div>
+        </div>
+        <div class="rm-fld">
+          <label class="rm-lbl" for="sshUser">Kullanıcı Adı</label>
+          <input type="text" class="wb-inp" id="sshUser" placeholder="ogrenci" autocomplete="off">
+        </div>
+        <div class="rm-fld">
+          <label class="rm-lbl" for="sshPass">Parola <span id="sshPassHint" style="font-weight:400">(veya anahtar parolası)</span></label>
+          <input type="password" class="wb-inp" id="sshPass" placeholder="••••••••" autocomplete="off">
+        </div>
+        <div id="sshKeySection" class="rm-fld">
+          <button type="button" class="btn ghost sm" id="sshKeyToggle" style="justify-content:flex-start;padding-left:2px">▸ SSH Özel Anahtar (İsteğe Bağlı)</button>
+          <div id="sshKeyWrap" hidden>
+            <textarea class="rm-ta" id="sshKey" placeholder="-----BEGIN OPENSSH PRIVATE KEY-----"></textarea>
+          </div>
+        </div>
+        <div class="rm-fld">
+          <label class="rm-lbl" for="sshStartDir">Başlangıç Dizini</label>
+          <input type="text" class="wb-inp" id="sshStartDir" value="/" autocomplete="off">
+        </div>
+        <div class="rm-btn-row">
+          <button type="button" class="btn run sm" id="sshConnectBtn">🔌 Bağlan</button>
+          <button type="button" class="btn stop sm" id="sshDisconnectBtn" disabled>Bağlantıyı Kes</button>
+        </div>
+        <div id="sshStatus"></div>
+        <div id="sshExplorer" hidden style="display:flex;flex-direction:column;gap:5px">
+          <div class="rm-path" id="sshCurPath">/</div>
+          <div class="rm-toolbar">
+            <button type="button" class="btn sm" id="sshUpBtn" title="Üst dizine çık">⬆️ ..</button>
+            <button type="button" class="btn sm" id="sshListRefreshBtn" title="Dizini yenile">🔄</button>
+            <button type="button" class="btn sm" id="sshSaveBtn" title="Aktif dosyayı sunucuya kaydet (Ctrl+Alt+S)">⬆️ Sunucuya Kaydet</button>
+          </div>
+          <div class="rm-tree" id="sshFileList"></div>
+        </div>
+      </div>
     </div>
   </aside>
 
@@ -745,6 +929,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <button type="button" class="st-item" id="stSec" title="Güvenlik ve Kod Analizi panelini aç">✖ 0 &nbsp;⚠ 0</button>
     <button type="button" class="st-item st-err" id="edStErr" hidden></button>
     <button type="button" class="st-item" id="stLayout" title="Panel yerleşimini değiştir">⬒ Alt Panel</button>
+    <button type="button" class="st-item st-remote" id="stRemote" hidden title="Uzak Erişim panelini aç"></button>
   </div>
   <div class="st-grp">
     <span class="st-item" id="edStPos">Satır 1, Sütun 1</span>
@@ -832,6 +1017,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
       <div class="key-row"><span>Çok Satırlı Girinti</span><kbd>Tab / Shift+Tab</kbd></div>
       <div class="key-row"><span>Kenar Çubuğunu Aç/Kapat</span><kbd>Ctrl+B</kbd></div>
       <div class="key-row"><span>Kaydet (Durum İşareti)</span><kbd>Ctrl+S</kbd></div>
+      <div class="key-row"><span>Uzak Dosyayı Kaydet / Push</span><kbd>Ctrl+Alt+S</kbd></div>
       <div class="key-row"><span>Klavye Kısayolları</span><kbd>Ctrl+K / ?</kbd></div>
       <div class="key-row"><span>Zen / Sunum Modu</span><kbd>Ctrl+K Z</kbd></div>
       <div class="key-row"><span>İzleyici Adım Gezinme</span><kbd>← / → / Esc</kbd></div>
@@ -853,6 +1039,44 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <div class="rep-foot">
       <button type="button" class="btn" id="repCancel">Vazgeç</button>
       <button type="button" class="btn run" id="repGenBtn">🖨️ Raporu Oluştur / PDF Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 8. GITHUB COMMIT & PUSH MODAL ==================== -->
+<div class="modal-bg" id="ghCommitModal" hidden>
+  <div class="rep-modal" role="dialog" aria-modal="true" aria-label="GitHub Commit ve Push">
+    <div class="key-hd"><span>🐙 GitHub: Commit &amp; Push</span><button type="button" class="icon-btn" id="ghCommitClose">×</button></div>
+    <div class="rep-body">
+      <div class="rm-path" id="ghCommitMeta"></div>
+      <div class="rep-fld">
+        <label for="ghCommitMsg">Commit Mesajı (Türkçe)</label>
+        <input type="text" class="wb-inp" id="ghCommitMsg" placeholder="Örn: Laboratuvar çözümü güncellendi">
+      </div>
+      <p class="rm-note">İçerik UTF-8 güvenli Base64 olarak kodlanıp GitHub REST API v3 üzerinden gönderilir. Çakışma (409) olursa uyarı gösterilir.</p>
+    </div>
+    <div class="rep-foot">
+      <button type="button" class="btn" id="ghCommitCancel">Vazgeç</button>
+      <button type="button" class="btn run" id="ghCommitConfirm">⬆️ Gönder (Push)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 9. BRIDGE SETUP MODAL ==================== -->
+<div class="modal-bg" id="bridgeModal" hidden>
+  <div class="rep-modal" style="width:min(520px,calc(100% - 24px))" role="dialog" aria-modal="true" aria-label="SSH/FTP Köprü Kurulumu">
+    <div class="key-hd"><span>📖 İsteğe Bağlı Köprü Servisi Kurulumu</span><button type="button" class="icon-btn" id="bridgeModalClose">×</button></div>
+    <div class="rep-body">
+      <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45">GitHub ve doğrudan bulut linkleri köprü olmadan çalışır. SFTP/FTP sunucu bağlantısı veya CORS engelli Google Drive/OneDrive linkleri için proje klasöründeki <code>bridge/</code> servisini 3 komutla başlatın:</p>
+      <pre class="bridge-code" id="bridgeCmdPre">cd bridge
+npm install
+npm start</pre>
+      <div class="rm-sec-banner" style="margin:0">🔒 Köprü yalnızca <code>127.0.0.1:8787</code> üzerinde çalışır; parola ve anahtarları diske yazmaz, 15 dk hareketsizlikte oturumu siler ve SSRF koruması içerir.</div>
+      <p class="rm-note">Canlı/uzak bir laboratuvar sunucusunda kullanacaksanız köprüyü mutlaka <b>HTTPS</b> ters vekil (Nginx/Caddy) arkasında yayınlayın.</p>
+    </div>
+    <div class="rep-foot">
+      <button type="button" class="btn" id="bridgeCopyCmds">📋 Komutları Kopyala</button>
+      <button type="button" class="btn run" id="bridgeModalOk">Tamam</button>
     </div>
   </div>
 </div>
@@ -1859,14 +2083,38 @@ function toast(msg){
   let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.append(t)}
   t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true},2200);
 }
-function uniqueName(raw,excludeId){
+function uniqueName(raw,excludeId,keepExt){
   let nm=String(raw||'').trim().replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,'_');
   if(!nm)nm='calisma.py';
-  if(!/\.py$/i.test(nm))nm+='.py';
-  const stem=nm.replace(/\.py$/i,'');
+  let stem=nm,ext='';
+  if(keepExt){
+    const dot=nm.lastIndexOf('.');
+    if(dot>0&&dot<nm.length-1){stem=nm.slice(0,dot);ext=nm.slice(dot)}
+    else{ext='.py';nm+=ext}
+  }else{
+    if(!/\.py$/i.test(nm))nm+='.py';
+    ext=nm.slice(nm.lastIndexOf('.'));
+    stem=nm.slice(0,-ext.length);
+  }
   let cand=nm,k=2;
-  while(files.some(t=>t.id!==excludeId&&t.name.toLowerCase()===cand.toLowerCase()))cand=`${stem}_${k++}.py`;
+  while(files.some(t=>t.id!==excludeId&&t.name.toLowerCase()===cand.toLowerCase()))cand=`${stem}_${k++}${ext}`;
   return cand;
+}
+function fileIcon(f){
+  if(f&&f.remote){
+    if(f.remote.kind==='github')return '🐙';
+    if(f.remote.kind==='cloud')return '☁️';
+    if(f.remote.kind==='ssh')return '🖥️';
+  }
+  return '🐍';
+}
+function fileRemoteTitle(f){
+  if(!f||!f.remote)return f?f.name:'';
+  const r=f.remote;
+  if(r.kind==='github')return `GitHub: ${r.owner}/${r.repo} (${r.branch}) — ${r.path}`;
+  if(r.kind==='cloud')return `Bulut: ${r.url||f.name}`;
+  if(r.kind==='ssh')return `${(r.proto||'sftp').toUpperCase()}: ${r.host} — ${r.path}`;
+  return f.name;
 }
 
 /* --- Outline (Anahat) & Breadcrumbs --- */
@@ -1916,9 +2164,17 @@ function renderBreadcrumbs(code,caretPos){
       else activeFn=it;
     }
   }
+  const af=getActive();
+  const rootSeg=(af&&af.remote)
+    ?(af.remote.kind==='github'
+      ?`<button type="button" class="crumb-btn" data-cb="remote">🐙 ${esc(af.remote.owner)}/${esc(af.remote.repo)}</button>`
+      :af.remote.kind==='ssh'
+      ?`<button type="button" class="crumb-btn" data-cb="remote">🖥️ ${esc(af.remote.host)}</button>`
+      :`<button type="button" class="crumb-btn" data-cb="remote">☁️ Bulut</button>`)
+    :`<button type="button" class="crumb-btn" data-cb="explorer">📁 pylab-workspace</button>`;
   const segs=[
-    `<button type="button" class="crumb-btn" data-cb="explorer">📁 pylab-workspace</button>`,
-    `<span class="crumb-sep">›</span><button type="button" class="crumb-btn" data-cb="top">🐍 ${esc(getActiveTabName())}</button>`
+    rootSeg,
+    `<span class="crumb-sep">›</span><button type="button" class="crumb-btn" data-cb="top">${fileIcon(af)} ${esc((af&&af.remote&&af.remote.path)||getActiveTabName())}</button>`
   ];
   if(activeCls)segs.push(`<span class="crumb-sep">›</span><button type="button" class="crumb-btn" data-goln="${activeCls.line}" style="color:var(--tk-cls)">class ${esc(activeCls.name)}</button>`);
   if(activeFn)segs.push(`<span class="crumb-sep">›</span><button type="button" class="crumb-btn" data-goln="${activeFn.line}" style="color:var(--tk-fn)">def ${esc(activeFn.name)}()</button>`);
@@ -1927,6 +2183,7 @@ function renderBreadcrumbs(code,caretPos){
 $('#crumbs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.cb==='explorer'){openSidebarView('explorer',false);return}
+  if(b.dataset.cb==='remote'){openSidebarView('remote',false);return}
   if(b.dataset.cb==='top'){edIDE.scrollToLine(1,true);return}
   if(b.dataset.goln)edIDE.scrollToLine(+b.dataset.goln,true);
 });
@@ -1975,7 +2232,7 @@ function syncEditorVisibility(){
 }
 function renderWelcome(){
   const showStart=store.get('pylab-welcome',true)!==false;
-  const rec=files.slice(0,6).map(f=>`<button type="button" data-wf="${f.id}"><span>🐍 ${esc(f.name)}</span><span style="color:var(--muted);font-size:11px">${f.code.split('\n').length} satır</span></button>`).join('');
+  const rec=files.slice(0,6).map(f=>`<button type="button" data-wf="${f.id}"><span>${fileIcon(f)} ${esc(f.name)}</span><span style="color:var(--muted);font-size:11px">${f.code.split('\n').length} satır</span></button>`).join('');
   const cards=TEMPLATES.map((t,i)=>`<button type="button" class="wlc-card" data-wtpl="${i}"><b>📄 ${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join('');
   $('#welcomeView').innerHTML=`<div class="wlc-wrap">
     <div class="wlc-hd"><span class="wlc-logo">🐍</span><div><h1>PyLab Editör</h1><p>Çınarcık MYO · Yalova Üniversitesi · Kurulumsuz Python Lab Ortamı</p></div></div>
@@ -2044,8 +2301,9 @@ function renderTabs(){
     const on=id===activeId;
     const inner=renamingId===id
       ?`<input type="text" class="ed-tab-inp" data-ren="${id}" value="${esc(t.name)}" aria-label="Dosya adı">`
-      :`<span class="ed-tab-nm">🐍 ${esc(t.name)}</span>${t.dirty?'<span class="ed-tab-dot" title="Kaydedilmemiş değişiklik (Ctrl+S)">●</span>':''}<button type="button" class="ed-tab-x" data-close="${id}" title="Sekmeyi kapat (dosya silinmez)" aria-label="${esc(t.name)} sekmesini kapat">×</button>`;
-    return `<div class="ed-tab${on?' on':''}" role="tab" aria-selected="${on}" data-tid="${id}" title="Geçmek için tıkla · Yeniden adlandırmak için çift tıkla">${inner}</div>`;
+      :`<span class="ed-tab-nm">${fileIcon(t)} ${esc(t.name)}</span>${t.dirty?'<span class="ed-tab-dot" title="Kaydedilmemiş değişiklik (Ctrl+S)">●</span>':''}<button type="button" class="ed-tab-x" data-close="${id}" title="Sekmeyi kapat (dosya silinmez)" aria-label="${esc(t.name)} sekmesini kapat">×</button>`;
+    const tip=t.remote?fileRemoteTitle(t)+' · Yeniden adlandırmak için çift tıkla':'Geçmek için tıkla · Yeniden adlandırmak için çift tıkla';
+    return `<div class="ed-tab${on?' on':''}" role="tab" aria-selected="${on}" data-tid="${id}" title="${esc(tip)}">${inner}</div>`;
   }).join('')+`<button type="button" class="ed-tab-add" id="addTabBtn" title="Yeni dosya" aria-label="Yeni dosya">+</button>`;
   focusRename(bar);
 }
@@ -2056,7 +2314,7 @@ function renderExplorer(){
     const on=f.id===activeId,op=openIds.includes(f.id);
     const inner=renamingId===f.id
       ?`<input type="text" class="ren" data-ren="${f.id}" value="${esc(f.name)}" aria-label="Dosya adı">`
-      :`<span>🐍</span><span class="fn" title="${esc(f.name)}">${esc(f.name)}</span>${f.dirty?'<span class="dirty" title="Değiştirildi">●</span>':''}<span class="fx"><button type="button" data-rename="${f.id}" title="Yeniden adlandır">✎</button><button type="button" data-del="${f.id}" title="Sil">🗑</button></span>`;
+      :`<span>${fileIcon(f)}</span><span class="fn" title="${esc(fileRemoteTitle(f))}">${esc(f.name)}</span>${f.dirty?'<span class="dirty" title="Değiştirildi">●</span>':''}<span class="fx"><button type="button" data-rename="${f.id}" title="Yeniden adlandır">✎</button><button type="button" data-del="${f.id}" title="Sil">🗑</button></span>`;
     return `<div class="file${on?' on':''}${op?' open':''}" role="option" aria-selected="${on}" tabindex="0" data-fid="${f.id}">${inner}</div>`;
   }).join('');
   focusRename(el);
@@ -2459,6 +2717,7 @@ function openSidebarView(name,toggleIfSame){
   $$('.sb-view').forEach(v=>v.hidden=v.dataset.sb!==name);
   if(name==='search'){setTimeout(()=>$('#gSearchIn').focus(),20);runGlobalSearch()}
   if(name==='security')runAnalysis(ed.value);
+  if(name==='remote'){updateBridgeHttpWarning();checkBridgeHealth(true)}
 }
 function applySidebar(off){
   document.body.classList.toggle('sb-off',off);
@@ -3441,6 +3700,721 @@ $('#snipList').innerHTML=SNIPPETS.map((s,i)=>`<button type="button" class="snip-
 $('#snipList').addEventListener('click',e=>{const b=e.target.closest('[data-sn]');if(!b)return;edIDE.insertAtCursor(SNIPPETS[+b.dataset.sn].code);toast('🧩 Kod parçacığı eklendi')});
 $('#newFileBtn').onclick=()=>newFile();
 
+/* ================= ☁️ Uzak Erişim (GitHub, Bulut Linki, SSH/FTP) ================= */
+const SESS_GH_PAT_KEY='pylab-sess-gh-pat';
+const remoteState={
+  tab:'github',
+  gh:{connected:false,owner:'',repo:'',branch:'',token:'',tree:[],truncated:false},
+  bridge:{url:'http://localhost:8787',online:false,version:''},
+  ssh:{connected:false,sessionId:'',proto:'sftp',host:'',port:22,cwd:'/',entries:[]}
+};
+try{
+  const savedPat=sessionStorage.getItem(SESS_GH_PAT_KEY)||'';
+  if(savedPat){remoteState.gh.token=savedPat;$('#ghToken').value=savedPat}
+}catch(_){}
+
+function setSessPat(tok){
+  remoteState.gh.token=tok||'';
+  try{
+    if(remoteState.gh.token)sessionStorage.setItem(SESS_GH_PAT_KEY,remoteState.gh.token);
+    else sessionStorage.removeItem(SESS_GH_PAT_KEY);
+  }catch(_){}
+}
+function utf8ToBase64(str){
+  const bytes=new TextEncoder().encode(String(str??''));
+  let bin='';
+  for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function base64ToUtf8(b64){
+  const clean=String(b64||'').replace(/\s+/g,'');
+  const bin=atob(clean);
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function isInsecureRemoteBridgeUrl(raw){
+  try{
+    const u=new URL(String(raw||'').trim());
+    if(u.protocol!=='http:')return false;
+    const h=u.hostname.toLowerCase().replace(/^\[|\]$/g,'');
+    return !(h==='localhost'||h==='127.0.0.1'||h==='::1'||h.endsWith('.localhost'));
+  }catch(_){return false}
+}
+function normalizeBridgeBase(raw){
+  return String(raw||'').trim().replace(/\/+$/,'')||'http://localhost:8787';
+}
+function updateBridgeHttpWarning(){
+  const raw=$('#rmBridgeUrl').value.trim();
+  remoteState.bridge.url=normalizeBridgeBase(raw);
+  $('#rmHttpWarn').hidden=!isInsecureRemoteBridgeUrl(remoteState.bridge.url);
+}
+function setRemoteStatusBox(el,kind,msg){
+  if(!msg){el.innerHTML='';return}
+  const cls=kind==='ok'?'rm-ok-box':kind==='warn'?'rm-warn-box':kind==='err'?'rm-err-box':'rm-note';
+  el.innerHTML=`<div class="${cls}">${esc(msg)}</div>`;
+}
+function updateRemoteIndicators(){
+  const parts=[];
+  if(remoteState.gh.connected)parts.push(`🐙 ${remoteState.gh.owner}/${remoteState.gh.repo}`);
+  if(remoteState.ssh.connected)parts.push(`🖥️ ${remoteState.ssh.proto.toUpperCase()}: ${remoteState.ssh.host}`);
+  const st=$('#stRemote'),badge=$('#actRemoteBadge');
+  if(parts.length){
+    st.textContent=parts.join(' · ');
+    st.hidden=false;
+    badge.hidden=false;
+  }else{
+    st.textContent='';
+    st.hidden=true;
+    badge.hidden=true;
+  }
+}
+function switchRemoteTab(tab){
+  remoteState.tab=tab;
+  $$('.rm-tab[data-rtab]').forEach(b=>{
+    const on=b.dataset.rtab===tab;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-selected',String(on));
+  });
+  $$('.rm-pane[data-rpane]').forEach(p=>p.hidden=p.dataset.rpane!==tab);
+  if(tab==='ssh'){updateBridgeHttpWarning();checkBridgeHealth(true)}
+}
+$$('.rm-tab[data-rtab]').forEach(b=>b.onclick=()=>switchRemoteTab(b.dataset.rtab));
+$('#stRemote').onclick=()=>openSidebarView('remote',false);
+
+function openRemoteTab({name,code,remote}){
+  const match=files.find(f=>{
+    if(!f.remote||!remote||f.remote.kind!==remote.kind)return false;
+    if(remote.kind==='github')return f.remote.owner===remote.owner&&f.remote.repo===remote.repo&&f.remote.branch===remote.branch&&f.remote.path===remote.path;
+    if(remote.kind==='ssh')return f.remote.host===remote.host&&f.remote.path===remote.path&&f.remote.proto===remote.proto;
+    if(remote.kind==='cloud')return f.remote.url===remote.url;
+    return false;
+  });
+  if(match){
+    if(match.dirty&&!confirm(`“${match.name}” sekmesinde kaydedilmemiş değişiklikler var. Uzaktaki sürümle değiştirilsin mi?`)){
+      openFile(match.id);return match.id;
+    }
+    match.code=code;match.dirty=false;match.remote=remote;
+    const wasActive=activeId===match.id;
+    if(wasActive){edIDE.setValue(code);renderAll();runAnalysis(code)}
+    else openFile(match.id);
+    return match.id;
+  }
+  const cur=getActive();if(cur){cur.code=ed.value;cur.caret=ed.selectionStart}
+  const id='f'+(fileSeq++)+'_'+Date.now().toString(36);
+  files.push({id,name:uniqueName(name,null,true),code,dirty:false,remote});
+  openIds.push(id);activeId=id;renamingId=null;
+  resetViews();edIDE.setValue(code);renderAll();saveAll();runAnalysis(code);ed.focus();
+  return id;
+}
+
+/* --- A. GitHub REST API v3 --- */
+function parseGithubRepo(raw){
+  let s=String(raw||'').trim();
+  s=s.replace(/^https?:\/\/(?:www\.)?github\.com\//i,'').replace(/\.git\/?$/i,'').replace(/^\/+|\/+$/g,'');
+  const m=s.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:\/.*)?$/);
+  if(!m)return null;
+  return{owner:m[1],repo:m[2]};
+}
+function encodeGithubPath(p){
+  return String(p||'').split('/').filter(Boolean).map(encodeURIComponent).join('/');
+}
+function formatBytesShort(n){
+  n=Number(n)||0;
+  if(n<1024)return n+' B';
+  if(n<1024*1024)return (n/1024).toFixed(1)+' KB';
+  return (n/1024/1024).toFixed(1)+' MB';
+}
+async function ghApiFetch(apiPath,opts={}){
+  const headers={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.headers||{})};
+  const tok=remoteState.gh.token.trim();
+  if(tok)headers['Authorization']='Bearer '+tok;
+  const res=await fetch('https://api.github.com'+apiPath,{...opts,headers});
+  let data=null;
+  try{data=await res.json()}catch(_){}
+  if(!res.ok){
+    const remain=res.headers.get('x-ratelimit-remaining');
+    if(res.status===401)throw Object.assign(new Error('GitHub Token (PAT) geçersiz veya süresi dolmuş.'),{status:401});
+    if(res.status===403&&remain==='0')throw Object.assign(new Error('GitHub API istek sınırı doldu. İsteğe bağlı Fine-Grained PAT ekleyerek sınırı artırabilirsiniz.'),{status:403});
+    if(res.status===403)throw Object.assign(new Error('Bu işlem için GitHub yetkisi yetersiz (Fine-Grained PAT Contents iznini kontrol edin).'),{status:403});
+    if(res.status===404)throw Object.assign(new Error('Repo, dal veya dosya bulunamadı. Özel repo ise PAT ekleyin.'),{status:404});
+    if(res.status===409)throw Object.assign(new Error('Çakışma (409): Dosya GitHub üzerinde başka biri tarafından güncellenmiş. Önce "Yenile (Pull)" yapıp tekrar deneyin.'),{status:409});
+    if(res.status===422)throw Object.assign(new Error('GitHub isteği reddetti (422): '+(data&&data.message?data.message:'geçersiz veri.')),{status:422});
+    throw Object.assign(new Error((data&&data.message)||`GitHub API hatası (HTTP ${res.status})`),{status:res.status});
+  }
+  return data;
+}
+function isHighlightedExt(name){
+  const m=String(name||'').toLowerCase().match(/\.(py|md|txt|json)$/);
+  return m?m[1]:'';
+}
+function renderGithubTree(){
+  const treeEl=$('#ghTree');
+  if(!remoteState.gh.connected){treeEl.hidden=true;treeEl.innerHTML='';return}
+  treeEl.hidden=false;
+  const q=trFold($('#ghFilter').value.trim());
+  const items=remoteState.gh.tree.filter(it=>{
+    if(!q)return true;
+    return trFold(it.path).includes(q);
+  });
+  if(!items.length){
+    treeEl.innerHTML='<p class="empty-note">Eşleşen dosya bulunamadı.</p>';return;
+  }
+  const shown=items.slice(0,250);
+  treeEl.innerHTML=shown.map(it=>{
+    if(it.type==='tree'){
+      return `<div class="rm-item" style="cursor:default;opacity:.75" title="${esc(it.path)}"><span>📁</span><span class="rm-nm">${esc(it.path)}/</span></div>`;
+    }
+    const ext=isHighlightedExt(it.path);
+    const ico=ext==='py'?'🐍':ext==='md'?'📝':ext==='json'?'📋':ext==='txt'?'📄':'•';
+    return `<button type="button" class="rm-item${ext?' hl':''}" data-ghpath="${esc(it.path)}" title="${esc(it.path)} (${formatBytesShort(it.size)})"><span>${ico}</span><span class="rm-nm">${esc(it.path)}</span>${ext?`<span class="rm-ext">.${ext}</span>`:''}</button>`;
+  }).join('')+(items.length>shown.length?`<p class="empty-note">İlk ${shown.length} / ${items.length} öğe gösteriliyor. Filtre kullanın.</p>`:'')+(remoteState.gh.truncated?'<div class="rm-warn-box" style="margin:4px">Repo çok büyük; ağaç kısmen listelendi.</div>':'');
+}
+async function connectGithub(){
+  const parsed=parseGithubRepo($('#ghRepo').value);
+  if(!parsed){setRemoteStatusBox($('#ghStatus'),'err','Geçerli bir repo girin (Örn: yigithanenez/pylab-editor).');return}
+  setSessPat($('#ghToken').value.trim());
+  const reqBranch=$('#ghBranch').value.trim();
+  const btn=$('#ghConnectBtn');btn.disabled=true;btn.textContent='⏳ Bağlanıyor...';
+  setRemoteStatusBox($('#ghStatus'),'info','GitHub reposu okunuyor...');
+  try{
+    const repoInfo=await ghApiFetch(`/repos/${encodeURIComponent(parsed.owner)}/${encodeURIComponent(parsed.repo)}`);
+    const branch=reqBranch||repoInfo.default_branch||'main';
+    $('#ghBranch').value=branch;
+    const treeRes=await ghApiFetch(`/repos/${encodeURIComponent(parsed.owner)}/${encodeURIComponent(parsed.repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
+    const list=Array.isArray(treeRes.tree)?treeRes.tree:[];
+    list.sort((a,b)=>{
+      const ha=isHighlightedExt(a.path)?0:1,hb=isHighlightedExt(b.path)?0:1;
+      if(a.type!==b.type)return a.type==='tree'?-1:1;
+      if(ha!==hb)return ha-hb;
+      return a.path.localeCompare(b.path,'tr');
+    });
+    remoteState.gh={
+      ...remoteState.gh,
+      connected:true,
+      owner:parsed.owner,
+      repo:parsed.repo,
+      branch,
+      tree:list,
+      truncated:!!treeRes.truncated
+    };
+    $('#ghToolbar').hidden=false;
+    $('#ghDisconnectBtn').hidden=false;
+    $('#ghConnInfo').textContent=`🐙 ${parsed.owner}/${parsed.repo} (${branch})`;
+    setRemoteStatusBox($('#ghStatus'),'ok',`Bağlandı: ${list.filter(x=>x.type==='blob').length} dosya bulundu.`);
+    renderGithubTree();
+    updateRemoteIndicators();
+  }catch(err){
+    setRemoteStatusBox($('#ghStatus'),'err',err.message||'GitHub bağlantısı başarısız.');
+  }finally{
+    btn.disabled=false;btn.textContent='🔗 Bağlan & Listele';
+  }
+}
+async function openGithubFile(filePath){
+  if(!remoteState.gh.connected)return;
+  const {owner,repo,branch}=remoteState.gh;
+  setRemoteStatusBox($('#ghStatus'),'info',`Açılıyor: ${filePath}...`);
+  try{
+    const data=await ghApiFetch(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeGithubPath(filePath)}?ref=${encodeURIComponent(branch)}`);
+    if(Array.isArray(data)||data.type!=='file'){
+      setRemoteStatusBox($('#ghStatus'),'warn','Seçilen öğe bir dosya değil.');return;
+    }
+    if((Number(data.size)||0)>2*1024*1024){
+      setRemoteStatusBox($('#ghStatus'),'warn','Dosya 2 MB sınırını aştığı için açılmadı.');return;
+    }
+    const content=data.encoding==='base64'?base64ToUtf8(data.content||''):(typeof data.content==='string'?data.content:'');
+    const name=filePath.split('/').pop()||'dosya.py';
+    openRemoteTab({
+      name,
+      code:content.replace(/\r\n?/g,'\n'),
+      remote:{kind:'github',owner,repo,branch,path:filePath,sha:data.sha}
+    });
+    setRemoteStatusBox($('#ghStatus'),'ok',`Açıldı: ${filePath}`);
+    toast(`🐙 GitHub dosyası açıldı: ${name}`);
+  }catch(err){
+    setRemoteStatusBox($('#ghStatus'),'err',err.message||'Dosya okunamadı.');
+  }
+}
+async function refreshGithubRepo(){
+  if(!remoteState.gh.connected){toast('Önce bir GitHub reposuna bağlanın.');return}
+  await connectGithub();
+  const f=getActive();
+  if(f&&f.remote&&f.remote.kind==='github'&&f.remote.owner===remoteState.gh.owner&&f.remote.repo===remoteState.gh.repo){
+    await openGithubFile(f.remote.path);
+  }
+}
+function createNewGithubFile(){
+  if(!remoteState.gh.connected){toast('Önce bir GitHub reposuna bağlanın.');return}
+  const raw=prompt('Yeni uzak dosya yolu (ör. lab/yeni_ornek.py):','yeni_dosya.py');
+  if(!raw)return;
+  const clean=raw.trim().replace(/^\/+/,'');
+  if(!clean)return;
+  const name=clean.split('/').pop()||'yeni_dosya.py';
+  openRemoteTab({
+    name,
+    code:'# PyLab Editör ile oluşturuldu\nprint("Merhaba GitHub!")\n',
+    remote:{kind:'github',owner:remoteState.gh.owner,repo:remoteState.gh.repo,branch:remoteState.gh.branch,path:clean,sha:null}
+  });
+  toast('➕ Yeni uzak dosya sekmede açıldı. Kaydetmek için Commit & Push yapın.');
+}
+function openGhCommitModal(){
+  const f=getActive();
+  if(!f||!f.remote||f.remote.kind!=='github'){
+    toast('Önce GitHub’dan açılmış veya oluşturulmuş bir sekme seçin.');return;
+  }
+  if(!remoteState.gh.token.trim()){
+    const fieldTok=$('#ghToken').value.trim();
+    if(fieldTok)setSessPat(fieldTok);
+    else{
+      openSidebarView('remote',false);switchRemoteTab('github');
+      setRemoteStatusBox($('#ghStatus'),'warn','Commit & Push için Fine-Grained GitHub Token (PAT) girin.');
+      $('#ghToken').focus();return;
+    }
+  }
+  $('#ghCommitMeta').textContent=`${f.remote.owner}/${f.remote.repo} (${f.remote.branch}) → ${f.remote.path}`;
+  $('#ghCommitMsg').value=f.remote.sha?`${f.name} güncellendi`:`${f.name} eklendi`;
+  $('#ghCommitModal').hidden=false;
+  $('#ghCommitMsg').focus();$('#ghCommitMsg').select();
+}
+function closeGhCommitModal(){$('#ghCommitModal').hidden=true;if(!isWelcomeActive())ed.focus()}
+async function performGithubPush(){
+  const f=getActive();
+  if(!f||!f.remote||f.remote.kind!=='github'){closeGhCommitModal();return}
+  const message=$('#ghCommitMsg').value.trim()||`${f.name} güncellendi`;
+  const r=f.remote;
+  const btn=$('#ghCommitConfirm');btn.disabled=true;btn.textContent='⏳ Gönderiliyor...';
+  try{
+    const payload={
+      message,
+      content:utf8ToBase64(ed.value),
+      branch:r.branch
+    };
+    if(r.sha)payload.sha=r.sha;
+    const res=await ghApiFetch(`/repos/${encodeURIComponent(r.owner)}/${encodeURIComponent(r.repo)}/contents/${encodeGithubPath(r.path)}`,{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    if(res&&res.content&&res.content.sha)r.sha=res.content.sha;
+    f.code=ed.value;f.dirty=false;
+    renderAll();saveAll();
+    closeGhCommitModal();
+    setRemoteStatusBox($('#ghStatus'),'ok',`Commit & Push başarılı: ${r.path}`);
+    toast('⬆️ GitHub’a gönderildi (Commit & Push)');
+    if(remoteState.gh.connected&&remoteState.gh.owner===r.owner&&remoteState.gh.repo===r.repo){
+      if(!remoteState.gh.tree.some(x=>x.path===r.path)){
+        remoteState.gh.tree.push({path:r.path,type:'blob',size:ed.value.length});
+        renderGithubTree();
+      }
+    }
+  }catch(err){
+    setRemoteStatusBox($('#ghStatus'),err.status===409?'warn':'err',err.message||'Commit & Push başarısız.');
+    if(err.status===409)toast('⚠️ 409 Çakışma! Önce Yenile (Pull) yapın.');
+    else toast('✖ '+err.message);
+    closeGhCommitModal();
+    openSidebarView('remote',false);switchRemoteTab('github');
+  }finally{
+    btn.disabled=false;btn.textContent='⬆️ Gönder (Push)';
+  }
+}
+function disconnectGithub(silent){
+  setSessPat('');
+  $('#ghToken').value='';
+  $('#ghFilter').value='';
+  remoteState.gh={connected:false,owner:'',repo:'',branch:'',token:'',tree:[],truncated:false};
+  $('#ghToolbar').hidden=true;
+  $('#ghDisconnectBtn').hidden=true;
+  $('#ghTree').hidden=true;$('#ghTree').innerHTML='';
+  if(!silent)setRemoteStatusBox($('#ghStatus'),'ok','GitHub bağlantısı kesildi ve token bellekten silindi.');
+  updateRemoteIndicators();
+}
+
+$('#ghPatHelpBtn').onclick=()=>{$('#ghPatHelp').hidden=!$('#ghPatHelp').hidden};
+$('#ghToken').addEventListener('input',()=>setSessPat($('#ghToken').value.trim()));
+$('#ghConnectBtn').onclick=connectGithub;
+$('#ghDisconnectBtn').onclick=()=>disconnectGithub(false);
+$('#ghRefreshBtn').onclick=refreshGithubRepo;
+$('#ghPushBtn').onclick=openGhCommitModal;
+$('#ghNewFileBtn').onclick=createNewGithubFile;
+$('#ghFilter').addEventListener('input',renderGithubTree);
+$('#ghTree').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ghpath]');if(b)openGithubFile(b.dataset.ghpath);
+});
+$('#ghRepo').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connectGithub()}});
+$('#ghCommitClose').onclick=$('#ghCommitCancel').onclick=closeGhCommitModal;
+$('#ghCommitConfirm').onclick=performGithubPush;
+$('#ghCommitMsg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();performGithubPush()}});
+$('#ghCommitModal').addEventListener('click',e=>{if(e.target===$('#ghCommitModal'))closeGhCommitModal()});
+
+/* --- B. Bulut Linki (Smart URL Resolver & CORS Fallback) --- */
+function resolveCloudUrl(rawUrl){
+  const input=String(rawUrl||'').trim();
+  if(!input)return{kind:'invalid',url:'',original:input};
+  let u;
+  try{u=new URL(input)}catch(_){return{kind:'invalid',url:'',original:input}}
+  if(u.protocol!=='http:'&&u.protocol!=='https:')return{kind:'invalid',url:'',original:input};
+  const host=u.hostname.toLowerCase();
+
+  // GitHub blob -> raw
+  if((host==='github.com'||host==='www.github.com')){
+    const parts=u.pathname.split('/').filter(Boolean);
+    if(parts.length>=5&&(parts[2]==='blob'||parts[2]==='raw')){
+      const owner=parts[0],repo=parts[1],branch=parts[3],rest=parts.slice(4).join('/');
+      return{kind:'github-raw',url:`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${rest}`,filename:parts[parts.length-1],original:input};
+    }
+  }
+  if(host==='raw.githubusercontent.com'){
+    const parts=u.pathname.split('/').filter(Boolean);
+    return{kind:'github-raw',url:u.toString(),filename:parts[parts.length-1]||'dosya.py',original:input};
+  }
+  // GitHub Gist
+  if(host==='gist.github.com'){
+    const parts=u.pathname.split('/').filter(Boolean);
+    const id=parts[parts.length-1];
+    if(id&&/^[a-f0-9]+$/i.test(id)){
+      return{kind:'gist-api',url:`https://api.github.com/gists/${id}`,filename:'gist.py',original:input};
+    }
+  }
+  if(host==='gist.githubusercontent.com'){
+    const parts=u.pathname.split('/').filter(Boolean);
+    return{kind:'github-raw',url:u.toString(),filename:parts[parts.length-1]||'gist.py',original:input};
+  }
+  // Google Drive
+  if(host==='drive.google.com'){
+    const mFile=u.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+    const id=(mFile&&mFile[1])||u.searchParams.get('id');
+    if(id){
+      return{kind:'gdrive',url:`https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`,filename:'drive_dosya.py',original:input};
+    }
+  }
+  // OneDrive / SharePoint
+  if(host==='1drv.ms'||host==='onedrive.live.com'||host.endsWith('.sharepoint.com')){
+    let target=u.toString();
+    if(host==='onedrive.live.com'&&!u.searchParams.has('download')){
+      const nu=new URL(u.toString());
+      nu.searchParams.set('download','1');
+      target=nu.toString();
+    }else if(host.endsWith('.sharepoint.com')&&!u.searchParams.has('download')){
+      const nu=new URL(u.toString());
+      nu.searchParams.set('download','1');
+      target=nu.toString();
+    }
+    return{kind:'onedrive',url:target,filename:'onedrive_dosya.py',original:input};
+  }
+  const base=u.pathname.split('/').filter(Boolean).pop()||'bulut_dosya.py';
+  return{kind:'direct',url:u.toString(),filename:base,original:input};
+}
+function renderCorsHelp(msg,resolved){
+  const el=$('#cloudMsg');
+  el.innerHTML=`<div class="rm-warn-box">
+    <b>⚠️ Tarayıcı Güvenliği (CORS) Engeli</b><br>${esc(msg)}
+    <div class="rm-btn-row" style="margin-top:7px">
+      <button type="button" class="btn sm run" id="cloudRetryBridge">🔁 Köprü ile Dene</button>
+      <button type="button" class="btn sm" id="cloudOpenSetup">📖 Köprü Kurulumu</button>
+      <button type="button" class="btn sm" id="cloudFallbackPy">📂 .py Yükle</button>
+    </div>
+  </div>`;
+  const rb=$('#cloudRetryBridge');if(rb)rb.onclick=()=>fetchCloudLink(true,resolved.url);
+  const os=$('#cloudOpenSetup');if(os)os.onclick=openBridgeModal;
+  const fp=$('#cloudFallbackPy');if(fp)fp.onclick=openPyAction;
+}
+async function fetchCloudLink(forceBridge=false,overrideUrl=null){
+  const raw=overrideUrl||$('#cloudUrl').value.trim();
+  const resolved=resolveCloudUrl(raw);
+  if(resolved.kind==='invalid'){
+    setRemoteStatusBox($('#cloudMsg'),'err','Geçerli bir HTTP/HTTPS paylaşım bağlantısı girin.');return;
+  }
+  const btn=$('#cloudFetchBtn');btn.disabled=true;btn.textContent='⏳ Getiriliyor...';
+  setRemoteStatusBox($('#cloudMsg'),'info',forceBridge?'Yerel köprü üzerinden getiriliyor...':'Bağlantı içeriği alınıyor...');
+  try{
+    if(forceBridge){
+      const bUrl=normalizeBridgeBase($('#rmBridgeUrl').value);
+      const r=await fetch(bUrl+'/api/fetch-url',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({url:resolved.url})
+      });
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok||!data.ok)throw new Error(data.error||`Köprü hatası (HTTP ${r.status}).`);
+      const text=String(data.content||'');
+      if(/<!doctype html|<html/i.test(text.slice(0,300))&&/drive\.google\.com|onedrive|login|sign in/i.test(text)){
+        setRemoteStatusBox($('#cloudMsg'),'warn','Dönen içerik giriş/önizleme sayfası (HTML) gibi görünüyor. Dosyanın "Bağlantıya sahip herkes görüntüleyebilir" ayarında olduğundan emin olun veya GitHub Raw kullanın.');
+        return;
+      }
+      const fname=data.filename||resolved.filename||'bulut_dosya.py';
+      openRemoteTab({name:fname,code:text.replace(/\r\n?/g,'\n'),remote:{kind:'cloud',url:resolved.url}});
+      setRemoteStatusBox($('#cloudMsg'),'ok',`Köprü üzerinden açıldı: ${fname}`);
+      toast('☁️ Bulut dosyası açıldı: '+fname);
+      return;
+    }
+
+    if(resolved.kind==='gist-api'){
+      const r=await fetch(resolved.url,{headers:{'Accept':'application/vnd.github+json'}});
+      if(!r.ok)throw new Error(`Gist okunamadı (HTTP ${r.status}).`);
+      const gist=await r.json();
+      const fileKeys=Object.keys(gist.files||{});
+      if(!fileKeys.length)throw new Error('Gist içinde dosya bulunamadı.');
+      const targetKey=fileKeys.find(k=>/\.py$/i.test(k))||fileKeys[0];
+      const fObj=gist.files[targetKey];
+      openRemoteTab({name:fObj.filename||targetKey,code:String(fObj.content||'').replace(/\r\n?/g,'\n'),remote:{kind:'cloud',url:resolved.original}});
+      setRemoteStatusBox($('#cloudMsg'),'ok',`Gist açıldı: ${fObj.filename||targetKey}`);
+      toast('☁️ Gist dosyası açıldı');
+      return;
+    }
+
+    const r=await fetch(resolved.url);
+    if(!r.ok)throw new Error(`Dosya alınamadı (HTTP ${r.status}). Bağlantının herkese açık olduğundan emin olun.`);
+    const text=await r.text();
+    if(text.length>2*1024*1024)throw new Error('Dosya 2 MB güvenlik sınırını aşıyor.');
+    if((resolved.kind==='gdrive'||resolved.kind==='onedrive')&&/<!doctype html|<html/i.test(text.slice(0,300))){
+      renderCorsHelp('Google Drive / OneDrive doğrudan kod yerine bir önizleme veya oturum sayfası döndürdü. Dosya paylaşım iznini kontrol edin, GitHub Raw kullanın veya yerel köprüyü deneyin.',resolved);
+      return;
+    }
+    const fname=resolved.filename||'bulut_dosya.py';
+    openRemoteTab({name:fname,code:text.replace(/\r\n?/g,'\n'),remote:{kind:'cloud',url:resolved.url}});
+    setRemoteStatusBox($('#cloudMsg'),'ok',`Açıldı: ${fname}`);
+    toast('☁️ Bulut dosyası açıldı: '+fname);
+  }catch(err){
+    const isCors=err instanceof TypeError||/failed to fetch|networkerror|cors/i.test(String(err&&err.message||''));
+    if(!forceBridge&&isCors){
+      if(remoteState.bridge.online){
+        btn.disabled=false;btn.textContent='☁️ Dosyayı Getir';
+        toast('🔁 CORS engeli algılandı; yerel köprü ile yeniden deneniyor...');
+        return fetchCloudLink(true,resolved.url);
+      }
+      renderCorsHelp('Google Drive ve OneDrive bağlantıları tarayıcı CORS politikası nedeniyle doğrudan engellenebilir. GitHub Raw / Gist linki kullanabilir, yerel bridge servisini başlatıp köprü ile tekrar deneyebilir veya .py dosyasını yükleyebilirsiniz.',resolved);
+    }else{
+      setRemoteStatusBox($('#cloudMsg'),'err',err.message||'Bağlantı getirilemedi.');
+    }
+  }finally{
+    btn.disabled=false;btn.textContent='☁️ Dosyayı Getir';
+  }
+}
+$('#cloudFetchBtn').onclick=()=>fetchCloudLink(false);
+$('#cloudUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fetchCloudLink(false)}});
+
+/* --- C. SSH / SFTP & FTP (Optional Hardened Bridge) --- */
+async function checkBridgeHealth(silent){
+  updateBridgeHttpWarning();
+  const base=remoteState.bridge.url;
+  const pill=$('#rmBridgeStatus');
+  try{
+    const ac=new AbortController();
+    const tm=setTimeout(()=>ac.abort(),2500);
+    const r=await fetch(base+'/api/health',{signal:ac.signal});
+    clearTimeout(tm);
+    const data=await r.json().catch(()=>null);
+    if(r.ok&&data&&data.ok){
+      remoteState.bridge.online=true;
+      remoteState.bridge.version=data.version||'1.0.0';
+      pill.textContent='🟢 Köprü Aktif';
+      pill.classList.add('on');
+      if(!silent)toast('🟢 Köprü servisi aktif ('+remoteState.bridge.version+')');
+      return true;
+    }
+  }catch(_){}
+  remoteState.bridge.online=false;
+  remoteState.bridge.version='';
+  pill.textContent='⚪ Köprü Çevrimdışı';
+  pill.classList.remove('on');
+  if(!silent)toast('⚪ Köprü servisine ulaşılamadı');
+  return false;
+}
+async function bridgePost(endpoint,body){
+  const base=normalizeBridgeBase($('#rmBridgeUrl').value);
+  const r=await fetch(base+endpoint,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body||{})
+  });
+  const data=await r.json().catch(()=>({ok:false,error:`Geçersiz köprü yanıtı (HTTP ${r.status}).`}));
+  if(!r.ok||!data.ok)throw new Error(data.error||`Köprü hatası (HTTP ${r.status}).`);
+  return data;
+}
+function joinPosix(dir,name){
+  const d=String(dir||'/').replace(/\/+$/,'')||'/';
+  return d==='/'?'/'+name:d+'/'+name;
+}
+function parentPosix(dir){
+  const parts=String(dir||'/').split('/').filter(Boolean);
+  parts.pop();
+  return '/'+parts.join('/');
+}
+function renderSshEntries(){
+  const listEl=$('#sshFileList');
+  $('#sshCurPath').textContent=remoteState.ssh.cwd||'/';
+  const entries=remoteState.ssh.entries||[];
+  if(!entries.length){listEl.innerHTML='<p class="empty-note">Bu dizin boş.</p>';return}
+  listEl.innerHTML=entries.map(it=>{
+    const isDir=it.type==='dir';
+    const ext=!isDir?isHighlightedExt(it.name):'';
+    const ico=isDir?'📁':(ext==='py'?'🐍':ext==='md'?'📝':ext==='json'?'📋':ext==='txt'?'📄':'•');
+    return `<button type="button" class="rm-item${ext?' hl':''}" data-sshtype="${it.type}" data-sshname="${esc(it.name)}" title="${esc(it.name)}"><span>${ico}</span><span class="rm-nm">${esc(it.name)}</span>${isDir?'':`<span class="rm-sz">${formatBytesShort(it.size)}</span>`}</button>`;
+  }).join('');
+}
+async function listSshDir(targetPath){
+  if(!remoteState.ssh.connected)return;
+  setRemoteStatusBox($('#sshStatus'),'info','Dizin okunuyor: '+targetPath);
+  try{
+    const data=await bridgePost('/api/list',{sessionId:remoteState.ssh.sessionId,path:targetPath});
+    remoteState.ssh.cwd=data.path||targetPath;
+    remoteState.ssh.entries=Array.isArray(data.entries)?data.entries:[];
+    $('#sshExplorer').hidden=false;
+    renderSshEntries();
+    setRemoteStatusBox($('#sshStatus'),'ok',`${remoteState.ssh.entries.length} öğe listelendi.`);
+  }catch(err){
+    setRemoteStatusBox($('#sshStatus'),'err',err.message||'Dizin listelenemedi.');
+    if(/Oturum/i.test(err.message||''))await disconnectSsh(true);
+  }
+}
+async function connectSsh(){
+  updateBridgeHttpWarning();
+  const ok=await checkBridgeHealth(true);
+  if(!ok){
+    setRemoteStatusBox($('#sshStatus'),'warn','Köprü servisi çevrimdışı. "📖 Köprü Kurulumu" düğmesindeki 3 komutla başlatın.');
+    return;
+  }
+  const protocol=$('#sshProto').value;
+  const host=$('#sshHost').value.trim();
+  const port=Number($('#sshPort').value)||(protocol==='ftp'?21:22);
+  const username=$('#sshUser').value.trim();
+  const password=$('#sshPass').value;
+  const privateKey=protocol==='sftp'?$('#sshKey').value:'';
+  const secure=protocol==='ftp'&&$('#sshSecure').checked;
+  const startDir=$('#sshStartDir').value.trim()||'/';
+
+  if(!host||!username){setRemoteStatusBox($('#sshStatus'),'err','Sunucu (Host) ve Kullanıcı Adı alanları zorunludur.');return}
+  const btn=$('#sshConnectBtn');btn.disabled=true;btn.textContent='⏳ Bağlanıyor...';
+  setRemoteStatusBox($('#sshStatus'),'info',`${protocol.toUpperCase()} bağlantısı kuruluyor...`);
+  try{
+    const data=await bridgePost('/api/connect',{protocol,host,port,username,password,privateKey,secure});
+    // Parola ve anahtarı hemen DOM belleğinden temizle
+    $('#sshPass').value='';
+    $('#sshKey').value='';
+    remoteState.ssh={connected:true,sessionId:data.sessionId,proto:data.protocol||protocol,host:data.host||host,port:data.port||port,cwd:startDir,entries:[]};
+    $('#sshDisconnectBtn').disabled=false;
+    updateRemoteIndicators();
+    toast(`🖥️ ${remoteState.ssh.proto.toUpperCase()} bağlandı: ${remoteState.ssh.host}`);
+    await listSshDir(startDir);
+  }catch(err){
+    setRemoteStatusBox($('#sshStatus'),'err',err.message||'Sunucu bağlantısı başarısız.');
+  }finally{
+    btn.disabled=false;btn.textContent='🔌 Bağlan';
+  }
+}
+async function openSshFile(fullPath,fileName){
+  if(!remoteState.ssh.connected)return;
+  setRemoteStatusBox($('#sshStatus'),'info','Dosya okunuyor: '+fileName);
+  try{
+    const data=await bridgePost('/api/read',{sessionId:remoteState.ssh.sessionId,path:fullPath});
+    openRemoteTab({
+      name:fileName,
+      code:String(data.content||'').replace(/\r\n?/g,'\n'),
+      remote:{kind:'ssh',proto:remoteState.ssh.proto,host:remoteState.ssh.host,path:fullPath}
+    });
+    setRemoteStatusBox($('#sshStatus'),'ok','Açıldı: '+fullPath);
+    toast('🖥️ Uzak dosya açıldı: '+fileName);
+  }catch(err){
+    setRemoteStatusBox($('#sshStatus'),'err',err.message||'Dosya okunamadı.');
+  }
+}
+async function saveActiveSshFile(){
+  const f=getActive();
+  if(!f||!f.remote||f.remote.kind!=='ssh'){
+    toast('Önce SFTP/FTP üzerinden açılmış bir sekme seçin.');return;
+  }
+  if(!remoteState.ssh.connected){
+    openSidebarView('remote',false);switchRemoteTab('ssh');
+    setRemoteStatusBox($('#sshStatus'),'warn','Önce uzak sunucuya yeniden bağlanın.');return;
+  }
+  try{
+    await bridgePost('/api/write',{sessionId:remoteState.ssh.sessionId,path:f.remote.path,content:ed.value});
+    f.code=ed.value;f.dirty=false;
+    renderAll();saveAll();
+    setRemoteStatusBox($('#sshStatus'),'ok','Kaydedildi: '+f.remote.path);
+    toast('⬆️ Sunucuya kaydedildi: '+f.name);
+  }catch(err){
+    setRemoteStatusBox($('#sshStatus'),'err',err.message||'Sunucuya yazılamadı.');
+    toast('✖ '+err.message);
+  }
+}
+async function disconnectSsh(silent){
+  const sid=remoteState.ssh.sessionId;
+  remoteState.ssh={connected:false,sessionId:'',proto:$('#sshProto').value,host:'',port:22,cwd:'/',entries:[]};
+  $('#sshPass').value='';$('#sshKey').value='';
+  $('#sshDisconnectBtn').disabled=true;
+  $('#sshExplorer').hidden=true;$('#sshFileList').innerHTML='';
+  updateRemoteIndicators();
+  if(sid){
+    try{await bridgePost('/api/disconnect',{sessionId:sid})}catch(_){}
+  }
+  if(!silent)setRemoteStatusBox($('#sshStatus'),'ok','Oturum kapatıldı ve bilgiler bellekten silindi.');
+}
+function saveActiveRemoteFile(){
+  const f=getActive();
+  if(!f||!f.remote){toast('Aktif sekme yerel bir dosya. Kaydetmek için Ctrl+S kullanın.');return}
+  if(f.remote.kind==='github')openGhCommitModal();
+  else if(f.remote.kind==='ssh')saveActiveSshFile();
+  else toast('Bulut linkinden açılan dosya salt okunurdur. .py indirerek veya GitHub ile kaydedin.');
+}
+async function disconnectAllRemote(){
+  disconnectGithub(true);
+  await disconnectSsh(true);
+  setRemoteStatusBox($('#ghStatus'),'ok','Tüm uzak bağlantılar kesildi ve kimlik bilgileri temizlendi.');
+  setRemoteStatusBox($('#sshStatus'),'ok','Oturum kapatıldı ve bilgiler temizlendi.');
+  toast('🔌 Tüm uzak bağlantılar kesildi ve temizlendi');
+}
+
+/* Bridge Setup Modal */
+function openBridgeModal(){toggleSetPop(false);$('#cmdModal').hidden=true;$('#keyModal').hidden=true;$('#repModal').hidden=true;$('#bridgeModal').hidden=false}
+function closeBridgeModal(){$('#bridgeModal').hidden=true;if(!isWelcomeActive())ed.focus()}
+$('#rmBridgeHelpBtn').onclick=$('#rmBridgeSetupBtn').onclick=openBridgeModal;
+$('#bridgeModalClose').onclick=$('#bridgeModalOk').onclick=closeBridgeModal;
+$('#bridgeModal').addEventListener('click',e=>{if(e.target===$('#bridgeModal'))closeBridgeModal()});
+$('#bridgeCopyCmds').onclick=async()=>{
+  const txt=$('#bridgeCmdPre').textContent;
+  try{await navigator.clipboard.writeText(txt);toast('📋 Kurulum komutları kopyalandı')}
+  catch(_){toast('Komutlar seçilebilir alandan kopyalanabilir')}
+};
+
+$('#rmDisconnectAllBtn').onclick=disconnectAllRemote;
+$('#rmBridgeUrl').addEventListener('input',updateBridgeHttpWarning);
+$('#rmBridgeCheckBtn').onclick=()=>checkBridgeHealth(false);
+$('#sshProto').addEventListener('change',()=>{
+  const p=$('#sshProto').value;
+  const curPort=Number($('#sshPort').value);
+  if(p==='ftp'){
+    if(!curPort||curPort===22)$('#sshPort').value=21;
+    $('#sshSecureWrap').hidden=false;
+    $('#sshKeySection').hidden=true;
+    $('#sshPassHint').textContent='';
+  }else{
+    if(!curPort||curPort===21)$('#sshPort').value=22;
+    $('#sshSecureWrap').hidden=true;
+    $('#sshKeySection').hidden=false;
+    $('#sshPassHint').textContent='(veya anahtar parolası)';
+  }
+});
+$('#sshKeyToggle').onclick=()=>{
+  const w=$('#sshKeyWrap');w.hidden=!w.hidden;
+  $('#sshKeyToggle').textContent=(w.hidden?'▸':'▾')+' SSH Özel Anahtar (İsteğe Bağlı)';
+};
+$('#sshConnectBtn').onclick=connectSsh;
+$('#sshDisconnectBtn').onclick=()=>disconnectSsh(false);
+$('#sshUpBtn').onclick=()=>listSshDir(parentPosix(remoteState.ssh.cwd));
+$('#sshListRefreshBtn').onclick=()=>listSshDir(remoteState.ssh.cwd);
+$('#sshSaveBtn').onclick=saveActiveSshFile;
+$('#sshFileList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sshname]');if(!b)return;
+  const name=b.dataset.sshname,type=b.dataset.sshtype;
+  const full=joinPosix(remoteState.ssh.cwd,name);
+  if(type==='dir')listSshDir(full);
+  else openSshFile(full,name);
+});
+
+// Doğrulama testleri için salt yardımcı işlevler (kimlik bilgisi / token asla açılmaz)
+window.__pylabRemote={resolveCloudUrl,isInsecureRemoteBridgeUrl,parseGithubRepo,utf8ToBase64,base64ToUtf8};
+
 /* ================= Komut Paleti (Ctrl+Shift+P / F1) & Kısayollar Modalı ================= */
 function getCommands(){
   const cmds=[
@@ -3463,6 +4437,10 @@ function getCommands(){
     {cat:'Görünüm',lbl:'👋 Hoş Geldiniz Ekranını Aç',kbd:'',fn:openWelcome},
     {cat:'Paylaş',lbl:'🔗 Aktif Dosyayı Linkle Paylaş',kbd:'',fn:shareCurrentFile},
     {cat:'Rapor',lbl:'📄 Lab Ödev Teslim Raporu (PDF)',kbd:'',fn:openReportModal},
+    {cat:'Uzak Erişim',lbl:'☁️ Uzak Erişim Panelini Aç',kbd:'',fn:()=>openSidebarView('remote',false)},
+    {cat:'Uzak Erişim',lbl:'🐙 GitHub: Commit & Push',kbd:'Ctrl+Alt+S',fn:openGhCommitModal},
+    {cat:'Uzak Erişim',lbl:'⬆️ Uzak Dosyayı Kaydet',kbd:'Ctrl+Alt+S',fn:saveActiveRemoteFile},
+    {cat:'Uzak Erişim',lbl:'🔌 Tüm Uzak Bağlantıları Kes',kbd:'',fn:disconnectAllRemote},
     {cat:'Görünüm',lbl:'↩ Sözcük Kaydırmayı Aç / Kapat',kbd:'Alt+Z',fn:()=>applyWordWrap(!wordWrap)},
     {cat:'Görünüm',lbl:'⬒ Panel Yerleşimini Değiştir (Alt / Sağ)',kbd:'',fn:()=>applyLayout(layout==='bottom'?'side':'bottom')},
     {cat:'Görünüm',lbl:'☰ Kenar Çubuğunu Göster / Gizle',kbd:'Ctrl+B',fn:()=>applySidebar(!document.body.classList.contains('sb-off'))},
@@ -3552,7 +4530,8 @@ document.addEventListener('keydown',e=>{
   }
   if(e.altKey&&!mod&&k==='z'){e.preventDefault();applyWordWrap(!wordWrap);return}
   if(mod&&e.key==='Enter'&&e.target!==ed){e.preventDefault();if(!running)$('#runK').click();return}
-  if(mod&&k==='s'){
+  if(mod&&e.altKey&&!e.shiftKey&&k==='s'){e.preventDefault();saveActiveRemoteFile();return}
+  if(mod&&!e.altKey&&k==='s'){
     e.preventDefault();saveAll();
     const f=getActive();if(f&&f.dirty){f.dirty=false;renderAll()}
     toast('✔ Kaydedildi (tarayıcı belleği)');return;
@@ -3561,6 +4540,8 @@ document.addEventListener('keydown',e=>{
     if(!$('#cmdModal').hidden){e.preventDefault();closeCmdPalette();return}
     if(!$('#keyModal').hidden){e.preventDefault();closeKeyModal();return}
     if(!$('#repModal').hidden){e.preventDefault();closeReportModal();return}
+    if(!$('#ghCommitModal').hidden){e.preventDefault();closeGhCommitModal();return}
+    if(!$('#bridgeModal').hidden){e.preventDefault();closeBridgeModal();return}
     if(!setPop.hidden){e.preventDefault();toggleSetPop(false);return}
     if(!$('#findBox').hidden&&document.activeElement!==ed){e.preventDefault();closeFind();return}
     if(zenOn){e.preventDefault();toggleZen(false);return}
@@ -3572,7 +4553,19 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Escape'){e.preventDefault();closeTrace()}
 });
 window.addEventListener('resize',()=>{if(wordWrap)edIDE.refresh();scheduleMinimap()});
-window.addEventListener('beforeunload',()=>{try{saveAll()}catch(e){}});
+window.addEventListener('beforeunload',()=>{
+  try{saveAll()}catch(e){}
+  try{
+    if(remoteState.ssh.connected&&remoteState.ssh.sessionId){
+      fetch(normalizeBridgeBase(remoteState.bridge.url)+'/api/disconnect',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({sessionId:remoteState.ssh.sessionId}),
+        keepalive:true
+      });
+    }
+  }catch(_){}
+});
 
 function updateEngine(){
   const el=$('#engine');

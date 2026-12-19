@@ -1,0 +1,16 @@
+{
+  "name": "pylab-remote-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PyLab Editör için isteğe bağlı, güvenlik odaklı SFTP/FTP ve CORS köprü servisi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "basic-ftp": "^5.0.5",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "ssh2-sftp-client": "^12.0.0"
+  }
+}

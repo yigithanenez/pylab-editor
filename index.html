@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#007acc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PyLab Editör">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>PyLab Editör · Çınarcık MYO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
@@ -189,15 +195,15 @@ button,input,select{font-family:inherit}
 .btn:focus-visible,select:focus-visible,input:focus-visible,.act-btn:focus-visible,.file:focus-visible,.ptab:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
 
 /* ====================== 1. Üst Başlık Çubuğu (36px VS Code Title Bar) ====================== */
-.titlebar{height:36px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,330px) minmax(0,1fr);align-items:center;gap:8px;padding:0 10px;background:var(--wb-title);border-bottom:1px solid var(--border);user-select:none}
-.tb-left{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden}
+.titlebar{height:36px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;background:var(--wb-title);border-bottom:1px solid var(--border);user-select:none;overflow:hidden}
+.tb-left{display:flex;align-items:center;gap:7px;flex:0 1 auto;min-width:0;overflow:hidden}
 .tb-logo{font-size:16px;flex:none}
 .tb-brand{font-weight:700;font-size:12.5px;white-space:nowrap;color:var(--text)}
 .tb-sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmd-trig{width:100%;height:24px;border:1px solid var(--border);border-radius:6px;background:color-mix(in srgb,var(--code-bg) 55%,transparent);color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;cursor:pointer;padding:0 10px;transition:border-color .12s,background .12s}
+.cmd-trig{flex:0 1 260px;min-width:128px;height:24px;border:1px solid var(--border);border-radius:6px;background:color-mix(in srgb,var(--code-bg) 55%,transparent);color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;cursor:pointer;padding:0 9px;white-space:nowrap;overflow:hidden;transition:border-color .12s,background .12s}
 .cmd-trig:hover{border-color:var(--accent);color:var(--text);background:color-mix(in srgb,var(--code-bg) 82%,transparent)}
 .cmd-trig kbd{font-family:var(--mono);font-size:10.5px;padding:0 5px;border-radius:3px;border:1px solid var(--border);background:var(--wb-title);color:var(--muted)}
-.tb-right{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
+.tb-right{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:none}
 .engine{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tip-soft);color:var(--text);white-space:nowrap;margin-left:2px}
 .engine.ok{background:var(--ok-soft);color:var(--ok)}
 .engine.bad{background:var(--bad-soft);color:var(--bad)}
@@ -603,9 +609,77 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
 .lib-fn-ds{font-size:10.5px;color:var(--muted);line-height:1.3}
 .lib-src-pre{margin:0;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--code-bg);color:var(--code-text);font-family:var(--mono);font-size:12.5px;line-height:1.55;overflow:auto;max-height:56vh;white-space:pre;tab-size:4}
 
+/* ====================== 8. Phase 6: Error Card, SVG Charts, Flowchart ====================== */
+.err-card{margin:8px 0 6px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--bad) 50%,var(--border));border-left:4px solid var(--bad);border-radius:6px;background:color-mix(in srgb,var(--wb-side) 85%,var(--bad-soft));color:var(--text);font-family:var(--ui);font-size:12.5px;line-height:1.48;white-space:normal}
+.err-card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.err-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--bad-soft);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent)}
+.err-jump{border:1px solid var(--accent);background:var(--accent-soft);color:var(--text);font-size:11px;font-weight:700;border-radius:4px;padding:2px 8px;cursor:pointer}
+.err-jump:hover{background:var(--accent);color:#fff}
+.err-card-sec{margin-top:5px}
+.err-card-sec b{color:var(--text);font-size:12px}
+.err-card-sec ul{margin:3px 0 0;padding-left:18px;color:var(--muted)}
+.err-card-sec li{margin:2px 0}
+.err-card code{font-family:var(--mono);font-size:11.5px;padding:0 4px;border-radius:3px;background:var(--code-bg);color:var(--code-text)}
+
+.chart-bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:6px 10px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--wb-side) 70%,transparent);position:sticky;top:0;z-index:2}
+.chart-wrap{padding:10px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.chart-card{width:100%;max-width:680px;border:1px solid var(--border);border-radius:8px;background:var(--code-bg);padding:8px;overflow:auto;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.chart-card svg{display:block;width:100%;height:auto;max-width:660px;margin:0 auto}
+
+.flow-modal{width:min(940px,calc(100% - 24px));max-height:88vh;background:var(--wb-side);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 46px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden}
+.flow-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.flow-title{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.flow-meta{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:600}
+.flow-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.flow-zval{font-family:var(--mono);font-size:11.5px;min-width:42px;text-align:center;color:var(--muted)}
+.flow-vp{flex:1;min-height:280px;overflow:auto;background:var(--code-bg);padding:16px;display:flex;justify-content:center;align-items:flex-start}
+.flow-stage{transform-origin:top center;display:inline-block}
+.flow-stage svg{display:block}
+.flow-legend{padding:7px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.fl-leg{display:inline-flex;align-items:center;gap:5px}
+.fl-sh{display:inline-block;width:16px;height:11px;border:1.5px solid var(--accent);background:var(--accent-soft)}
+.fl-sh.pill{border-radius:999px;border-color:#16a34a;background:var(--ok-soft)}
+.fl-sh.dia{width:11px;height:11px;transform:rotate(45deg);border-color:#d97706;background:var(--tip-soft);margin:0 3px}
+.fl-sh.para{transform:skewX(-18deg);border-color:#8b5cf6}
+
+/* ====================== 9. Phase 7: PWA, ZIP Import & Diff Viewer ====================== */
+.st-offline{background:#b45309!important;color:#fff!important;font-weight:700}
+.st-ready{font-weight:600}
+.sw-banner{position:fixed;right:14px;bottom:34px;z-index:210;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:7px;background:var(--wb-side);border:1px solid var(--accent);border-left:4px solid var(--accent);box-shadow:0 10px 28px rgba(0,0,0,.48);font-size:12.5px;font-weight:600}
+.zip-list{margin:0;padding:8px 10px;max-height:190px;overflow:auto;border:1px solid var(--border);border-radius:6px;background:var(--code-bg);font-family:var(--mono);font-size:12px;list-style:none}
+.zip-list li{padding:2px 0;display:flex;justify-content:space-between;gap:8px}
+.zip-list li span:last-child{color:var(--muted);font-size:11px}
+
+.diff-modal{width:min(1040px,calc(100% - 24px));max-height:88vh;background:var(--wb-side);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 46px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden}
+.diff-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.diff-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.diff-stat{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--wb-input);border:1px solid var(--border);white-space:nowrap}
+.diff-stat .da{color:#4ade80}.diff-stat .dd{color:#f87171}
+:root[data-ctheme="lightplus"] .diff-stat .da,:root[data-ctheme="githublight"] .diff-stat .da{color:#15803d}
+:root[data-ctheme="lightplus"] .diff-stat .dd,:root[data-ctheme="githublight"] .diff-stat .dd{color:#b91c1c}
+.diff-hdrs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--wb-text) 4%,var(--wb-side));font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--muted)}
+.diff-hdrs>div{padding:5px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.diff-hdrs>div:first-child{border-right:1px solid var(--border)}
+.diff-body{flex:1;min-height:240px;overflow:auto;background:var(--code-bg)}
+.diff-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--mono);font-size:12px;line-height:1.5}
+.diff-tbl td{padding:1px 6px;vertical-align:top;white-space:pre-wrap;word-break:break-word;border-bottom:1px solid color-mix(in srgb,var(--border) 28%,transparent)}
+.diff-tbl td.d-ln{width:38px;text-align:right;color:var(--muted);user-select:none;padding-right:6px;border-right:1px solid color-mix(in srgb,var(--border) 45%,transparent);font-size:11px}
+.diff-tbl td.d-sg{width:16px;text-align:center;user-select:none;font-weight:800;padding:1px 2px}
+.diff-tbl td.d-mid{border-right:1px solid var(--border)}
+.diff-tbl td.diff-del{background:rgba(248,81,73,.18);color:var(--code-text)}
+.diff-tbl td.diff-del.d-sg{color:#f87171}
+.diff-tbl td.diff-add{background:rgba(46,160,67,.18);color:var(--code-text)}
+.diff-tbl td.diff-add.d-sg{color:#4ade80}
+.diff-tbl td.diff-empty{background:color-mix(in srgb,var(--wb-text) 4%,transparent)}
+:root[data-ctheme="lightplus"] .diff-tbl td.diff-del,:root[data-ctheme="githublight"] .diff-tbl td.diff-del{background:rgba(220,38,38,.12)}
+:root[data-ctheme="lightplus"] .diff-tbl td.diff-add,:root[data-ctheme="githublight"] .diff-tbl td.diff-add{background:rgba(22,163,74,.12)}
+.diff-gap td{background:color-mix(in srgb,var(--wb-text) 5%,transparent);color:var(--muted);text-align:center;font-size:11px;padding:3px!important;font-style:italic}
+
+@media (max-width:1280px){
+  .tb-sub,.cmd-trig kbd{display:none}
+  #flowBtn .tb-btn-lbl,#diffBtn .tb-btn-lbl{display:none}
+}
 @media (max-width:900px){
-  .titlebar{grid-template-columns:auto 1fr auto}
-  .tb-sub{display:none}
   .sidebar{width:205px}
   .key-body,.wlc-grid{grid-template-columns:1fr}
 }
@@ -618,7 +692,6 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
 </style>
 <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body>
 
@@ -637,16 +710,20 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <button type="button" class="btn stop sm" id="stopK" disabled title="Programı durdur">■</button>
     <button type="button" class="btn sm" id="traceK" title="Değişkenleri adım adım izle">🔎 <span class="tb-btn-lbl">İzle</span></button>
     <button type="button" class="btn sm" id="explainBtn" title="Satır satır Türkçe açıkla">🔍 <span class="tb-btn-lbl">Açıkla</span></button>
+    <button type="button" class="btn sm" id="flowBtn" title="Görsel Akış Şeması (SVG) oluştur">🔀 <span class="tb-btn-lbl">Akış Şeması</span></button>
+    <button type="button" class="btn sm" id="diffBtn" title="Kod Karşılaştır (Yan Yana Diff)">⚖️ <span class="tb-btn-lbl">Karşılaştır</span></button>
     <button type="button" class="icon-btn" id="shareBtn" title="Aktif dosyayı linkle paylaş" aria-label="Linkle Paylaş">🔗</button>
     <button type="button" class="icon-btn" id="reportBtn" title="Lab Ödev Teslim Raporu (PDF)" aria-label="Ödev Raporu">📄</button>
     <button type="button" class="icon-btn" id="zenBtn" title="Zen / Sunum Modu (Ctrl+K Z)" aria-label="Zen Modu">⛶</button>
     <button type="button" class="icon-btn" id="keysBtn" title="Klavye Kısayolları (Ctrl+K)" aria-label="Klavye Kısayolları">?</button>
+    <button type="button" class="btn run sm" id="installBtn" hidden title="PyLab Editör’ü masaüstü/uygulama olarak kur">📲 <span class="tb-btn-lbl">Uygulamayı Kur</span></button>
     <span class="engine" id="engine">⏳ Python yükleniyor…</span>
   </div>
 </header>
 
 <input type="file" id="pyFileIn" accept=".py,text/x-python,text/plain" multiple hidden>
 <input type="file" id="bkFileIn" accept=".json,application/json" hidden>
+<input type="file" id="zipFileIn" accept=".zip,application/zip" hidden>
 
 <!-- ==================== 2. WORKBENCH ==================== -->
 <div class="workbench">
@@ -677,7 +754,8 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
           <button type="button" class="icon-btn" id="newFileBtn" title="Yeni Dosya">+</button>
           <button type="button" class="icon-btn" id="uploadBtn" title=".py Dosyası Aç / Yükle">📂</button>
           <button type="button" class="icon-btn" id="dlPyBtn" title="Aktif .py İndir">💾</button>
-          <button type="button" class="icon-btn" id="zipK" title="Projeyi ZIP İndir">⬇</button>
+          <button type="button" class="icon-btn" id="zipK" title="ZIP İndir (Çalışma Alanı)">📦</button>
+          <button type="button" class="icon-btn" id="zipInBtn" title="ZIP Yükle (Projeyi İçe Aktar)">📥</button>
         </div>
       </div>
       <details class="sb-sec grow" open>
@@ -942,6 +1020,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
         <button type="button" class="ptab on" role="tab" data-p="console">🖥️ KONSOL</button>
         <button type="button" class="ptab" role="tab" data-p="trace">🔎 DEĞİŞKEN İZLEYİCİ</button>
         <button type="button" class="ptab" role="tab" data-p="stage">🐢 TURTLE</button>
+        <button type="button" class="ptab" role="tab" data-p="chart">📊 GRAFİK</button>
         <button type="button" class="ptab" role="tab" data-p="explain">🔍 SATIR AÇIKLAMA</button>
         <button type="button" class="ptab" role="tab" data-p="security">🛡️ GÜVENLİK & ANALİZ <span class="pbadge" id="secTabBadge">0</span></button>
         <span class="grow"></span>
@@ -958,6 +1037,14 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
         <p class="trace-empty" id="traceEmpty">🔎 <b>Değişken İzleyici</b>: Üstteki “İzle” düğmesine bas. Program satır satır çalıştırılır; her adımda <b>Değişken | Tip | Değer</b> tablosunu ⏮ ◀ ▶ ⏭ düğmeleri (veya ← → tuşları) ile inceleyebilirsin.</p>
       </div>
       <div class="pane" data-p="stage" hidden><div class="stage-wrap"><div class="stage" id="stageK"></div></div></div>
+      <div class="pane" data-p="chart" hidden>
+        <div class="chart-bar">
+          <span style="margin-right:auto;font-size:11.5px;color:var(--muted)" id="chartMeta">SVG Grafik Çıktısı</span>
+          <button type="button" class="btn sm" id="chartDlBtn" disabled>📥 SVG İndir</button>
+          <button type="button" class="btn sm" id="chartClrBtn">🗑 Temizle</button>
+        </div>
+        <div class="chart-wrap" id="chartOut"><p class="trace-empty" style="padding:4px 0">📊 <b>Grafik Çıktısı</b>: <code>import grafik</code> ile sütun, çizgi veya pasta grafiği çizdiğinizde tema uyumlu SVG grafik burada görünür.</p></div>
+      </div>
       <div class="pane" data-p="explain" hidden><div class="pane-pad" id="explain"><p class="trace-empty" style="padding:4px 0">🔍 Üstteki “Açıkla” düğmesine basınca aktif dosyanın satır satır Türkçe açıklaması burada görünür.</p></div></div>
       <div class="pane" data-p="security" hidden><div id="panelSecList"></div></div>
     </div>
@@ -980,6 +1067,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <span class="st-item">UTF-8</span>
     <button type="button" class="st-item" id="stWrap" title="Sözcük kaydırmayı değiştir (Alt+Z)">Sözcük Kaydırma: Kapalı</button>
     <button type="button" class="st-item" id="edStTheme" title="Tema seç (Komut Paleti)">VS Code Dark+</button>
+    <span class="st-item" id="stNet" title="Bağlantı ve çevrimdışı durum">🌐 Çevrimiçi</span>
     <span class="st-item">Python 3 (Skulpt)</span>
   </div>
 </footer>
@@ -1026,7 +1114,8 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
   <div class="pop-acts">
     <button type="button" class="btn sm" id="popOpenPy">📂 .py Aç</button>
     <button type="button" class="btn sm" id="popDlPy">💾 .py İndir</button>
-    <button type="button" class="btn sm" id="popZip">⬇ Proje (.zip)</button>
+    <button type="button" class="btn sm" id="popZip">📦 ZIP İndir</button>
+    <button type="button" class="btn sm" id="popZipIn">📥 ZIP Yükle</button>
     <button type="button" class="btn sm" id="popKeys">⌨ Kısayollar</button>
     <button type="button" class="btn sm" id="bkExport">⬇ Yedek (JSON)</button>
     <button type="button" class="btn sm" id="bkImport">⬆ Yükle (JSON)</button>
@@ -1136,6 +1225,72 @@ npm start</pre>
       <button type="button" class="btn run" id="libSrcOk">Kapat</button>
     </div>
   </div>
+</div>
+
+<!-- ==================== 11. SVG FLOWCHART MODAL ==================== -->
+<div class="modal-bg" id="flowchartModal" hidden>
+  <div class="flow-modal" role="dialog" aria-modal="true" aria-label="Görsel Akış Şeması">
+    <div class="flow-bar">
+      <div class="flow-title"><span>🔀 Görsel Akış Şeması</span><span class="flow-meta" id="flowMeta"></span></div>
+      <div class="flow-tools">
+        <button type="button" class="btn sm" id="flowZoomOut" title="Uzaklaştır">−</button>
+        <span class="flow-zval" id="flowZoomVal">100%</span>
+        <button type="button" class="btn sm" id="flowZoomIn" title="Yakınlaştır">+</button>
+        <button type="button" class="btn sm" id="flowZoomReset" title="Yakınlaştırmayı sıfırla">Sıfırla</button>
+        <button type="button" class="btn sm run" id="flowDlBtn">📥 SVG İndir</button>
+        <button type="button" class="icon-btn" id="flowClose" title="Kapat (Esc)">×</button>
+      </div>
+    </div>
+    <div class="flow-vp" id="flowViewport"><div class="flow-stage" id="flowStage"></div></div>
+    <div class="flow-legend">
+      <span class="fl-leg"><span class="fl-sh pill"></span> Başla / Bitir</span>
+      <span class="fl-leg"><span class="fl-sh dia"></span> Karar (if / elif / for / while)</span>
+      <span class="fl-leg"><span class="fl-sh para"></span> Girdi / Çıktı (input / print)</span>
+      <span class="fl-leg"><span class="fl-sh"></span> İşlem</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 12. ZIP IMPORT MODAL ==================== -->
+<div class="modal-bg" id="zipImportModal" hidden>
+  <div class="rep-modal" style="width:min(480px,calc(100% - 24px))" role="dialog" aria-modal="true" aria-label="ZIP Projesi İçe Aktar">
+    <div class="key-hd"><span>📥 ZIP Projesi İçe Aktar</span><button type="button" class="icon-btn" id="zipImpClose">×</button></div>
+    <div class="rep-body">
+      <p style="margin:0;font-size:12px;color:var(--muted)" id="zipImpDesc"></p>
+      <ul class="zip-list" id="zipImpList"></ul>
+      <p class="rm-note">İçe aktarılan <code>.py</code> dosyaları çalışma alanında hemen <code>import</code> edilebilir. Güvenlik gereği <code>../</code> yolları temizlenir ve 2 MB üstü / ikili dosyalar atlanır.</p>
+    </div>
+    <div class="rep-foot">
+      <button type="button" class="btn" id="zipImpCancel">Vazgeç</button>
+      <button type="button" class="btn" id="zipImpMerge">🔀 Mevcutlarla Birleştir</button>
+      <button type="button" class="btn run" id="zipImpReplace">♻️ Değiştir</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 13. SIDE-BY-SIDE DIFF VIEWER MODAL ==================== -->
+<div class="modal-bg" id="diffModal" hidden>
+  <div class="diff-modal" role="dialog" aria-modal="true" aria-label="Kod Karşılaştır (Diff)">
+    <div class="diff-bar">
+      <div class="flow-title"><span>⚖️ Kod Karşılaştır (Diff)</span><span class="diff-stat" id="diffSummary"><span class="da">+0</span> · <span class="dd">-0</span></span></div>
+      <div class="diff-controls">
+        <select class="pop-sel" id="diffSource" style="width:auto;min-width:210px;padding:3px 7px;font-size:12px" aria-label="Karşılaştırma kaynağı"></select>
+        <button type="button" class="tog-btn" id="diffOnlyTog" style="padding:0 9px;font-family:inherit;font-size:11.5px">Sadece Değişiklikler</button>
+        <button type="button" class="icon-btn" id="diffClose" title="Kapat (Esc)">×</button>
+      </div>
+    </div>
+    <div class="diff-hdrs">
+      <div id="diffLeftHdr">Eski / Orijinal</div>
+      <div id="diffRightHdr">Yeni / Güncel</div>
+    </div>
+    <div class="diff-body" id="diffBody"></div>
+  </div>
+</div>
+
+<div class="sw-banner" id="swUpdateBanner" hidden role="status">
+  <span>✨ Yeni sürüm hazır</span>
+  <button type="button" class="btn run sm" id="swReloadBtn">Yenile</button>
+  <button type="button" class="icon-btn" id="swDismissBtn" title="Kapat">×</button>
 </div>
 
 <button type="button" class="zen-exit" id="zenExit" hidden>⛶ Zen Modundan Çık · Esc</button>
@@ -1676,6 +1831,322 @@ const PYLAB_MODULES={
       '    return out',
       ''
     ].join('\n')
+  },
+  grafik:{
+    file:'grafik.py',
+    code:[
+      '# grafik.py — PyLab Tema Uyumlu SVG Grafik Modülü',
+      '',
+      'def _hazirla(etiketler, degerler):',
+      '    e = [str(x) for x in list(etiketler)]',
+      '    d = [float(x) for x in list(degerler)]',
+      '    if len(e) == 0 or len(d) == 0:',
+      '        raise ValueError("Etiket ve değer listeleri boş olamaz.")',
+      '    if len(e) != len(d):',
+      '        raise ValueError("Etiket ve değer sayıları eşit olmalıdır.")',
+      '    return e, d',
+      '',
+      'def cizgi(etiketler, degerler, baslik=""):',
+      '    """Etiket ve sayısal değerlerden çizgi grafiği (SVG) çizer."""',
+      '    e, d = _hazirla(etiketler, degerler)',
+      '    _pylab_chart("line", e, d, str(baslik))',
+      '',
+      'def sutun(etiketler, degerler, baslik=""):',
+      '    """Etiket ve sayısal değerlerden sütun grafiği (SVG) çizer."""',
+      '    e, d = _hazirla(etiketler, degerler)',
+      '    _pylab_chart("bar", e, d, str(baslik))',
+      '',
+      'def pasta(etiketler, degerler, baslik=""):',
+      '    """Etiket ve pozitif değerlerden pasta grafiği (SVG) çizer."""',
+      '    e, d = _hazirla(etiketler, degerler)',
+      '    if any([x < 0 for x in d]) or sum(d) <= 0:',
+      '        raise ValueError("Pasta grafiği için negatif olmayan ve toplamı pozitif değerler girin.")',
+      '    _pylab_chart("pie", e, d, str(baslik))',
+      '',
+      'def temizle():',
+      '    """Grafik alanını temizler."""',
+      '    _pylab_chart("clear", [], [], "")',
+      ''
+    ].join('\n')
+  },
+  siber:{
+    file:'siber.py',
+    code:[
+      '# siber.py — PyLab Siber Güvenlik Eğitim Modülü (Skulpt 1.2.0 uyumlu)',
+      '',
+      '_B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"',
+      '',
+      'def parola_gucu(s):',
+      '    """Parolanın güç puanını (0-100) ve düzeyini sözlük olarak döndürür."""',
+      '    p = str(s)',
+      '    puan = 0',
+      '    oneriler = []',
+      '    if len(p) >= 8: puan += 25',
+      '    else: oneriler.append("En az 8 karakter kullanın")',
+      '    if len(p) >= 12: puan += 15',
+      '    has_up = any(["A" <= c <= "Z" for c in p])',
+      '    has_lo = any(["a" <= c <= "z" for c in p])',
+      '    has_dg = any(["0" <= c <= "9" for c in p])',
+      '    has_sp = any([not (("A" <= c <= "Z") or ("a" <= c <= "z") or ("0" <= c <= "9")) for c in p])',
+      '    if has_up: puan += 15',
+      '    else: oneriler.append("Büyük harf ekleyin")',
+      '    if has_lo: puan += 15',
+      '    else: oneriler.append("Küçük harf ekleyin")',
+      '    if has_dg: puan += 15',
+      '    else: oneriler.append("Rakam ekleyin")',
+      '    if has_sp: puan += 15',
+      '    else: oneriler.append("Özel karakter (!@#$...) ekleyin")',
+      '    if puan >= 85: seviye = "Çok Güçlü"',
+      '    elif puan >= 65: seviye = "Güçlü"',
+      '    elif puan >= 40: seviye = "Orta"',
+      '    else: seviye = "Zayıf"',
+      '    return {"puan": puan, "seviye": seviye, "oneriler": oneriler}',
+      '',
+      'def basit_hash(metin):',
+      '    """Eğitim amaçlı deterministik 32-bit FNV-1a benzeri onaltılık özet üretir."""',
+      '    h = 2166136261',
+      '    for ch in str(metin):',
+      '        h = h ^ ord(ch)',
+      '        h = (h * 16777619) & 0xFFFFFFFF',
+      '    hx = hex(h)[2:]',
+      '    while len(hx) < 8:',
+      '        hx = "0" + hx',
+      '    return hx',
+      '',
+      'def _utf8_bayt(metin):',
+      '    baytlar = []',
+      '    for ch in str(metin):',
+      '        cp = ord(ch)',
+      '        if cp <= 0x7F:',
+      '            baytlar.append(cp)',
+      '        elif cp <= 0x7FF:',
+      '            baytlar.append(0xC0 | (cp >> 6))',
+      '            baytlar.append(0x80 | (cp & 0x3F))',
+      '        elif cp <= 0xFFFF:',
+      '            baytlar.append(0xE0 | (cp >> 12))',
+      '            baytlar.append(0x80 | ((cp >> 6) & 0x3F))',
+      '            baytlar.append(0x80 | (cp & 0x3F))',
+      '        else:',
+      '            baytlar.append(0xF0 | (cp >> 18))',
+      '            baytlar.append(0x80 | ((cp >> 12) & 0x3F))',
+      '            baytlar.append(0x80 | ((cp >> 6) & 0x3F))',
+      '            baytlar.append(0x80 | (cp & 0x3F))',
+      '    return baytlar',
+      '',
+      'def _bayt_utf8(baytlar):',
+      '    out = []',
+      '    i = 0',
+      '    n = len(baytlar)',
+      '    while i < n:',
+      '        b = baytlar[i]',
+      '        if b < 0x80:',
+      '            out.append(chr(b)); i += 1',
+      '        elif (b & 0xE0) == 0xC0 and i + 1 < n:',
+      '            cp = ((b & 0x1F) << 6) | (baytlar[i + 1] & 0x3F)',
+      '            out.append(chr(cp)); i += 2',
+      '        elif (b & 0xF0) == 0xE0 and i + 2 < n:',
+      '            cp = ((b & 0x0F) << 12) | ((baytlar[i + 1] & 0x3F) << 6) | (baytlar[i + 2] & 0x3F)',
+      '            out.append(chr(cp)); i += 3',
+      '        elif (b & 0xF8) == 0xF0 and i + 3 < n:',
+      '            cp = ((b & 0x07) << 18) | ((baytlar[i + 1] & 0x3F) << 12) | ((baytlar[i + 2] & 0x3F) << 6) | (baytlar[i + 3] & 0x3F)',
+      '            out.append(chr(cp)); i += 4',
+      '        else:',
+      '            i += 1',
+      '    return "".join(out)',
+      '',
+      'def base64_kodla(metin):',
+      '    """UTF-8 metni Base64 biçimine kodlar."""',
+      '    b = _utf8_bayt(metin)',
+      '    out = []',
+      '    i = 0',
+      '    while i < len(b):',
+      '        b0 = b[i]',
+      '        b1 = b[i + 1] if i + 1 < len(b) else 0',
+      '        b2 = b[i + 2] if i + 2 < len(b) else 0',
+      '        out.append(_B64[b0 >> 2])',
+      '        out.append(_B64[((b0 & 3) << 4) | (b1 >> 4)])',
+      '        if i + 1 < len(b):',
+      '            out.append(_B64[((b1 & 15) << 2) | (b2 >> 6)])',
+      '        else:',
+      '            out.append("=")',
+      '        if i + 2 < len(b):',
+      '            out.append(_B64[b2 & 63])',
+      '        else:',
+      '            out.append("=")',
+      '        i += 3',
+      '    return "".join(out)',
+      '',
+      'def base64_coz(kodlu):',
+      '    """Base64 metnini UTF-8 metnine çözer."""',
+      '    temiz = "".join([c for c in str(kodlu) if c not in " \\t\\r\\n"])',
+      '    if len(temiz) % 4 != 0:',
+      '        raise ValueError("Geçersiz Base64 uzunluğu.")',
+      '    baytlar = []',
+      '    i = 0',
+      '    while i < len(temiz):',
+      '        c0 = _B64.find(temiz[i])',
+      '        c1 = _B64.find(temiz[i + 1])',
+      '        p2 = temiz[i + 2]',
+      '        p3 = temiz[i + 3]',
+      '        c2 = 0 if p2 == "=" else _B64.find(p2)',
+      '        c3 = 0 if p3 == "=" else _B64.find(p3)',
+      '        if c0 < 0 or c1 < 0 or c2 < 0 or c3 < 0:',
+      '            raise ValueError("Geçersiz Base64 karakteri.")',
+      '        baytlar.append((c0 << 2) | (c1 >> 4))',
+      '        if p2 != "=":',
+      '            baytlar.append(((c1 & 15) << 4) | (c2 >> 2))',
+      '        if p3 != "=":',
+      '            baytlar.append(((c2 & 3) << 6) | c3)',
+      '        i += 4',
+      '    return _bayt_utf8(baytlar)',
+      '',
+      'def ip_dogrula(ip):',
+      '    """IPv4 adresinin geçerli olup olmadığını kontrol eder."""',
+      '    parcalar = str(ip).strip().split(".")',
+      '    if len(parcalar) != 4:',
+      '        return False',
+      '    for p in parcalar:',
+      '        if not p.isdigit():',
+      '            return False',
+      '        if len(p) > 1 and p[0] == "0":',
+      '            return False',
+      '        sayi = int(p)',
+      '        if sayi < 0 or sayi > 255:',
+      '            return False',
+      '    return True',
+      ''
+    ].join('\n')
+  },
+  fizik:{
+    file:'fizik.py',
+    code:[
+      '# fizik.py — PyLab Temel Fizik & Elektrik Hesaplamaları Modülü',
+      '',
+      'def hiz(yol, zaman):',
+      '    """Ortalama hızı hesaplar (v = x / t)."""',
+      '    if zaman == 0:',
+      '        raise ValueError("Zaman 0 olamaz.")',
+      '    return yol / float(zaman)',
+      '',
+      'def ivme(v0, v1, t):',
+      '    """İvmeyi hesaplar (a = (v1 - v0) / t)."""',
+      '    if t == 0:',
+      '        raise ValueError("Zaman 0 olamaz.")',
+      '    return (v1 - v0) / float(t)',
+      '',
+      'def kinetik_enerji(m, v):',
+      '    """Kinetik enerjiyi hesaplar (Ek = 0.5 * m * v^2)."""',
+      '    return 0.5 * m * (v ** 2)',
+      '',
+      'def potansiyel_enerji(m, h, g=9.81):',
+      '    """Potansiyel enerjiyi hesaplar (Ep = m * g * h)."""',
+      '    return m * g * h',
+      '',
+      'def ohm_kanunu(v=None, i=None, r=None):',
+      '    """Ohm kanununa göre (V = I * R) eksik olan büyüklüğü hesaplar."""',
+      '    verilen = (0 if v is None else 1) + (0 if i is None else 1) + (0 if r is None else 1)',
+      '    if verilen != 2:',
+      '        raise ValueError("v, i, r değerlerinden tam olarak ikisi verilmelidir.")',
+      '    if v is None:',
+      '        return i * r',
+      '    if i is None:',
+      '        if r == 0:',
+      '            raise ValueError("Direnç 0 olamaz.")',
+      '        return v / float(r)',
+      '    if i == 0:',
+      '        raise ValueError("Akım 0 olamaz.")',
+      '    return v / float(i)',
+      ''
+    ].join('\n')
+  },
+  donusum:{
+    file:'donusum.py',
+    code:[
+      '# donusum.py — PyLab Birim & Sayı Tabanı Dönüşüm Modülü',
+      '',
+      'def c_to_f(c):',
+      '    """Celsius değerini Fahrenheit birimine çevirir."""',
+      '    return (c * 9.0 / 5.0) + 32.0',
+      '',
+      'def f_to_c(f):',
+      '    """Fahrenheit değerini Celsius birimine çevirir."""',
+      '    return (f - 32.0) * 5.0 / 9.0',
+      '',
+      'def km_to_mil(km):',
+      '    """Kilometreyi mile çevirir."""',
+      '    return km * 0.621371',
+      '',
+      'def ikilik_yap(n):',
+      '    """Tam sayıyı ikilik (binary) metne çevirir."""',
+      '    x = int(n)',
+      '    return bin(x)[2:] if x >= 0 else "-" + bin(-x)[2:]',
+      '',
+      'def onaltilik_yap(n):',
+      '    """Tam sayıyı onaltılık (hex) büyük harf metnine çevirir."""',
+      '    x = int(n)',
+      '    return hex(x)[2:].upper() if x >= 0 else "-" + hex(-x)[2:].upper()',
+      '',
+      'def ondalik_yap(s, taban=2):',
+      '    """Verilen tabandaki metni ondalık tam sayıya çevirir."""',
+      '    return int(str(s).strip(), int(taban))',
+      ''
+    ].join('\n')
+  },
+  metin_analiz:{
+    file:'metin_analiz.py',
+    code:[
+      '# metin_analiz.py — PyLab Metin İşleme & Analiz Modülü',
+      '',
+      '_NOKT = ".,;:!?()[]{}\\"\\\'—-_/"',
+      '',
+      'def _temiz_kelimeler(metin):',
+      '    ham = str(metin).split()',
+      '    sonuc = []',
+      '    for k in ham:',
+      '        t = k.strip(_NOKT)',
+      '        if t:',
+      '            sonuc.append(t)',
+      '    return sonuc',
+      '',
+      'def kelime_say(metin):',
+      '    """Metindeki toplam kelime sayısını döndürür."""',
+      '    return len(_temiz_kelimeler(metin))',
+      '',
+      'def karakter_frekansi(metin):',
+      '    """Boşluk dışındaki karakterlerin tekrar sayısını döndürür."""',
+      '    sayim = {}',
+      '    for ch in str(metin):',
+      '        if not ch.isspace():',
+      '            sayim[ch] = sayim.get(ch, 0) + 1',
+      '    return sayim',
+      '',
+      'def en_uzun_kelime(metin):',
+      '    """Metindeki en uzun kelimeyi bulur."""',
+      '    kelimeler = _temiz_kelimeler(metin)',
+      '    if not kelimeler:',
+      '        return ""',
+      '    en_uzun = kelimeler[0]',
+      '    for k in kelimeler[1:]:',
+      '        if len(k) > len(en_uzun):',
+      '            en_uzun = k',
+      '    return en_uzun',
+      '',
+      'def palindrom_mu(metin):',
+      '    """Metnin tersten okunuşunun aynı olup olmadığını kontrol eder."""',
+      '    temiz = ""',
+      '    for ch in str(metin).lower():',
+      '        if ch.isalnum():',
+      '            temiz += ch',
+      '    return len(temiz) > 0 and temiz == temiz[::-1]',
+      '',
+      'def baslik_yap(metin):',
+      '    """Her kelimenin ilk harfini büyük yapar."""',
+      '    parcalar = []',
+      '    for k in str(metin).split():',
+      '        parcalar.append(k[0].upper() + k[1:].lower())',
+      '    return " ".join(parcalar)',
+      ''
+    ].join('\n')
   }
 };
 
@@ -1718,6 +2189,245 @@ function clearCachedUserModules(){
   });
 }
 
+/* ================= PyLab: SVG Grafik Köprüsü (grafik.py) ================= */
+let lastChartSvgs=[],drewChartInRun=false;
+const CHART_COLORS=['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#84cc16'];
+function getChartTheme(){
+  const cs=getComputedStyle(document.documentElement);
+  const v=(k,d)=>cs.getPropertyValue(k).trim()||d;
+  return{
+    bg:v('--code-bg','#1e1e1e'),
+    fg:v('--text','#d4d4d4'),
+    muted:v('--muted','#9ca3af'),
+    grid:v('--border','#3c3c3c'),
+    accent:v('--accent','#007acc')
+  };
+}
+function clearPyLabCharts(){
+  lastChartSvgs=[];
+  const el=$('#chartOut');
+  if(el)el.innerHTML='<p class="trace-empty" style="padding:4px 0">📊 <b>Grafik Çıktısı</b>: <code>import grafik</code> ile sütun, çizgi veya pasta grafiği çizdiğinizde tema uyumlu SVG grafik burada görünür.</p>';
+  const dl=$('#chartDlBtn');if(dl)dl.disabled=true;
+  const meta=$('#chartMeta');if(meta)meta.textContent='SVG Grafik Çıktısı';
+}
+function buildChartSvg(kind,labels,values,title){
+  const th=getChartTheme();
+  const W=640,H=320,padL=58,padR=24,padT=title?48:26,padB=52;
+  const cw=W-padL-padR,ch=H-padT-padB;
+  const escSvg=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const trunc=(s,n)=>{s=String(s??'');return s.length>n?s.slice(0,n-1)+'…':s};
+  let body=`<rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="${th.bg}"/>`;
+  if(title)body+=`<text x="${W/2}" y="26" text-anchor="middle" fill="${th.fg}" font-size="14" font-weight="700" font-family="system-ui,Segoe UI,sans-serif">${escSvg(title)}</text>`;
+
+  if(kind==='bar'||kind==='line'){
+    const minV=Math.min(0,...values);
+    let maxV=Math.max(...values);
+    if(maxV<=minV)maxV=minV+1;
+    const span=maxV-minV;
+    const yOf=v=>padT+ch-((v-minV)/span)*ch;
+    for(let i=0;i<=4;i++){
+      const gv=minV+(span*i/4),gy=yOf(gv);
+      body+=`<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="${th.grid}" stroke-width="1" stroke-dasharray="${i===0?'none':'3,3'}"/>`;
+      body+=`<text x="${padL-8}" y="${(gy+4).toFixed(1)}" text-anchor="end" fill="${th.muted}" font-size="10.5" font-family="Consolas,monospace">${Number(gv.toFixed(1))}</text>`;
+    }
+    const zeroY=yOf(0);
+    if(kind==='bar'){
+      const step=cw/values.length;
+      const bw=Math.max(10,Math.min(54,step*0.62));
+      values.forEach((v,i)=>{
+        const cx=padL+step*i+step/2;
+        const y=yOf(v),top=Math.min(y,zeroY),bh=Math.max(2,Math.abs(zeroY-y));
+        const col=CHART_COLORS[i%CHART_COLORS.length];
+        body+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/>`;
+        body+=`<text x="${cx.toFixed(1)}" y="${(v>=0?top-5:top+bh+13).toFixed(1)}" text-anchor="middle" fill="${th.fg}" font-size="10.5" font-weight="600" font-family="Consolas,monospace">${Number(v.toFixed(2))}</text>`;
+        body+=`<text x="${cx.toFixed(1)}" y="${H-padB+18}" text-anchor="middle" fill="${th.muted}" font-size="11" font-family="system-ui,Segoe UI,sans-serif">${escSvg(trunc(labels[i],12))}</text>`;
+      });
+    }else{
+      const pts=values.map((v,i)=>{
+        const x=values.length===1?(padL+cw/2):(padL+(cw*i/(values.length-1)));
+        return{x,y:yOf(v),v,lbl:labels[i]};
+      });
+      const linePath=pts.map((p,i)=>`${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      if(pts.length>1){
+        const areaPath=`${linePath} L${pts[pts.length-1].x.toFixed(1)},${zeroY.toFixed(1)} L${pts[0].x.toFixed(1)},${zeroY.toFixed(1)} Z`;
+        body+=`<path d="${areaPath}" fill="${th.accent}" fill-opacity="0.16"/>`;
+      }
+      body+=`<path d="${linePath}" fill="none" stroke="${th.accent}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      pts.forEach(p=>{
+        body+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${th.accent}" stroke="${th.bg}" stroke-width="1.5"/>`;
+        body+=`<text x="${p.x.toFixed(1)}" y="${(p.y-9).toFixed(1)}" text-anchor="middle" fill="${th.fg}" font-size="10.5" font-weight="600" font-family="Consolas,monospace">${Number(p.v.toFixed(2))}</text>`;
+        body+=`<text x="${p.x.toFixed(1)}" y="${H-padB+18}" text-anchor="middle" fill="${th.muted}" font-size="11" font-family="system-ui,Segoe UI,sans-serif">${escSvg(trunc(p.lbl,12))}</text>`;
+      });
+    }
+  }else if(kind==='pie'){
+    const total=values.reduce((a,b)=>a+b,0)||1;
+    const cx=200,cy=(title?176:162),R=105;
+    let ang=-Math.PI/2;
+    values.forEach((v,i)=>{
+      const frac=v/total;
+      const col=CHART_COLORS[i%CHART_COLORS.length];
+      if(frac>=0.9999){
+        body+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${col}" stroke="${th.bg}" stroke-width="2"/>`;
+        body+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Consolas,monospace">100%</text>`;
+      }else if(frac>0){
+        const a2=ang+frac*Math.PI*2;
+        const x1=cx+R*Math.cos(ang),y1=cy+R*Math.sin(ang);
+        const x2=cx+R*Math.cos(a2),y2=cy+R*Math.sin(a2);
+        const large=frac>0.5?1:0;
+        body+=`<path d="M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${R},${R} 0 ${large},1 ${x2.toFixed(2)},${y2.toFixed(2)} Z" fill="${col}" stroke="${th.bg}" stroke-width="2"/>`;
+        if(frac>=0.07){
+          const mid=(ang+a2)/2;
+          const lx=cx+(R*0.62)*Math.cos(mid),ly=cy+(R*0.62)*Math.sin(mid)+4;
+          body+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Consolas,monospace">${(frac*100).toFixed(0)}%</text>`;
+        }
+        ang=a2;
+      }
+      const legY=(title?68:54)+i*24;
+      if(legY<H-16){
+        body+=`<rect x="348" y="${legY-10}" width="12" height="12" rx="2" fill="${col}"/>`;
+        body+=`<text x="368" y="${legY}" fill="${th.fg}" font-size="11.5" font-family="system-ui,Segoe UI,sans-serif">${escSvg(trunc(labels[i],18))} — ${Number(v.toFixed(2))} (${(frac*100).toFixed(1)}%)</text>`;
+      }
+    });
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${body}</svg>`;
+}
+function renderPyLabChart(kind,labels,values,title){
+  if(kind==='clear'){clearPyLabCharts();return}
+  const el=$('#chartOut');if(!el)return;
+  if(!lastChartSvgs.length)el.innerHTML='';
+  const svg=buildChartSvg(kind,labels,values,title);
+  lastChartSvgs.push(svg);
+  const card=document.createElement('div');
+  card.className='chart-card';
+  card.innerHTML=svg;
+  el.append(card);
+  $('#chartDlBtn').disabled=false;
+  $('#chartMeta').textContent=`${lastChartSvgs.length} SVG grafik oluşturuldu`;
+  drewChartInRun=true;
+}
+function bindChartBridge(){
+  Sk.builtins._pylab_chart=new Sk.builtin.func((cmdPy,labelsPy,valuesPy,titlePy)=>{
+    const cmd=String(Sk.ffi?Sk.ffi.remapToJs(cmdPy):cmdPy);
+    const lbls=(Sk.ffi?Sk.ffi.remapToJs(labelsPy):[])||[];
+    const vals=(Sk.ffi?Sk.ffi.remapToJs(valuesPy):[])||[];
+    const ttl=titlePy?String(Sk.ffi?Sk.ffi.remapToJs(titlePy):''):'';
+    renderPyLabChart(cmd,lbls,vals,ttl);
+    return Sk.builtin.none.none$;
+  });
+}
+$('#chartDlBtn').onclick=()=>{
+  if(!lastChartSvgs.length)return;
+  const svg=lastChartSvgs[lastChartSvgs.length-1];
+  downloadBlob(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),'pylab-grafik.svg');
+  toast('📥 Grafik SVG olarak indirildi');
+};
+$('#chartClrBtn').onclick=()=>{clearPyLabCharts();toast('🗑 Grafik alanı temizlendi')};
+
+/* ================= Türkçe Hata Tercümanı & Çözüm Önerisi ================= */
+function translatePythonError(rawMsg,code,lineNo){
+  const msg=String(rawMsg||'').trim();
+  const lines=String(code||'').split('\n');
+  const errLine=(lineNo&&lines[lineNo-1]!=null)?lines[lineNo-1]:'';
+  const prevLine=(lineNo&&lineNo>1&&lines[lineNo-2]!=null)?lines[lineNo-2]:'';
+  const mType=msg.match(/^(\w+(?:Error|Exception))/);
+  const errType=mType?mType[1]:'Hata';
+  const trLine=lineNo?` (satır ${lineNo})`:'';
+  let what='Program çalışırken beklenmeyen bir hata oluştu'+trLine+'.';
+  const fixes=[];
+
+  if(errType==='SyntaxError'||errType==='ParseError'){
+    what=`Satır ${lineNo||'?'} civarında Python yazım kuralı ihlali var.`;
+    if(/^\s*(if|elif|else|for|while|def|class|try|except|finally|with)\b/.test(errLine)&&!/:\s*(#.*)?$/.test(errLine)){
+      fixes.push('Bu satırın sonuna iki nokta üst üste (:) eklemeyi unutmuş olabilirsin.');
+    }
+    if(/^\s*(if|elif|while)\b.*[^=!<>]=[^=]/.test(errLine)){
+      fixes.push('Koşul içinde atama (=) yerine eşitlik karşılaştırması (==) kullan.');
+    }
+    const dq=(errLine.match(/"/g)||[]).length,sq=(errLine.match(/'/g)||[]).length;
+    if(dq%2===1||sq%2===1)fixes.push('Açılan tırnak işaretinin (" veya \') aynı satırda kapandığından emin ol.');
+    const opP=(errLine.match(/\(/g)||[]).length,clP=(errLine.match(/\)/g)||[]).length;
+    if(opP!==clP||errLine.length<3){
+      fixes.push('Parantezlerin (, [, { açılış ve kapanış sayılarını kontrol et (bir önceki satırda eksik kalmış olabilir).');
+    }
+    if(/\bmatch\b/.test(code))fixes.push('match-case Python 3.10 özelliğidir; Skulpt 1.2.0 yerine if/elif/else kullan.');
+    if(!fixes.length)fixes.push('Satır sonundaki (:), tırnak işaretleri ve parantezleri kontrol et.');
+    if(prevLine.trim()&&fixes.length<2)fixes.push('Hata bir önceki satırdaki eksik parantez veya tırnaktan kaynaklanıyor olabilir.');
+  }else if(errType==='IndentationError'){
+    what=`Girinti (boşluk) hizası hatalı${trLine}. Python kod bloklarını boşluklarla ayırır.`;
+    fixes.push('if / for / while / def / class satırındaki (:) işaretinden sonra alt satırı 4 boşluk (Tab) içeriden başlat.');
+    fixes.push('Aynı bloktaki tüm satırlarda aynı miktarda boşluk kullan; Tab ve boşlukları karıştırma.');
+  }else if(errType==='NameError'){
+    const nm=msg.match(/name '([^']+)' is not defined/i);
+    if(nm){
+      what=`"${nm[1]}" adlı değişken veya fonksiyon tanımlanmamış${trLine}.`;
+      fixes.push(`"${nm[1]}" adını kullanmadan önce tanımladığından ve büyük/küçük harfleri doğru yazdığından emin ol.`);
+      fixes.push(`Metin yazmak istiyorsan tırnak içine al: "${nm[1]}"`);
+    }else{
+      what=`Tanımsız bir isim kullanıldı${trLine}.`;
+      fixes.push('Değişken/fonksiyon adını ve büyük-küçük harf yazımını kontrol et.');
+    }
+  }else if(errType==='TypeError'){
+    what=`Uyumsuz veri tipleri birlikte kullanıldı veya yanlış sayıda argüman verildi${trLine}.`;
+    if(/str|concatenate|unsupported operand/i.test(msg)){
+      fixes.push('Metin ile sayıyı "+" ile birleştirirken sayıyı str(sayi) ile metne çevir (veya f-string kullan).');
+    }
+    if(/not callable/i.test(msg))fixes.push('Bir değişkeni fonksiyon gibi () ile çağırmadığından emin ol.');
+    if(/argument/i.test(msg))fixes.push('Fonksiyona gönderdiğin parametre sayısını tanımıyla karşılaştır.');
+    if(!fixes.length)fixes.push('int(), float(), str() dönüşümleriyle veri tiplerini uyumlu hale getir.');
+  }else if(errType==='ZeroDivisionError'){
+    what=`Sıfıra bölme işlemi yapılmaya çalışıldı${trLine}.`;
+    fixes.push('Bölen değerin 0 olmadığından emin ol.');
+    fixes.push('Bölmeden önce koşul ekle: if bolen != 0:');
+  }else if(errType==='IndexError'){
+    what=`Liste veya metinde olmayan bir sıra numarasına (indeks) erişildi${trLine}.`;
+    fixes.push('Python’da indeksler 0’dan başlar; en büyük indeks len(liste) - 1 değeridir.');
+    fixes.push('Erişmeden önce listenin boş olmadığını veya indeksin aralıkta olduğunu kontrol et.');
+  }else if(errType==='KeyError'){
+    const km=msg.match(/KeyError:\s*(.+?)(?:\s+on line|$)/i);
+    what=`Sözlükte ${km?km[1]+' ':''}anahtarı bulunamadı${trLine}.`;
+    fixes.push('Anahtarı güvenle okumak için sozluk.get(anahtar, varsayilan) kullan.');
+    fixes.push('Erişmeden önce "if anahtar in sozluk:" ile kontrol et.');
+  }else if(errType==='ValueError'){
+    what=`Fonksiyona geçersiz bir değer gönderildi${trLine}.`;
+    fixes.push('int() veya float() dönüşümü yapıyorsan metnin yalnızca sayı içerdiğinden emin ol.');
+    fixes.push('Matematiksel/modül fonksiyonlarına geçerli aralıkta (ör. boş olmayan liste) değer ver.');
+  }else if(errType==='ImportError'||errType==='ModuleNotFoundError'){
+    const mm=msg.match(/(?:No module named|cannot import name)\s+'?([^'\s]+)'?/i);
+    what=`${mm?'"'+mm[1]+'" modülü':'İstenen modül'} bulunamadı${trLine}.`;
+    fixes.push('Sol çubuktaki "📚 Kütüphaneler" panelinden desteklenen modülleri kontrol et.');
+    fixes.push('Kendi modülünü çağırıyorsan çalışma alanında aynı isimde (.py uzantılı) bir dosya olduğundan emin ol.');
+  }else if(errType==='AttributeError'){
+    const am=msg.match(/has no attribute '([^']+)'/i);
+    what=`Nesne veya modülde ${am?'"'+am[1]+'" ':''}niteliği/fonksiyonu bulunamadı${trLine}.`;
+    fixes.push('Yazım hatasını kontrol et; editörde "modul." yazarak IntelliSense önerilerini görebilirsin.');
+    fixes.push('Bu özelliğin Skulpt 1.2.0 tarayıcı motorunda desteklenip desteklenmediğini kontrol et.');
+  }else if(errType==='RecursionError'){
+    what=`Bir fonksiyon kendini durmadan çok fazla kez çağırdı${trLine}.`;
+    fixes.push('Özyinelemeli fonksiyonda bir durma koşulu (base case) olduğundan emin ol.');
+  }else if(errType==='NotImplementedError'){
+    what=`Bu özellik Skulpt 1.2.0 tarayıcı motorunda henüz desteklenmiyor${trLine}.`;
+    fixes.push('Alternatif PyLab yerleşik modüllerini ("📚 Kütüphaneler") veya yerel Python’u kullan.');
+  }else{
+    fixes.push('Hata mesajındaki satır numarasını inceleyip girdileri ve değişken değerlerini "İzle" ile kontrol et.');
+  }
+  return{errType,what,fixes};
+}
+function appendErrorCard(out,rawMsg,code,lineNo){
+  const info=translatePythonError(rawMsg,code,lineNo);
+  const card=document.createElement('div');
+  card.className='err-card';
+  const jumpBtn=lineNo?`<button type="button" class="err-jump" data-jumpln="${lineNo}">↗ Satır ${lineNo}’e git</button>`:'';
+  card.innerHTML=`<div class="err-card-hd"><span class="err-badge">🩺 Türkçe Hata Tercümanı · ${esc(info.errType)}</span>${jumpBtn}</div>
+    <div class="err-card-sec"><b>Ne oldu?</b><div style="margin-top:2px">${esc(info.what)}</div></div>
+    <div class="err-card-sec"><b>Nasıl düzeltirsin?</b><ul>${info.fixes.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`;
+  out.append(card);
+  out.scrollTop=out.scrollHeight;
+}
+$('#outK').addEventListener('click',e=>{
+  const b=e.target.closest('[data-jumpln]');
+  if(b)edIDE.scrollToLine(+b.dataset.jumpln,true);
+});
+
 /* ================= PyLab: Python Çalıştırıcı (Skulpt 1.2.0) ================= */
 function stageW(){const p=$('#panel');return Math.max(280,Math.min(560,(p?p.clientWidth:420)-30))}
 function setRunUI(on){['runK','traceK'].forEach(id=>{const b=$('#'+id);if(b)b.disabled=on});const s=$('#stopK');if(s)s.disabled=!on}
@@ -1742,8 +2452,10 @@ function runPython(code){
   const stage=$('#stageK');
   try{if(Sk.TurtleGraphics&&Sk.TurtleGraphics.reset)Sk.TurtleGraphics.reset()}catch(e){}
   clearCachedUserModules();
+  drewChartInRun=false;
   stage.innerHTML='';
   running=true;stopReq=false;setRunUI(true);
+  bindChartBridge();
   Sk.configure({
     output:t=>{lastConsoleText+=t;appendOut(out,t)},
     read:pylabSkulptRead,
@@ -1755,22 +2467,26 @@ function runPython(code){
   Sk.TurtleGraphics.width=stageW();
   Sk.TurtleGraphics.height=300;
   Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,fstrFix(code),true),{'*':()=>{if(stopReq)throw'Program kullanıcı tarafından durduruldu.'}})
-    .then(()=>{appendOut(out,'\n✔ Program tamamlandı.\n','ok');if(usesTurtle&&curPanel==='console')appendOut(out,'🐢 Çizimi görmek için “TURTLE” sekmesine bak.\n','hint')})
+    .then(()=>{
+      appendOut(out,'\n✔ Program tamamlandı.\n','ok');
+      if(usesTurtle&&curPanel==='console')appendOut(out,'🐢 Çizimi görmek için “TURTLE” sekmesine bak.\n','hint');
+      if(drewChartInRun){
+        appendOut(out,'📊 Grafiği görmek için “GRAFİK” sekmesi açıldı.\n','hint');
+        showPanel('chart');
+      }
+    })
     .catch(e=>{
       const msg=typeof e==='string'?e:(e&&e.toString?e.toString():String(e));
       const trMsg=msg.replace(/ on line (\d+)/,' (satır $1)');
       appendOut(out,'\n✖ '+trMsg+'\n','err');
-      const m=msg.match(/^(\w+Error)/);
-      const hint=(m&&HINTS[m[1]])?HINTS[m[1]]:'';
-      if(hint)appendOut(out,'💡 '+hint+'\n','hint');
-      if(m&&m[1]==='SyntaxError'&&/\bmatch\b/.test(code))appendOut(out,'💡 match-case Python 3.10 ile geldi; bu tarayıcı motoru desteklemez, bilgisayarında dene.\n','hint');
       const lm=msg.match(/(?:on line|satır)\s+(\d+)/i);
       const tb=(e&&Array.isArray(e.traceback)&&e.traceback.length)?e.traceback[e.traceback.length-1].lineno:null;
       const ln=lm?+lm[1]:(tb?+tb:null);
-      if(ln)setEdError(ln,trMsg+(hint?' — '+hint:''));
+      if(!/durduruldu/.test(msg))appendErrorCard(out,msg,code,ln);
+      if(ln)setEdError(ln,trMsg);
       if(curPanel!=='console'&&!/durduruldu/.test(msg))showPanel('console');
     })
-    .finally(()=>{running=false;pendingInput=null;setRunUI(false)});
+    .finally(()=>{try{delete Sk.builtins._pylab_chart}catch(_){}running=false;pendingInput=null;setRunUI(false)});
 }
 function stopPython(){
   if(!running)return;stopReq=true;
@@ -2296,7 +3012,7 @@ function createCodeIDE(cfg){
     const it=acList[idx];if(!it)return;
     const s=acCtx.start,e2=acCtx.end,v=ta.value;
     let ins=it.insert,off=it.cursorOffset||0;
-    if(it.kind==='mt'&&v[e2]==='('){ins=it.name;off=0}
+    if((it.kind==='mt'||it.kind==='fn'||it.kind==='cl')&&v[e2]==='('){ins=it.name;off=0}
     ta.setRangeText(ins,s,e2,'end');
     if(off<0)ta.selectionStart=ta.selectionEnd=s+ins.length+off;
     closeAc();notifyEdit();ensureCaretVisible();updateSigHelp();ta.focus();
@@ -2306,8 +3022,20 @@ function createCodeIDE(cfg){
     const pos=ta.selectionStart,v=ta.value;
     if(!manual&&inCommentOrPlainString(v,pos)){closeAc();return}
     const before=v.slice(0,pos);
+    const modDotM=before.match(/([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)\.([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)?$/);
     const dotM=before.match(/\.([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)?$/);
     const idM=!dotM?before.match(/([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)$/):null;
+    if(modDotM){
+      const lhs=modDotM[1],pref=modDotM[2]||'',start=pos-pref.length;
+      const modPool=(typeof getModuleCompletions==='function')?getModuleCompletions(lhs,v):[];
+      if(modPool.length){
+        const pLow=pref.toLowerCase();
+        const starts=modPool.filter(x=>x.name.toLowerCase().startsWith(pLow));
+        const contains=pLow?modPool.filter(x=>!x.name.toLowerCase().startsWith(pLow)&&x.name.toLowerCase().includes(pLow)):[];
+        acList=[...starts,...contains].slice(0,16);
+        if(acList.length){acCtx={start,end:pos,prefix:pref,dot:true};acIdx=0;renderAc();return}
+      }
+    }
     if(dotM){
       const pref=dotM[1]||'',start=pos-pref.length;
       const parsed=parseUserSymbols(v,start,pos);
@@ -2323,7 +3051,8 @@ function createCodeIDE(cfg){
     if(!manual&&pref.length<2){closeAc();return}
     const start=pos-pref.length;
     const parsed=parseUserSymbols(v,start,pos);
-    const pool=[...parsed.items,...AC_BI,...AC_KW],pLow=pref.toLowerCase();
+    const modNames=(typeof getAvailableModuleItems==='function')?getAvailableModuleItems():[];
+    const pool=[...parsed.items,...modNames,...AC_BI,...AC_KW],pLow=pref.toLowerCase();
     let matches;
     if(!pLow)matches=pool;
     else{
@@ -2801,7 +3530,7 @@ function openFile(id){
 function newFile(name,code=''){
   const cur=getActive();if(cur){cur.code=ed.value;cur.caret=ed.selectionStart}
   const id='f'+(fileSeq++)+'_'+Date.now().toString(36);
-  files.push({id,name:uniqueName(name||`calisma_${files.length+1}.py`,null),code,dirty:false});
+  files.push({id,name:uniqueName(name||`calisma_${files.length+1}.py`,null),code,origCode:code,dirty:false});
   openIds.push(id);activeId=id;renamingId=null;
   resetViews();edIDE.setValue(code);renderAll();saveAll();runAnalysis(code);ed.focus();
   return id;
@@ -2874,9 +3603,9 @@ function loadFiles(){
   const s=store.get('pylab-files',null);
   if(s&&Array.isArray(s.files)){
     const seen=new Set();
-    files=s.files.filter(f=>f&&typeof f.name==='string').map((f,i)=>{let id=String(f.id||'f'+(i+1));while(seen.has(id))id+='x';seen.add(id);return{id,name:f.name,code:typeof f.code==='string'?f.code:'',dirty:false}});
+    files=s.files.filter(f=>f&&typeof f.name==='string').map((f,i)=>{let id=String(f.id||'f'+(i+1));while(seen.has(id))id+='x';seen.add(id);const c=typeof f.code==='string'?f.code:'';return{id,name:f.name,code:c,origCode:c,dirty:false}});
   }
-  if(!files.length){files=[{id:'f1',name:'merhaba.py',code:TEMPLATES[0].code,dirty:false}];}
+  if(!files.length){files=[{id:'f1',name:'merhaba.py',code:TEMPLATES[0].code,origCode:TEMPLATES[0].code,dirty:false}];}
   fileSeq=Math.max((s&&+s.seq)||0,files.length+1);
   openIds=((s&&Array.isArray(s.open))?s.open:[]).filter(id=>id===WELCOME_ID||files.some(f=>f.id===id));
   if(!openIds.length)openIds=[files[0].id];
@@ -3511,6 +4240,7 @@ $$('.ptab').forEach(b=>b.onclick=()=>showPanel(b.dataset.p));
 $('#clearBtn').onclick=()=>{
   if(curPanel==='console')$('#outK').innerHTML='';
   else if(curPanel==='stage'){try{if(Sk.TurtleGraphics&&Sk.TurtleGraphics.reset)Sk.TurtleGraphics.reset()}catch(e){}$('#stageK').innerHTML=''}
+  else if(curPanel==='chart')clearPyLabCharts();
   else if(curPanel==='trace')closeTrace();
   else if(curPanel==='security'){runAnalysis(ed.value);toast('🛡️ Analiz yenilendi')}
   else $('#explain').innerHTML='<p class="trace-empty" style="padding:4px 0">Temizlendi.</p>';
@@ -3530,22 +4260,252 @@ function dlPyAction(){
     toast('💾 '+getActiveTabName()+' indirildi');
   }catch(e){toast('✖ İndirilemedi')}
 }
+/* ================= Sıfır Bağımlılıklı Saf JS ZIP Motoru (CRC32 + UTF-8 Store/Deflate) ================= */
+const ZIP_CRC_TBL=(()=>{
+  const t=new Uint32Array(256);
+  for(let i=0;i<256;i++){
+    let c=i;
+    for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);
+    t[i]=c>>>0;
+  }
+  return t;
+})();
+function crc32(u8){
+  let c=0xffffffff;
+  for(let i=0;i<u8.length;i++)c=ZIP_CRC_TBL[(c^u8[i])&0xff]^(c>>>8);
+  return(c^0xffffffff)>>>0;
+}
+function dosDateTime(date){
+  const d=date||new Date();
+  const yr=Math.max(1980,Math.min(2107,d.getFullYear()));
+  const dosTime=((d.getHours()&31)<<11)|((d.getMinutes()&63)<<5)|((d.getSeconds()>>1)&31);
+  const dosDate=(((yr-1980)&127)<<9)|(((d.getMonth()+1)&15)<<5)|(d.getDate()&31);
+  return{dosTime,dosDate};
+}
+function buildZipBlob(entries){
+  const enc=new TextEncoder();
+  const {dosTime,dosDate}=dosDateTime(new Date());
+  const localParts=[],centralParts=[];
+  let offset=0;
+  for(const ent of entries){
+    const nameBytes=enc.encode(String(ent.name||'dosya.py'));
+    const dataBytes=(ent.data instanceof Uint8Array)?ent.data:enc.encode(String(ent.content??''));
+    const crc=crc32(dataBytes);
+    const sz=dataBytes.length;
+
+    // Local File Header (30 + nameBytes)
+    const lh=new Uint8Array(30+nameBytes.length);
+    const lv=new DataView(lh.buffer);
+    lv.setUint32(0,0x04034b50,true);
+    lv.setUint16(4,20,true); // version needed
+    lv.setUint16(6,0x0800,true); // UTF-8 flag (Bit 11)
+    lv.setUint16(8,0,true); // STORE
+    lv.setUint16(10,dosTime,true);
+    lv.setUint16(12,dosDate,true);
+    lv.setUint32(14,crc,true);
+    lv.setUint32(18,sz,true);
+    lv.setUint32(22,sz,true);
+    lv.setUint16(26,nameBytes.length,true);
+    lv.setUint16(28,0,true);
+    lh.set(nameBytes,30);
+    localParts.push(lh,dataBytes);
+
+    // Central Directory Header (46 + nameBytes)
+    const ch=new Uint8Array(46+nameBytes.length);
+    const cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true);
+    cv.setUint16(4,20,true);
+    cv.setUint16(6,20,true);
+    cv.setUint16(8,0x0800,true);
+    cv.setUint16(10,0,true);
+    cv.setUint16(12,dosTime,true);
+    cv.setUint16(14,dosDate,true);
+    cv.setUint32(16,crc,true);
+    cv.setUint32(20,sz,true);
+    cv.setUint32(24,sz,true);
+    cv.setUint16(28,nameBytes.length,true);
+    cv.setUint16(30,0,true);
+    cv.setUint16(32,0,true);
+    cv.setUint16(34,0,true);
+    cv.setUint16(36,0,true);
+    cv.setUint32(38,0,true);
+    cv.setUint32(42,offset,true);
+    ch.set(nameBytes,46);
+    centralParts.push(ch);
+
+    offset+=lh.length+dataBytes.length;
+  }
+  const cdSize=centralParts.reduce((a,b)=>a+b.length,0);
+  const eocd=new Uint8Array(22);
+  const ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true);
+  ev.setUint16(4,0,true);
+  ev.setUint16(6,0,true);
+  ev.setUint16(8,entries.length,true);
+  ev.setUint16(10,entries.length,true);
+  ev.setUint32(12,cdSize,true);
+  ev.setUint32(16,offset,true);
+  ev.setUint16(20,0,true);
+  return new Blob([...localParts,...centralParts,eocd],{type:'application/zip'});
+}
+function safeZipEntryName(rawPath){
+  let s=String(rawPath||'').replace(/\\/g,'/').trim();
+  if(!s||s.endsWith('/'))return null;
+  if(s.includes('__MACOSX/')||/(?:^|\/)\.DS_Store$/i.test(s))return null;
+  // Path traversal temizleme
+  const parts=s.split('/').filter(p=>p&&p!=='.'&&p!=='..');
+  if(!parts.length)return null;
+  const leaf=parts[parts.length-1].replace(/[:*?"<>|]+/g,'_');
+  if(!leaf||leaf.startsWith('.'))return null;
+  if(!/\.(py|txt|md|json)$/i.test(leaf))return null;
+  return leaf;
+}
+async function inflateRawBytes(u8){
+  if(typeof DecompressionStream==='undefined')throw new Error('Bu tarayıcı sıkıştırılmış (Deflate) ZIP açmayı desteklemiyor.');
+  const ds=new DecompressionStream('deflate-raw');
+  const writer=ds.writable.getWriter();
+  const resPromise=new Response(ds.readable).arrayBuffer();
+  await writer.write(u8);
+  await writer.close();
+  return new Uint8Array(await resPromise);
+}
+async function parseZipArrayBuffer(arrayBuf){
+  const u8=new Uint8Array(arrayBuf);
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+  // EOCD imzasını (0x06054b50) sondan ara
+  let eocdOff=-1;
+  const minOff=Math.max(0,u8.length-65557);
+  for(let i=u8.length-22;i>=minOff;i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocdOff=i;break}
+  }
+  if(eocdOff<0)throw new Error('Geçerli bir ZIP arşivi değil (EOCD bulunamadı).');
+  const entryCount=dv.getUint16(eocdOff+10,true);
+  const cdOffset=dv.getUint32(eocdOff+16,true);
+  const dec=new TextDecoder('utf-8',{fatal:false});
+  const out=[],skipped=[];
+  let pos=cdOffset;
+  const MAX_BYTES=2*1024*1024;
+
+  for(let i=0;i<entryCount;i++){
+    if(pos+46>u8.length||dv.getUint32(pos,true)!==0x02014b50)break;
+    const method=dv.getUint16(pos+10,true);
+    const crcExpected=dv.getUint32(pos+16,true);
+    const compSize=dv.getUint32(pos+20,true);
+    const uncompSize=dv.getUint32(pos+24,true);
+    const nameLen=dv.getUint16(pos+28,true);
+    const extraLen=dv.getUint16(pos+30,true);
+    const commentLen=dv.getUint16(pos+32,true);
+    const lhOff=dv.getUint32(pos+42,true);
+    const rawName=dec.decode(u8.subarray(pos+46,pos+46+nameLen));
+    pos+=46+nameLen+extraLen+commentLen;
+
+    const cleanName=safeZipEntryName(rawName);
+    if(!cleanName){continue}
+    if(uncompSize>MAX_BYTES||compSize>MAX_BYTES){skipped.push(cleanName+' (2 MB üstü)');continue}
+    if(lhOff+30>u8.length||dv.getUint32(lhOff,true)!==0x04034b50){skipped.push(cleanName+' (bozuk başlık)');continue}
+    const lhNameLen=dv.getUint16(lhOff+26,true);
+    const lhExtraLen=dv.getUint16(lhOff+28,true);
+    const dataStart=lhOff+30+lhNameLen+lhExtraLen;
+    if(dataStart+compSize>u8.length){skipped.push(cleanName+' (eksik veri)');continue}
+    const compSlice=u8.subarray(dataStart,dataStart+compSize);
+
+    let dataBytes;
+    if(method===0)dataBytes=compSlice;
+    else if(method===8)dataBytes=await inflateRawBytes(compSlice);
+    else{skipped.push(cleanName+' (desteklenmeyen sıkıştırma)');continue}
+
+    if(dataBytes.length>MAX_BYTES){skipped.push(cleanName+' (2 MB üstü)');continue}
+    if(crc32(dataBytes)!==crcExpected){skipped.push(cleanName+' (CRC hatası)');continue}
+    if(dataBytes.includes(0)){skipped.push(cleanName+' (ikili dosya)');continue}
+    out.push({name:cleanName,code:dec.decode(dataBytes).replace(/\r\n?/g,'\n'),size:dataBytes.length});
+  }
+  return{files:out,skipped};
+}
+window.__pylabZip={crc32,buildZipBlob,parseZipArrayBuffer,safeZipEntryName};
+
 async function zipAction(){
   saveAll();
   const all=files.map(f=>f.code).join('\n');
   const libs=libsIn(all);
   const pips=libs.length?[...new Set(libs.flatMap(l=>PIP[l].split(' ')))]:[];
   const main=getActiveTabName();
-  const readme=`# PyLab Projesi\n\nBu klasör PyLab Editör’de hazırlanan dosyaları içerir.\n\n## Kurulum\n\`\`\`\npython -m venv venv\nvenv\\Scripts\\activate        # Windows\nsource venv/bin/activate       # Linux / macOS\n${pips.length?'pip install -r requirements.txt':'# Ek kütüphane gerekmez'}\n\`\`\`\n\n## Çalıştırma\n\`\`\`\npython ${main}\n\`\`\`\n`;
+  const readme=`# PyLab Projesi\n\nBu klasör PyLab Editör’de hazırlanan dosyaları içerir.\n\n## Çalıştırma\n\`\`\`\n${pips.length?'pip install -r requirements.txt\n':''}python ${main}\n\`\`\`\n`;
+  const entries=files.map(f=>({name:f.name,content:(f.id===activeId?ed.value:f.code)}));
+  if(pips.length)entries.push({name:'requirements.txt',content:pips.join('\n')+'\n'});
+  if(!entries.some(e=>e.name.toLowerCase()==='readme.md'))entries.push({name:'README.md',content:readme});
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const zipName=`pylab-proje-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.zip`;
   try{
-    if(typeof JSZip==='undefined'){downloadBlob(new Blob([ed.value],{type:'text/x-python;charset=utf-8'}),main);toast('ZIP kütüphanesi yüklenemedi; açık dosya indirildi.');return}
-    const z=new JSZip();files.forEach(f=>z.file(f.name,f.code));
-    if(pips.length)z.file('requirements.txt',pips.join('\n')+'\n');
-    z.file('README.md',readme);
-    downloadBlob(await z.generateAsync({type:'blob'}),'pylab-proje.zip');
-    toast('⬇ pylab-proje.zip indirildi');
+    const blob=buildZipBlob(entries);
+    downloadBlob(blob,zipName);
+    toast(`📦 ${zipName} indirildi (${entries.length} dosya)`);
   }catch(e){toast('✖ ZIP oluşturulamadı')}
 }
+
+let pendingZipFiles=[];
+function openZipImportModal(parsed){
+  pendingZipFiles=parsed.files||[];
+  if(!pendingZipFiles.length){
+    toast('⚠ ZIP içinde uygun (.py, .txt, .md, .json) dosya bulunamadı.');return;
+  }
+  const skipNote=parsed.skipped&&parsed.skipped.length?` (${parsed.skipped.length} dosya güvenlik/boyut nedeniyle atlandı)`:'';
+  $('#zipImpDesc').textContent=`${pendingZipFiles.length} dosya bulundu${skipNote}. Mevcut çalışma alanıyla birleştirebilir veya değiştirebilirsiniz.`;
+  $('#zipImpList').innerHTML=pendingZipFiles.map(f=>`<li><span>🐍 ${esc(f.name)}</span><span>${(f.size/1024).toFixed(1)} KB</span></li>`).join('');
+  toggleSetPop(false);$('#cmdModal').hidden=true;$('#keyModal').hidden=true;$('#repModal').hidden=true;$('#bridgeModal').hidden=true;$('#ghCommitModal').hidden=true;$('#libSrcModal').hidden=true;$('#flowchartModal').hidden=true;$('#diffModal').hidden=true;
+  $('#zipImportModal').hidden=false;
+}
+function closeZipImportModal(){$('#zipImportModal').hidden=true;pendingZipFiles=[];if(!isWelcomeActive())ed.focus()}
+function applyZipImport(mode){
+  if(!pendingZipFiles.length){closeZipImportModal();return}
+  const list=pendingZipFiles.slice();
+  if(mode==='replace'){
+    files=[];openIds=[];activeId=null;fileSeq=1;
+    list.forEach(ent=>{
+      const id='f'+(fileSeq++)+'_'+Date.now().toString(36);
+      files.push({id,name:uniqueName(ent.name,null,true),code:ent.code,origCode:ent.code,dirty:false});
+    });
+    const first=files.find(f=>/\.py$/i.test(f.name))||files[0];
+    openIds=[first.id];activeId=first.id;
+    resetViews();edIDE.setValue(first.code);
+  }else{
+    let firstId=null;
+    list.forEach(ent=>{
+      const exist=files.find(f=>f.name.toLowerCase()===ent.name.toLowerCase());
+      if(exist){
+        exist.code=ent.code;exist.origCode=ent.code;exist.dirty=false;
+        if(!firstId)firstId=exist.id;
+      }else{
+        const id='f'+(fileSeq++)+'_'+Date.now().toString(36);
+        files.push({id,name:uniqueName(ent.name,null,true),code:ent.code,origCode:ent.code,dirty:false});
+        if(!firstId)firstId=id;
+      }
+    });
+    if(firstId){
+      if(!openIds.includes(firstId))openIds.push(firstId);
+      activeId=firstId;
+      const af=getActive();if(af)edIDE.setValue(af.code);
+    }
+  }
+  closeZipImportModal();
+  if(typeof clearCachedUserModules==='function')clearCachedUserModules();
+  renderAll();saveAll();runAnalysis(ed.value);
+  toast(`📥 ZIP’ten ${list.length} dosya ${mode==='replace'?'yüklendi':'birleştirildi'}`);
+}
+$('#zipImpClose').onclick=$('#zipImpCancel').onclick=closeZipImportModal;
+$('#zipImpMerge').onclick=()=>applyZipImport('merge');
+$('#zipImpReplace').onclick=()=>applyZipImport('replace');
+$('#zipImportModal').addEventListener('click',e=>{if(e.target===$('#zipImportModal'))closeZipImportModal()});
+$('#zipInBtn').onclick=$('#popZipIn').onclick=()=>{toggleSetPop(false);$('#zipFileIn').click()};
+$('#zipFileIn').addEventListener('change',async e=>{
+  const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
+  try{
+    const buf=await file.arrayBuffer();
+    const parsed=await parseZipArrayBuffer(buf);
+    openZipImportModal(parsed);
+  }catch(err){
+    toast('✖ '+(err&&err.message?err.message:'ZIP okunamadı'));
+  }
+});
 function exportBackupAction(){
   toggleSetPop(false);saveAll();
   const data={app:'pylab-editor',version:2,date:new Date().toISOString(),active:getActiveTabName(),
@@ -3575,7 +4535,7 @@ $('#bkFileIn').addEventListener('change',async e=>{
     if(!ok.length)throw new Error('empty');
     if(!confirm(`Yedekte ${ok.length} dosya var. Mevcut tüm dosyaların yerine geçecek. Devam edilsin mi?`))return;
     files=[];openIds=[];activeId=null;fileSeq=1;
-    ok.forEach(f=>{const id='f'+(fileSeq++)+'_'+Date.now().toString(36);files.push({id,name:uniqueName(f.name,null),code:f.code.replace(/\r\n?/g,'\n'),dirty:false})});
+    ok.forEach(f=>{const id='f'+(fileSeq++)+'_'+Date.now().toString(36);const c=f.code.replace(/\r\n?/g,'\n');files.push({id,name:uniqueName(f.name,null),code:c,origCode:c,dirty:false})});
     const act=files.find(f=>f.name===d.active)||files[0];
     openIds=[act.id];
     if(d.settings){
@@ -3887,6 +4847,7 @@ function runTrace(){
   stage.innerHTML='';
 
   running=true;stopReq=false;setRunUI(true);
+  bindChartBridge();
   const hasInput=/\binput\s*\(/.test(maskCodeStrings(code));
   Sk.builtins._pb_rec=new Sk.builtin.func((lnPy,endPy,listPy)=>{
     if(stopReq)throw new Sk.builtin.RuntimeError('__PB_STOP__');
@@ -3932,7 +4893,7 @@ function runTrace(){
       if(uLn)setEdError(uLn,errMsg);
     })
     .finally(()=>{
-      try{delete Sk.builtins._pb_rec}catch(_){}showPanel('trace');
+      try{delete Sk.builtins._pb_rec;delete Sk.builtins._pylab_chart}catch(_){}showPanel('trace');
       running=false;pendingInput=null;setRunUI(false);
       if(!steps.length){
         showTraceMessage(errMsg?`✖ ${esc(errMsg)}`:'Bu kodda izlenecek çalıştırılabilir satır bulunamadı.',errMsg?'<span class="trace-pill bad">Hata</span>':'');
@@ -4256,7 +5217,7 @@ function openRemoteTab({name,code,remote}){
     if(match.dirty&&!confirm(`“${match.name}” sekmesinde kaydedilmemiş değişiklikler var. Uzaktaki sürümle değiştirilsin mi?`)){
       openFile(match.id);return match.id;
     }
-    match.code=code;match.dirty=false;match.remote=remote;
+    match.code=code;match.origCode=code;match.dirty=false;match.remote=remote;
     const wasActive=activeId===match.id;
     if(wasActive){edIDE.setValue(code);renderAll();runAnalysis(code)}
     else openFile(match.id);
@@ -4264,7 +5225,7 @@ function openRemoteTab({name,code,remote}){
   }
   const cur=getActive();if(cur){cur.code=ed.value;cur.caret=ed.selectionStart}
   const id='f'+(fileSeq++)+'_'+Date.now().toString(36);
-  files.push({id,name:uniqueName(name,null,true),code,dirty:false,remote});
+  files.push({id,name:uniqueName(name,null,true),code,origCode:code,dirty:false,remote});
   openIds.push(id);activeId=id;renamingId=null;
   resetViews();edIDE.setValue(code);renderAll();saveAll();runAnalysis(code);ed.focus();
   return id;
@@ -4458,7 +5419,7 @@ async function performGithubPush(){
       body:JSON.stringify(payload)
     });
     if(res&&res.content&&res.content.sha)r.sha=res.content.sha;
-    f.code=ed.value;f.dirty=false;
+    f.code=ed.value;f.origCode=ed.value;f.dirty=false;
     renderAll();saveAll();
     closeGhCommitModal();
     setRemoteStatusBox($('#ghStatus'),'ok',`Commit & Push başarılı: ${r.path}`);
@@ -4791,7 +5752,7 @@ async function saveActiveSshFile(){
   }
   try{
     await bridgePost('/api/write',{sessionId:remoteState.ssh.sessionId,path:f.remote.path,content:ed.value});
-    f.code=ed.value;f.dirty=false;
+    f.code=ed.value;f.origCode=ed.value;f.dirty=false;
     renderAll();saveAll();
     setRemoteStatusBox($('#sshStatus'),'ok','Kaydedildi: '+f.remote.path);
     toast('⬆️ Sunucuya kaydedildi: '+f.name);
@@ -4930,6 +5891,31 @@ const LIBRARY_CATALOG=[
           ['.strftime("%d.%m.%Y")','Tarihi özel biçime çevirir']
         ],
         example:`# datetime.py — Tarih ve Saat Örneği\nimport datetime\n\nsimdi = datetime.datetime.now()\nbugun = datetime.date.today()\nbir_hafta_sonra = bugun + datetime.timedelta(days=7)\nprint("Şu an:", simdi.strftime("%d.%m.%Y %H:%M:%S"))\nprint("Bugün:", bugun.strftime("%d.%m.%Y"))\nprint("7 gün sonra:", bir_hafta_sonra.strftime("%d.%m.%Y"))\n`
+      },
+      {
+        mod:'fizik',file:'fizik.py',badge:'adv',badgeLbl:'Gelişmiş',hasSource:true,
+        desc:'PyLab yerleşik fizik modülü: hız, ivme, kinetik/potansiyel enerji ve Ohm kanunu.',
+        fns:[
+          ['fizik.hiz(yol, zaman)','Ortalama hız (v = x / t)'],
+          ['fizik.ivme(v0, v1, t)','İvme hesabı (a = (v1 - v0) / t)'],
+          ['fizik.kinetik_enerji(m, v)','Kinetik enerji (0.5 * m * v^2)'],
+          ['fizik.potansiyel_enerji(m, h, g=9.81)','Potansiyel enerji (m * g * h)'],
+          ['fizik.ohm_kanunu(v=None, i=None, r=None)','Ohm kanunu (V = I * R)']
+        ],
+        example:`# fizik.py — Temel Fizik & Elektrik Örneği\nimport fizik\n\nprint("Hız (150m / 10s):", fizik.hiz(150, 10), "m/s")\nprint("İvme (0 -> 20 m/s, 4s):", fizik.ivme(0, 20, 4), "m/s²")\nprint("Kinetik Enerji (2kg, 10m/s):", fizik.kinetik_enerji(2, 10), "J")\nprint("Potansiyel Enerji (5kg, 8m):", round(fizik.potansiyel_enerji(5, 8), 2), "J")\nprint("Gerilim (I=2A, R=12Ω):", fizik.ohm_kanunu(i=2, r=12), "V")\nprint("Akım (V=24V, R=6Ω):", fizik.ohm_kanunu(v=24, r=6), "A")\n`
+      },
+      {
+        mod:'donusum',file:'donusum.py',badge:'adv',badgeLbl:'Gelişmiş',hasSource:true,
+        desc:'PyLab yerleşik dönüşüm modülü: sıcaklık, mesafe ve sayı tabanı (binary/hex/decimal) dönüşümleri.',
+        fns:[
+          ['donusum.c_to_f(c)','Celsius -> Fahrenheit'],
+          ['donusum.f_to_c(f)','Fahrenheit -> Celsius'],
+          ['donusum.km_to_mil(km)','Kilometre -> Mil'],
+          ['donusum.ikilik_yap(n)','Onluk -> İkilik (binary)'],
+          ['donusum.onaltilik_yap(n)','Onluk -> Onaltılık (hex)'],
+          ['donusum.ondalik_yap(s, taban=2)','Taban -> Onluk tam sayı']
+        ],
+        example:`# donusum.py — Birim & Sayı Tabanı Dönüşümü\nimport donusum\n\nprint("25 °C -> °F:", donusum.c_to_f(25))\nprint("77 °F -> °C:", round(donusum.f_to_c(77), 2))\nprint("10 km -> mil:", round(donusum.km_to_mil(10), 3))\nprint("42 -> binary:", donusum.ikilik_yap(42))\nprint("255 -> hex:", donusum.onaltilik_yap(255))\nprint("101010(2) -> decimal:", donusum.ondalik_yap("101010", 2))\n`
       }
     ]
   },
@@ -4949,6 +5935,17 @@ const LIBRARY_CATALOG=[
           ['t.speed(0)','Çizim hızını ayarlar (0 = en hızlı)']
         ],
         example:`# turtle.py — Renkli Geometrik Çizim Örneği\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\nrenkler = ["#2563eb", "#16a34a", "#f59e0b", "#dc2626", "#7c3aed", "#0891b2"]\n\nfor i in range(36):\n    t.color(renkler[i % len(renkler)])\n    t.forward(90)\n    t.right(170)\n`
+      },
+      {
+        mod:'grafik',file:'grafik.py',badge:'adv',badgeLbl:'Gelişmiş',hasSource:true,
+        desc:'PyLab tema uyumlu SVG grafik modülü: sütun, çizgi ve pasta grafiği üretir.',
+        fns:[
+          ['grafik.cizgi(etiketler, degerler, baslik="")','Çizgi grafiği çizer'],
+          ['grafik.sutun(etiketler, degerler, baslik="")','Sütun grafiği çizer'],
+          ['grafik.pasta(etiketler, degerler, baslik="")','Pasta grafiği çizer'],
+          ['grafik.temizle()','Grafik alanını temizler']
+        ],
+        example:`# grafik.py — Tema Uyumlu SVG Grafik Örneği\nimport grafik\n\ndersler = ["Python", "Algoritma", "Ağ", "Web", "Veri Tabanı"]\nnotlar = [88, 76, 92, 81, 95]\n\ngrafik.sutun(dersler, notlar, "Sınıf Ders Ortalamaları")\ngrafik.pasta(["Geçti", "Koşullu", "Kaldı"], [72, 18, 10], "Başarı Dağılımı")\nprint("2 SVG grafik oluşturuldu — GRAFİK sekmesinde görüntülenir.")\n`
       }
     ]
   },
@@ -4983,6 +5980,18 @@ const LIBRARY_CATALOG=[
           ['string.punctuation','Noktalama işaretleri kümesi']
         ],
         example:`# string.py — Karakter Kümeleri & Parola Üretici\nimport string\nimport random\n\nprint("Harfler:", string.ascii_letters[:10] + "...")\nprint("Rakamlar:", string.digits)\nprint("Noktalama:", string.punctuation[:10] + "...")\n\nhavuz = string.ascii_letters + string.digits + "!@#$"\nparola = "".join([random.choice(havuz) for _ in range(12)])\nprint("Örnek parola:", parola)\n`
+      },
+      {
+        mod:'metin_analiz',file:'metin_analiz.py',badge:'adv',badgeLbl:'Gelişmiş',hasSource:true,
+        desc:'PyLab metin analiz modülü: kelime sayma, karakter frekansı, en uzun kelime, palindrom ve başlık biçimi.',
+        fns:[
+          ['metin_analiz.kelime_say(metin)','Toplam kelime sayısını döndürür'],
+          ['metin_analiz.karakter_frekansi(metin)','Karakter tekrar sıklığı'],
+          ['metin_analiz.en_uzun_kelime(metin)','En uzun kelimeyi bulur'],
+          ['metin_analiz.palindrom_mu(metin)','Palindrom kontrolü'],
+          ['metin_analiz.baslik_yap(metin)','Başlık düzenine çevirir']
+        ],
+        example:`# metin_analiz.py — Metin Analiz Örneği\nimport metin_analiz\n\nmetin = "Çınarcık MYO Python laboratuvarı çok keyifli!"\nprint("Kelime sayısı:", metin_analiz.kelime_say(metin))\nprint("En uzun kelime:", metin_analiz.en_uzun_kelime(metin))\nprint("Başlık:", metin_analiz.baslik_yap("python PROGRAMLAMA lab"))\nprint("'Ey edip Adana da pide ye' palindrom mu?", metin_analiz.palindrom_mu("Ey edip Adana da pide ye"))\nprint("Karakter frekansı ('pylab'):", metin_analiz.karakter_frekansi("pylab"))\n`
       }
     ]
   },
@@ -5034,6 +6043,18 @@ const LIBRARY_CATALOG=[
           ['veriyapilari.ikili_arama(liste, hedef)','Sıralı listede hızlı arama']
         ],
         example:`# veriyapilari.py — Yığın, Kuyruk ve İkili Arama\nimport veriyapilari\n\ny = veriyapilari.Yigin()\ny.ekle("A"); y.ekle("B"); y.ekle("C")\nprint("Yığın:", y, "| Çıkarılan:", y.cikar())\n\nk = veriyapilari.Kuyruk()\nk.ekle("1. Öğrenci"); k.ekle("2. Öğrenci")\nprint("Kuyruk:", k, "| Sıradaki:", k.cikar())\n\nsayilar = [3, 8, 15, 22, 37, 41, 56, 72]\nprint("37 indeks:", veriyapilari.ikili_arama(sayilar, 37))\nprint("99 indeks:", veriyapilari.ikili_arama(sayilar, 99))\n`
+      },
+      {
+        mod:'siber',file:'siber.py',badge:'adv',badgeLbl:'Gelişmiş',hasSource:true,
+        desc:'PyLab siber güvenlik eğitim modülü: parola gücü, basit hash, UTF-8 Base64 kodlama/çözme ve IPv4 doğrulama.',
+        fns:[
+          ['siber.parola_gucu(s)','Parola güç puanı (0-100) ve öneriler'],
+          ['siber.basit_hash(metin)','Deterministik 32-bit hex özet'],
+          ['siber.base64_kodla(metin)','UTF-8 güvenli Base64 kodlama'],
+          ['siber.base64_coz(kodlu)','Base64 metni çözme'],
+          ['siber.ip_dogrula(ip)','IPv4 adres doğrulama']
+        ],
+        example:`# siber.py — Siber Güvenlik Eğitim Modülü Örneği\nimport siber\n\nprint("Parola gücü:", siber.parola_gucu("PyLab2026!"))\nprint("Hash('cinarcik'):", siber.basit_hash("cinarcik"))\n\nkodlu = siber.base64_kodla("Çınarcık MYO 🚀")\nprint("Base64 kodlu:", kodlu)\nprint("Base64 çözüldü:", siber.base64_coz(kodlu))\n\nprint("192.168.1.10 geçerli mi?", siber.ip_dogrula("192.168.1.10"))\nprint("999.1.1.1 geçerli mi?", siber.ip_dogrula("999.1.1.1"))\n`
       }
     ]
   }
@@ -5189,6 +6210,510 @@ $('#libCatList').addEventListener('click',e=>{
   }
 });
 
+/* ================= Akıllı Modül IntelliSense Yardımcıları ================= */
+function resolveModuleAlias(name,code){
+  const re=/^\s*import\s+([A-Za-z_][A-Za-z0-9_]*)\s+as\s+([A-Za-z_][A-Za-z0-9_]*)\b/gm;
+  let m;
+  while((m=re.exec(String(code||'')))){
+    if(m[2]===name)return m[1];
+  }
+  return name;
+}
+function getAvailableModuleItems(){
+  const items=[],seen=new Set();
+  if(typeof LIBRARY_CATALOG!=='undefined'){
+    for(const cat of LIBRARY_CATALOG){
+      for(const it of cat.items){
+        if(seen.has(it.mod))continue;seen.add(it.mod);
+        items.push({name:it.mod,label:it.mod,insert:it.mod,kind:'md',tag:'modül',desc:it.desc.slice(0,52),cursorOffset:0});
+      }
+    }
+  }
+  if(typeof files!=='undefined'&&Array.isArray(files)){
+    for(const f of files){
+      if(!f||!/\.py$/i.test(f.name))continue;
+      const stem=f.name.replace(/\.py$/i,'');
+      if(/^[A-Za-z_][A-Za-z0-9_]*$/.test(stem)&&!seen.has(stem)){
+        seen.add(stem);
+        items.push({name:stem,label:stem,insert:stem,kind:'md',tag:'yerel',desc:'Çalışma alanı modülü ('+f.name+')',cursorOffset:0});
+      }
+    }
+  }
+  return items;
+}
+function getModuleCompletions(lhsName,code){
+  const resolved=resolveModuleAlias(lhsName,code);
+  const out=[],seen=new Set();
+  const catItem=(typeof findCatalogItem==='function')?findCatalogItem(resolved):null;
+  if(catItem&&Array.isArray(catItem.fns)){
+    for(const [rawSig,desc] of catItem.fns){
+      let sig=String(rawSig||'').trim().replace(/^[A-Za-z_]\w*\s*=\s*/,'');
+      if(sig.startsWith('.'))continue;
+      const prefix=resolved+'.';
+      if(sig.startsWith(prefix))sig=sig.slice(prefix.length);
+      const pm=sig.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*(\(([^)]*)\))?/);
+      if(!pm)continue;
+      const nm=pm[1];
+      if(seen.has(nm))continue;seen.add(nm);
+      const hasParen=!!pm[2];
+      const hasArgs=hasParen&&pm[3].trim().length>0;
+      const isCls=/^[A-Z]/.test(nm);
+      out.push({
+        name:nm,
+        label:hasParen?`${nm}(${hasArgs?'…':''})`:nm,
+        insert:hasParen?`${nm}()`:nm,
+        cursorOffset:hasArgs?-1:0,
+        kind:hasParen?(isCls?'cl':'fn'):'vr',
+        tag:isCls?'sınıf':(hasParen?'modül':'sabit'),
+        desc:desc||`${resolved}.${nm}`
+      });
+    }
+  }
+  if(typeof files!=='undefined'&&Array.isArray(files)){
+    const target=resolved.toLowerCase()+'.py';
+    const f=files.find(it=>it&&it.name&&it.name.toLowerCase()===target);
+    if(f){
+      const src=(typeof activeId!=='undefined'&&f.id===activeId&&typeof ed!=='undefined')?ed.value:f.code;
+      const outline=parseOutline(src);
+      for(const it of outline){
+        if(it.parent||seen.has(it.name))continue;seen.add(it.name);
+        const hasArgs=it.kind==='fn'&&it.params&&it.params.trim().length>0;
+        out.push({
+          name:it.name,
+          label:it.kind==='fn'?`${it.name}(${hasArgs?'…':''})`:it.name,
+          insert:it.kind==='fn'?`${it.name}()`:it.name,
+          cursorOffset:hasArgs?-1:0,
+          kind:it.kind==='cls'?'cl':'fn',
+          tag:'yerel',
+          desc:`${f.name} · satır ${it.line}`
+        });
+      }
+    }
+  }
+  return out;
+}
+
+/* ================= 🔀 Görsel Akış Şeması (SVG Flowchart) Üretici ================= */
+let flowZoom=1,lastFlowSvg='';
+function parseFlowLines(code){
+  return String(code||'').split('\n').map(raw=>{
+    const trimmed=raw.trim();
+    if(!trimmed||trimmed.startsWith('#'))return null;
+    const ind=raw.match(/^[ \t]*/)[0].replace(/\t/g,'    ').length;
+    return{ind,text:trimmed};
+  }).filter(Boolean);
+}
+function parseFlowBlock(lines,startIdx,minInd){
+  const stmts=[];let i=startIdx;
+  while(i<lines.length){
+    const {ind,text}=lines[i];
+    if(ind<minInd)break;
+    let m;
+    if((m=text.match(/^if\s+(.+):\s*(?:#.*)?$/))){
+      const yes=parseFlowBlock(lines,i+1,ind+1);i=yes.next;
+      const branches=[{cond:m[1].trim(),body:yes.stmts}];
+      let elseBody=[];
+      while(i<lines.length&&lines[i].ind===ind){
+        let em;
+        if((em=lines[i].text.match(/^elif\s+(.+):\s*(?:#.*)?$/))){
+          const eb=parseFlowBlock(lines,i+1,ind+1);i=eb.next;
+          branches.push({cond:em[1].trim(),body:eb.stmts});
+        }else if(/^else\s*:\s*(?:#.*)?$/.test(lines[i].text)){
+          const eb=parseFlowBlock(lines,i+1,ind+1);i=eb.next;elseBody=eb.stmts;break;
+        }else break;
+      }
+      // elif zincirini iç içe if'lere dönüştür
+      let node=elseBody;
+      for(let k=branches.length-1;k>=0;k--){
+        node=[{type:'if',text:branches[k].cond,yes:branches[k].body,no:node}];
+      }
+      stmts.push(node[0]);
+    }else if((m=text.match(/^(?:for|while)\s+(.+):\s*(?:#.*)?$/))){
+      const body=parseFlowBlock(lines,i+1,ind+1);i=body.next;
+      stmts.push({type:'loop',text:text.replace(/:\s*(?:#.*)?$/,''),body:body.stmts});
+    }else if((m=text.match(/^(?:async\s+)?def\s+(.+):\s*(?:#.*)?$/))){
+      const body=parseFlowBlock(lines,i+1,ind+1);i=body.next;
+      stmts.push({type:'def',text:'def '+m[1].trim(),body:body.stmts});
+    }else if((m=text.match(/^class\s+(.+):\s*(?:#.*)?$/))){
+      const body=parseFlowBlock(lines,i+1,ind+1);i=body.next;
+      stmts.push({type:'proc',text:'class '+m[1].trim()});
+    }else if(/\b(input|print)\s*\(/.test(text)){
+      stmts.push({type:'io',text});i++;
+    }else if(/^return\b/.test(text)){
+      stmts.push({type:'ret',text});i++;
+    }else{
+      stmts.push({type:'proc',text});i++;
+    }
+  }
+  return{stmts,next:i};
+}
+function buildFlowchartSvg(code){
+  const th=getChartTheme();
+  const parsed=parseFlowBlock(parseFlowLines(code),0,0).stmts;
+  let seq=0;
+  const trunc=(s,n=28)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
+  const escSvg=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const NW=184,NH=40,DW=196,DH=60,GAPY=28,GAPX=44;
+  function makeGroup(list,topY){
+    const gNodes=[],gEdges=[];
+    let y=topY,prev=null,minX=-NW/2,maxX=NW/2;
+    const grow=(l,r)=>{if(l<minX)minX=l;if(r>maxX)maxX=r};
+    const mkNode=(kind,text,x,ny,w,h)=>{const n={id:'f'+(seq++),kind,text:trunc(text,30),x,y:ny,w,h};gNodes.push(n);return n};
+    const mkEdge=(d,lbl,lx,ly)=>gEdges.push({d,lbl:lbl||'',lx:lx||0,ly:ly||0});
+    const shift=(grp,dx)=>{
+      grp.nodes.forEach(n=>n.x+=dx);
+      grp.edges.forEach(e=>{
+        e.d=e.d.replace(/([ML])(-?\d+(?:\.\d+)?),/g,(_,c,xv)=>c+(parseFloat(xv)+dx).toFixed(1)+',');
+        if(e.lbl)e.lx+=dx;
+      });
+      grp.minX+=dx;grp.maxX+=dx;
+    };
+    const absorb=(grp)=>{grp.nodes.forEach(n=>gNodes.push(n));grp.edges.forEach(e=>gEdges.push(e));grow(grp.minX,grp.maxX)};
+
+    for(const st of list){
+      if(st.type==='if'){
+        const dia=mkNode('diamond',st.text,0,y,DW,DH);
+        if(prev)mkEdge(`M${prev.x},${prev.y+prev.h} L${dia.x},${dia.y}`);
+        grow(-DW/2,DW/2);
+        const bt=y+DH+GAPY;
+        const yGrp=st.yes.length?makeGroup(st.yes,bt):null;
+        const nGrp=st.no.length?makeGroup(st.no,bt):null;
+        const ySpan=yGrp?(yGrp.maxX-yGrp.minX):90;
+        const nSpan=nGrp?(nGrp.maxX-nGrp.minX):90;
+        const yCX=-(ySpan/2+GAPX/2);
+        const nCX=(nSpan/2+GAPX/2);
+        let endY=bt+18,yEnd,nEnd;
+        if(yGrp){
+          const dx=yCX-(yGrp.minX+yGrp.maxX)/2;shift(yGrp,dx);absorb(yGrp);
+          const entX=yGrp.nodes[0].x;
+          mkEdge(`M${dia.x-dia.w/2},${dia.y+dia.h/2} L${entX},${dia.y+dia.h/2} L${entX},${yGrp.nodes[0].y}`,'Evet',dia.x-dia.w/2-22,dia.y+dia.h/2-6);
+          yEnd={x:yGrp.last.x,y:yGrp.last.y+yGrp.last.h};
+          endY=Math.max(endY,yGrp.maxY);
+        }else{
+          mkEdge(`M${dia.x-dia.w/2},${dia.y+dia.h/2} L${yCX},${dia.y+dia.h/2} L${yCX},${endY}`,'Evet',dia.x-dia.w/2-22,dia.y+dia.h/2-6);
+          yEnd={x:yCX,y:endY};grow(yCX-20,yCX+20);
+        }
+        if(nGrp){
+          const dx=nCX-(nGrp.minX+nGrp.maxX)/2;shift(nGrp,dx);absorb(nGrp);
+          const entX=nGrp.nodes[0].x;
+          mkEdge(`M${dia.x+dia.w/2},${dia.y+dia.h/2} L${entX},${dia.y+dia.h/2} L${entX},${nGrp.nodes[0].y}`,'Hayır',dia.x+dia.w/2+24,dia.y+dia.h/2-6);
+          nEnd={x:nGrp.last.x,y:nGrp.last.y+nGrp.last.h};
+          endY=Math.max(endY,nGrp.maxY);
+        }else{
+          mkEdge(`M${dia.x+dia.w/2},${dia.y+dia.h/2} L${nCX},${dia.y+dia.h/2} L${nCX},${endY}`,'Hayır',dia.x+dia.w/2+24,dia.y+dia.h/2-6);
+          nEnd={x:nCX,y:endY};grow(nCX-20,nCX+20);
+        }
+        const mergeY=endY+GAPY;
+        const merge=mkNode('dot','',0,mergeY,0,0);
+        mkEdge(`M${yEnd.x},${yEnd.y} L${yEnd.x},${mergeY} L0,${mergeY}`);
+        mkEdge(`M${nEnd.x},${nEnd.y} L${nEnd.x},${mergeY} L0,${mergeY}`);
+        prev=merge;y=mergeY+18;
+      }else if(st.type==='loop'){
+        const dia=mkNode('diamond',st.text,0,y,DW,DH);
+        if(prev)mkEdge(`M${prev.x},${prev.y+prev.h} L${dia.x},${dia.y}`);
+        grow(-DW/2,DW/2);
+        const bt=y+DH+GAPY;
+        let outY=bt+12,loopRight=DW/2+28;
+        if(st.body.length){
+          const sub=makeGroup(st.body,bt);
+          absorb(sub);
+          const loopLeft=sub.minX-24;
+          loopRight=Math.max(loopRight,sub.maxX+24);
+          const backY=sub.maxY+18;
+          mkEdge(`M0,${dia.y+dia.h} L${sub.nodes[0].x},${sub.nodes[0].y}`,'Evet',22,dia.y+dia.h+14);
+          mkEdge(`M${sub.last.x},${sub.last.y+sub.last.h} L${sub.last.x},${backY} L${loopLeft},${backY} L${loopLeft},${dia.y+dia.h/2} L${dia.x-dia.w/2},${dia.y+dia.h/2}`);
+          grow(loopLeft-12,loopRight+12);
+          outY=backY+GAPY;
+        }
+        const merge=mkNode('dot','',0,outY,0,0);
+        mkEdge(`M${dia.x+dia.w/2},${dia.y+dia.h/2} L${loopRight},${dia.y+dia.h/2} L${loopRight},${outY} L0,${outY}`,'Hayır',dia.x+dia.w/2+24,dia.y+dia.h/2-6);
+        grow(minX,loopRight+12);
+        prev=merge;y=outY+18;
+      }else{
+        const kind=st.type==='io'?'io':(st.type==='def'?'sub':'proc');
+        const box=mkNode(kind,st.text,0,y,NW,NH);
+        if(prev)mkEdge(`M${prev.x},${prev.y+prev.h} L${box.x},${box.y}`);
+        grow(-NW/2,NW/2);
+        prev=box;y+=NH+GAPY;
+      }
+    }
+    return{nodes:gNodes,edges:gEdges,minX,maxX,last:prev,maxY:prev?prev.y+prev.h:topY};
+  }
+
+  const startNode={id:'start',kind:'pill',text:'Başla',x:0,y:24,w:126,h:38};
+  const bodyGrp=makeGroup(parsed,24+38+GAPY);
+  const endY=(bodyGrp.nodes.length?bodyGrp.maxY:62)+GAPY;
+  const endNode={id:'end',kind:'pill',text:'Bitir',x:0,y:endY,w:126,h:38};
+  const allNodes=[startNode,...bodyGrp.nodes,endNode];
+  const allEdges=[...bodyGrp.edges];
+  if(bodyGrp.nodes.length){
+    allEdges.unshift({d:`M0,${startNode.y+startNode.h} L${bodyGrp.nodes[0].x},${bodyGrp.nodes[0].y}`,lbl:'',lx:0,ly:0});
+    allEdges.push({d:`M${bodyGrp.last.x},${bodyGrp.last.y+bodyGrp.last.h} L0,${endNode.y}`,lbl:'',lx:0,ly:0});
+  }else{
+    allEdges.push({d:`M0,${startNode.y+startNode.h} L0,${endNode.y}`,lbl:'',lx:0,ly:0});
+  }
+
+  const minX=Math.min(-100,bodyGrp.minX)-36;
+  const maxX=Math.max(100,bodyGrp.maxX)+36;
+  const W=Math.ceil(maxX-minX);
+  const H=Math.ceil(endNode.y+endNode.h+32);
+  const ox=-minX;
+
+  const shiftD=d=>d.replace(/([ML])(-?\d+(?:\.\d+)?),/g,(_,c,xv)=>c+(parseFloat(xv)+ox).toFixed(1)+',');
+  const edgeSvg=allEdges.map(e=>{
+    const txt=e.lbl?`<text x="${(e.lx+ox).toFixed(1)}" y="${e.ly.toFixed(1)}" text-anchor="middle" fill="${th.muted}" font-size="10.5" font-weight="700" font-family="system-ui,Segoe UI,sans-serif">${escSvg(e.lbl)}</text>`:'';
+    const hasEnd=/L/.test(e.d);
+    return `<path d="${shiftD(e.d)}" fill="none" stroke="${th.muted}" stroke-width="1.6"${hasEnd?' marker-end="url(#fcArrow)"':''}/>${txt}`;
+  }).join('');
+
+  const nodeSvg=allNodes.map(n=>{
+    const cx=n.x+ox,y=n.y;
+    if(n.kind==='dot')return `<circle cx="${cx}" cy="${y}" r="3" fill="${th.muted}"/>`;
+    if(n.kind==='pill'){
+      return `<rect x="${cx-n.w/2}" y="${y}" width="${n.w}" height="${n.h}" rx="${n.h/2}" fill="#14532d" fill-opacity="0.28" stroke="#16a34a" stroke-width="2"/><text x="${cx}" y="${y+n.h/2+4}" text-anchor="middle" fill="${th.fg}" font-size="12.5" font-weight="700" font-family="system-ui,Segoe UI,sans-serif">${escSvg(n.text)}</text>`;
+    }
+    if(n.kind==='diamond'){
+      const pts=`${cx},${y} ${cx+n.w/2},${y+n.h/2} ${cx},${y+n.h} ${cx-n.w/2},${y+n.h/2}`;
+      return `<polygon points="${pts}" fill="#78350f" fill-opacity="0.28" stroke="#d97706" stroke-width="1.8"/><text x="${cx}" y="${y+n.h/2+4}" text-anchor="middle" fill="${th.fg}" font-size="11" font-weight="600" font-family="Consolas,monospace">${escSvg(n.text)}</text>`;
+    }
+    if(n.kind==='io'){
+      const sk=14;
+      const pts=`${cx-n.w/2+sk},${y} ${cx+n.w/2+sk/2},${y} ${cx+n.w/2-sk},${y+n.h} ${cx-n.w/2-sk/2},${y+n.h}`;
+      return `<polygon points="${pts}" fill="#4c1d95" fill-opacity="0.28" stroke="#8b5cf6" stroke-width="1.8"/><text x="${cx}" y="${y+n.h/2+4}" text-anchor="middle" fill="${th.fg}" font-size="11" font-family="Consolas,monospace">${escSvg(n.text)}</text>`;
+    }
+    const stroke=n.kind==='sub'?'#0ea5e9':th.accent;
+    return `<rect x="${cx-n.w/2}" y="${y}" width="${n.w}" height="${n.h}" rx="5" fill="${stroke}" fill-opacity="0.16" stroke="${stroke}" stroke-width="1.6"/>${n.kind==='sub'?`<line x1="${cx-n.w/2+10}" y1="${y}" x2="${cx-n.w/2+10}" y2="${y+n.h}" stroke="${stroke}" stroke-width="1.4"/><line x1="${cx+n.w/2-10}" y1="${y}" x2="${cx+n.w/2-10}" y2="${y+n.h}" stroke="${stroke}" stroke-width="1.4"/>`:''}<text x="${cx}" y="${y+n.h/2+4}" text-anchor="middle" fill="${th.fg}" font-size="11" font-family="Consolas,monospace">${escSvg(n.text)}</text>`;
+  }).join('');
+
+  const svg=`<svg id="flowSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+    <defs><marker id="fcArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${th.muted}"/></marker></defs>
+    <rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="${th.bg}"/>
+    ${edgeSvg}${nodeSvg}
+  </svg>`;
+  return{svg,count:allNodes.filter(n=>n.kind!=='dot').length,width:W,height:H};
+}
+function applyFlowZoom(z){
+  flowZoom=Math.max(0.5,Math.min(2.0,Math.round(z*100)/100));
+  $('#flowStage').style.transform=`scale(${flowZoom})`;
+  $('#flowZoomVal').textContent=Math.round(flowZoom*100)+'%';
+}
+function openFlowchartModal(){
+  if(isWelcomeActive()){toast('Akış şeması için önce bir .py dosyası açın.');return}
+  toggleSetPop(false);$('#cmdModal').hidden=true;$('#keyModal').hidden=true;$('#repModal').hidden=true;$('#bridgeModal').hidden=true;$('#ghCommitModal').hidden=true;$('#libSrcModal').hidden=true;
+  const res=buildFlowchartSvg(ed.value);
+  lastFlowSvg=res.svg;
+  $('#flowStage').innerHTML=res.svg;
+  $('#flowMeta').textContent=`${getActiveTabName()} · ${res.count} düğüm`;
+  applyFlowZoom(1);
+  $('#flowchartModal').hidden=false;
+}
+function closeFlowchartModal(){$('#flowchartModal').hidden=true;if(!isWelcomeActive())ed.focus()}
+$('#flowBtn').onclick=openFlowchartModal;
+$('#flowClose').onclick=closeFlowchartModal;
+$('#flowZoomOut').onclick=()=>applyFlowZoom(flowZoom-0.15);
+$('#flowZoomIn').onclick=()=>applyFlowZoom(flowZoom+0.15);
+$('#flowZoomReset').onclick=()=>applyFlowZoom(1);
+$('#flowDlBtn').onclick=()=>{
+  if(!lastFlowSvg)return;
+  const stem=getActiveTabName().replace(/\.py$/i,'')||'program';
+  downloadBlob(new Blob([lastFlowSvg],{type:'image/svg+xml;charset=utf-8'}),`${stem}-akis-semasi.svg`);
+  toast('📥 Akış şeması SVG olarak indirildi');
+};
+$('#flowchartModal').addEventListener('click',e=>{if(e.target===$('#flowchartModal'))closeFlowchartModal()});
+
+/* ================= ⚖️ Yan Yana Kod Karşılaştırıcı (LCS Diff Viewer) ================= */
+let diffOnlyChanges=false;
+function computeLineDiff(oldStr,newStr){
+  const a=String(oldStr??'').replace(/\r\n?/g,'\n').split('\n');
+  const b=String(newStr??'').replace(/\r\n?/g,'\n').split('\n');
+  let pre=0;
+  while(pre<a.length&&pre<b.length&&a[pre]===b[pre])pre++;
+  let aEnd=a.length,bEnd=b.length;
+  while(aEnd>pre&&bEnd>pre&&a[aEnd-1]===b[bEnd-1]){aEnd--;bEnd--}
+
+  const ops=[];
+  for(let i=0;i<pre;i++)ops.push({t:'eq',l:i+1,r:i+1,lt:a[i],rt:b[i]});
+
+  const midA=a.slice(pre,aEnd),midB=b.slice(pre,bEnd);
+  const m=midA.length,n=midB.length;
+  if(m*n<=1440000){
+    const W=n+1;
+    const dp=new Uint16Array((m+1)*W);
+    for(let i=m-1;i>=0;i--){
+      for(let j=n-1;j>=0;j--){
+        if(midA[i]===midB[j])dp[i*W+j]=dp[(i+1)*W+(j+1)]+1;
+        else{const v1=dp[(i+1)*W+j],v2=dp[i*W+(j+1)];dp[i*W+j]=v1>=v2?v1:v2}
+      }
+    }
+    let i=0,j=0;
+    while(i<m&&j<n){
+      if(midA[i]===midB[j]){ops.push({t:'eq',l:pre+i+1,r:pre+j+1,lt:midA[i],rt:midB[j]});i++;j++}
+      else if(dp[(i+1)*W+j]>=dp[i*W+(j+1)]){ops.push({t:'del',l:pre+i+1,lt:midA[i]});i++}
+      else{ops.push({t:'add',r:pre+j+1,rt:midB[j]});j++}
+    }
+    while(i<m){ops.push({t:'del',l:pre+i+1,lt:midA[i]});i++}
+    while(j<n){ops.push({t:'add',r:pre+j+1,rt:midB[j]});j++}
+  }else{
+    for(let i=0;i<m;i++)ops.push({t:'del',l:pre+i+1,lt:midA[i]});
+    for(let j=0;j<n;j++)ops.push({t:'add',r:pre+j+1,rt:midB[j]});
+  }
+
+  for(let k=0;k<a.length-aEnd;k++){
+    ops.push({t:'eq',l:aEnd+k+1,r:bEnd+k+1,lt:a[aEnd+k],rt:b[bEnd+k]});
+  }
+
+  // ardışık del/add bloklarını yan yana satırlara hizala
+  const rows=[];let added=0,removed=0;
+  for(let p=0;p<ops.length;){
+    if(ops[p].t==='eq'){rows.push({type:'same',l:ops[p].l,r:ops[p].r,lt:ops[p].lt,rt:ops[p].rt});p++;continue}
+    const dels=[],adds=[];
+    while(p<ops.length&&ops[p].t==='del'){dels.push(ops[p++]);removed++}
+    while(p<ops.length&&ops[p].t==='add'){adds.push(ops[p++]);added++}
+    const len=Math.max(dels.length,adds.length);
+    for(let k=0;k<len;k++){
+      const d=dels[k]||null,ad=adds[k]||null;
+      rows.push({type:(d&&ad)?'mod':(d?'del':'add'),l:d?d.l:'',r:ad?ad.r:'',lt:d?d.lt:null,rt:ad?ad.rt:null});
+    }
+  }
+  return{added,removed,rows};
+}
+window.__pylabDiff={computeLineDiff};
+
+function renderDiffView(){
+  const f=getActive();if(!f)return;
+  const srcVal=$('#diffSource').value;
+  let oldCode='',leftLabel='Uzak / İlk Sürüm';
+  if(srcVal==='__orig__'){
+    oldCode=(f.origCode!=null)?f.origCode:f.code;
+    leftLabel=f.remote?`${f.name} (Uzak Sürüm)`:`${f.name} (Başlangıç Sürümü)`;
+  }else{
+    const other=files.find(x=>x.id===srcVal);
+    if(other){oldCode=(other.id===activeId)?ed.value:other.code;leftLabel=other.name}
+  }
+  const newCode=ed.value;
+  $('#diffLeftHdr').textContent='Eski: '+leftLabel;
+  $('#diffRightHdr').textContent=`Yeni: ${f.name} (Güncel)`;
+
+  const res=computeLineDiff(oldCode,newCode);
+  $('#diffSummary').innerHTML=`<span class="da">+${res.added} eklendi</span> · <span class="dd">-${res.removed} silindi</span>`;
+
+  const body=$('#diffBody');
+  const rows=res.rows;
+  if(!rows.length||(!res.added&&!res.removed&&diffOnlyChanges)){
+    body.innerHTML='<p class="trace-empty" style="padding:20px;text-align:center">✅ İki sürüm birebir aynı — hiçbir fark bulunamadı.</p>';
+    return;
+  }
+  const trs=[];let hiddenSame=0;
+  for(const row of rows){
+    if(diffOnlyChanges&&row.type==='same'){hiddenSame++;continue}
+    if(hiddenSame){trs.push(`<tr class="diff-gap"><td colspan="6">… ${hiddenSame} değişmeyen satır gizlendi …</td></tr>`);hiddenSame=0}
+    const lCls=row.lt===null?'diff-empty':(row.type==='del'||row.type==='mod'?'diff-del':'');
+    const rCls=row.rt===null?'diff-empty':(row.type==='add'||row.type==='mod'?'diff-add':'');
+    const lSg=row.lt===null?'':(row.type==='del'||row.type==='mod'?'−':'');
+    const rSg=row.rt===null?'':(row.type==='add'||row.type==='mod'?'+':'');
+    trs.push(`<tr>
+      <td class="d-ln ${lCls}">${row.l}</td>
+      <td class="d-sg ${lCls}">${lSg}</td>
+      <td class="d-mid ${lCls}">${row.lt===null?'':esc(row.lt)}</td>
+      <td class="d-ln ${rCls}">${row.r}</td>
+      <td class="d-sg ${rCls}">${rSg}</td>
+      <td class="${rCls}">${row.rt===null?'':esc(row.rt)}</td>
+    </tr>`);
+  }
+  if(hiddenSame)trs.push(`<tr class="diff-gap"><td colspan="6">… ${hiddenSame} değişmeyen satır gizlendi …</td></tr>`);
+  body.innerHTML=`<table class="diff-tbl"><tbody>${trs.join('')}</tbody></table>`;
+}
+function openDiffModal(){
+  if(isWelcomeActive()||!getActive()){toast('Karşılaştırmak için önce bir dosya açın.');return}
+  toggleSetPop(false);$('#cmdModal').hidden=true;$('#keyModal').hidden=true;$('#repModal').hidden=true;$('#bridgeModal').hidden=true;$('#ghCommitModal').hidden=true;$('#libSrcModal').hidden=true;$('#flowchartModal').hidden=true;$('#zipImportModal').hidden=true;
+  const f=getActive();
+  const opts=[`<option value="__orig__">Uzak / İlk Sürüm (${esc(f.name)})</option>`];
+  files.filter(x=>x.id!==f.id).forEach(x=>opts.push(`<option value="${esc(x.id)}">Dosya: ${esc(x.name)}</option>`));
+  $('#diffSource').innerHTML=opts.join('');
+  $('#diffSource').value='__orig__';
+  $('#diffModal').hidden=false;
+  renderDiffView();
+}
+function closeDiffModal(){$('#diffModal').hidden=true;if(!isWelcomeActive())ed.focus()}
+$('#diffBtn').onclick=openDiffModal;
+$('#diffClose').onclick=closeDiffModal;
+$('#diffSource').onchange=renderDiffView;
+$('#diffOnlyTog').onclick=()=>{
+  diffOnlyChanges=!diffOnlyChanges;
+  $('#diffOnlyTog').classList.toggle('on',diffOnlyChanges);
+  renderDiffView();
+};
+$('#diffModal').addEventListener('click',e=>{if(e.target===$('#diffModal'))closeDiffModal()});
+
+/* ================= PWA: Service Worker, Çevrimdışı Durum & Kurulum ================= */
+let swActive=false,deferredInstallPrompt=null,waitingSw=null;
+function updateNetStatus(){
+  const el=$('#stNet');if(!el)return;
+  if(!navigator.onLine){
+    el.textContent='📡 Çevrimdışı Mod';
+    el.classList.add('st-offline');el.classList.remove('st-ready');
+  }else if(swActive){
+    el.textContent='⚡ Çevrimdışı Hazır';
+    el.classList.remove('st-offline');el.classList.add('st-ready');
+  }else{
+    el.textContent='🌐 Çevrimiçi';
+    el.classList.remove('st-offline','st-ready');
+  }
+}
+function showSwUpdateBanner(worker){
+  waitingSw=worker||waitingSw;
+  $('#swUpdateBanner').hidden=false;
+}
+$('#swReloadBtn').onclick=()=>{
+  if(waitingSw){try{waitingSw.postMessage({type:'SKIP_WAITING'})}catch(_){}}
+  location.reload();
+};
+$('#swDismissBtn').onclick=()=>{$('#swUpdateBanner').hidden=true};
+window.addEventListener('online',updateNetStatus);
+window.addEventListener('offline',updateNetStatus);
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  $('#installBtn').hidden=false;
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;
+  $('#installBtn').hidden=true;
+  toast('📲 PyLab Editör başarıyla kuruldu!');
+});
+$('#installBtn').onclick=async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  try{await deferredInstallPrompt.userChoice}catch(_){}
+  deferredInstallPrompt=null;
+  $('#installBtn').hidden=true;
+};
+function initPwa(){
+  updateNetStatus();
+  const canSw='serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
+  if(!canSw)return; // file:// üzerinde sessizce atla
+  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
+    if(reg.active){swActive=true;updateNetStatus()}
+    navigator.serviceWorker.ready.then(()=>{swActive=true;updateNetStatus()}).catch(()=>{});
+    if(reg.waiting&&navigator.serviceWorker.controller)showSwUpdateBanner(reg.waiting);
+    reg.addEventListener('updatefound',()=>{
+      const nw=reg.installing;if(!nw)return;
+      nw.addEventListener('statechange',()=>{
+        if(nw.state==='installed'&&navigator.serviceWorker.controller){
+          showSwUpdateBanner(nw);
+        }else if(nw.state==='activated'){
+          swActive=true;updateNetStatus();
+        }
+      });
+    });
+  }).catch(()=>{});
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    swActive=true;updateNetStatus();
+    if(!reloaded){reloaded=true}
+  });
+}
+
 /* ================= Komut Paleti (Ctrl+Shift+P / F1) & Kısayollar Modalı ================= */
 function getCommands(){
   const cmds=[
@@ -5196,11 +6721,14 @@ function getCommands(){
     {cat:'Çalıştır',lbl:'■ Programı Durdur',kbd:'',fn:stopPython},
     {cat:'Hata Ayıkla',lbl:'🔎 Değişkenleri Adım Adım İzle',kbd:'',fn:()=>$('#traceK').click()},
     {cat:'Analiz',lbl:'🔍 Kodu Satır Satır Açıkla',kbd:'',fn:explainCode},
+    {cat:'Analiz',lbl:'🔀 Görsel Akış Şeması Oluştur (SVG)',kbd:'',fn:openFlowchartModal},
+    {cat:'Analiz',lbl:'⚖️ Kod Karşılaştır (Diff)',kbd:'',fn:openDiffModal},
     {cat:'Analiz',lbl:'🛡️ Güvenlik ve Kod Kalitesi Analizi',kbd:'',fn:()=>{runAnalysis(ed.value);showPanel('security')}},
     {cat:'Dosya',lbl:'+ Yeni Python Dosyası',kbd:'',fn:()=>newFile()},
     {cat:'Dosya',lbl:'📂 .py Dosyası Aç / Yükle',kbd:'',fn:openPyAction},
     {cat:'Dosya',lbl:'💾 Aktif Dosyayı .py Olarak İndir',kbd:'',fn:dlPyAction},
-    {cat:'Dosya',lbl:'⬇ Tüm Projeyi ZIP Olarak İndir',kbd:'',fn:zipAction},
+    {cat:'Dosya',lbl:'📦 Çalışma Alanını ZIP İndir',kbd:'',fn:zipAction},
+    {cat:'Dosya',lbl:'📥 ZIP Projesi Yükle (İçe Aktar)',kbd:'',fn:()=>$('#zipFileIn').click()},
     {cat:'Yedek',lbl:'⬇ Çalışma Alanını Yedekle (JSON)',kbd:'',fn:exportBackupAction},
     {cat:'Yedek',lbl:'⬆ Yedekten Geri Yükle (JSON)',kbd:'',fn:()=>$('#bkFileIn').click()},
     {cat:'Düzenle',lbl:'🔎 Dosyada Bul',kbd:'Ctrl+F',fn:()=>openFind(false)},
@@ -5318,6 +6846,9 @@ document.addEventListener('keydown',e=>{
     if(!$('#ghCommitModal').hidden){e.preventDefault();closeGhCommitModal();return}
     if(!$('#bridgeModal').hidden){e.preventDefault();closeBridgeModal();return}
     if(!$('#libSrcModal').hidden){e.preventDefault();closeLibrarySource();return}
+    if(!$('#flowchartModal').hidden){e.preventDefault();closeFlowchartModal();return}
+    if(!$('#zipImportModal').hidden){e.preventDefault();closeZipImportModal();return}
+    if(!$('#diffModal').hidden){e.preventDefault();closeDiffModal();return}
     if(!setPop.hidden){e.preventDefault();toggleSetPop(false);return}
     if(!$('#findBox').hidden&&document.activeElement!==ed){e.preventDefault();closeFind();return}
     if(zenOn){e.preventDefault();toggleZen(false);return}
@@ -5367,6 +6898,7 @@ applySidebar(!!store.get('pylab-sidebar',false));
 loadFiles();
 checkShareHash();
 showPanel('console');
+initPwa();
 </script>
 </body>
 </html>

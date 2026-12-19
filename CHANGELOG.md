@@ -1,5 +1,18 @@
 # CHANGELOG.md
 
+## 2026-12-19 (Faz 5 — `📚 Kütüphaneler` Gezgini, Yerleşik Lab Modülleri & Çalışma Alanı `import`)
+- **`📚 Kütüphaneler` Etkinlik Çubuğu Görünümü:** `🧩` ve `🛡️` arasına canlı aramalı (modül adı, fonksiyon ve Türkçe açıklama üzerinden `trFold` destekli), daraltılabilir 5 kategorili gezgin eklendi:
+  - **🧮 Hesaplamalar:** `math.py`, `random.py`, `time.py`, `datetime.py` (`Standart`).
+  - **🎨 Grafik & Görselleştirme:** `turtle.py` (`Standart`).
+  - **🔤 Metin, Veri & Yapılar:** `json.py`, `re.py`, `string.py` (`Standart`).
+  - **🚀 Gelişmiş Lab Modülleri (`PYLAB_MODULES`):** Kurulumsuz saf Python 3 yerleşik modülleri `istatistik.py`, `matris.py`, `kripto.py`, `veriyapilari.py` (`Gelişmiş`).
+  - **📁 Çalışma Alanı Modülleri:** Çalışma alanındaki `.py` dosyaları otomatik listelenir (`Yerel`) ve sembolleri Anahat üzerinden tıklanabilir parçacık olarak sunulur.
+- **Birleşik Skulpt `read` Kancası (`pylabSkulptRead` + `clearCachedUserModules`):** Hem **Çalıştır** hem **Değişken İzleyici** içine bağlandı; çalışma alanı `.py` dosyalarından canlı `import` (f-string destekli `fstrFix`), önbellek temizleme ve yerleşik modüller sıfır kurulumla çalışır.
+- **Skulpt 1.2.0 Uyum İyileştirmeleri:** Skulpt 1.2.0’da eksik olan `json` modülü için güvenli, `eval()` içermeyen saf Python `json.py` uyumluluk katmanı eklendi. `re.py` kataloğu ve örneği Skulpt 1.2.0’ın gerçek desteğiyle (`search`, `findall`, `match`) hizalandı (`re.sub` desteklenmediği not edildi).
+- **Etkileşimli Kartlar & `#libSrcModal`:** `+ import` (tekrar ekleme korumalı ve açık kart durumunu koruyan), `⚡ Örnek Aç`, `👁️ Kaynağı Gör` (sözdizimi vurgulu, kopyalanabilir ve yeni sekmede açılabilir modal) ve imlece kod ekleyen fonksiyon satırları eklendi.
+- **Komut Paleti:** `📚 Kütüphaneler Panelini Aç` komutu eklendi.
+- **Doğrulama:** JS sözdizimi, 191 DOM ID bütünlüğü, `locals(` = 0, 11 `pylab-*` `localStorage` anahtarı kontrolü, `PYLAB_MODULES` Skulpt 1.2.0 uyum taraması ve canlı tarayıcı testleri (`math`, `random`, `time`, `datetime`, `json`, `re`, `string`, `istatistik`, `matris`, `kripto`, `veriyapilari` ve `yardimci.py` → `ana.py` yerel `import`, 0 JS konsol hatası) geçti.
+
 ## 2026-12-19 (Faz 4 — Güvenli Uzak Erişim & Proje Yönetimi: `☁️ Uzak Erişim`)
 - **Güvenlik Öncelikli Mimari:** GitHub PAT, SSH parolası, SSH özel anahtarı, FTP parolası ve köprü oturum jetonları **asla** `localStorage`’a yazılmaz (izinli 11 `pylab-*` anahtarı değişmedi). Panel içine kalıcı güvenlik bildirimi ve yerel olmayan şifresiz `http://` köprüleri için otomatik uyarı eklendi.
 - **Etkinlik Çubuğu `☁️ Uzak Erişim` Görünümü:** 3 alt sekmeli yeni kenar çubuğu eklendi:

@@ -32,8 +32,15 @@
 - [x] **Entegrasyon:** Komut Paleti uzak komutları, Durum Çubuğu aktif bağlantı göstergesi (`#stRemote`), `Ctrl+Alt+S` uzak kaydet/push kısayolu
 - [x] Statik, birim, SSRF ve canlı tarayıcı doğrulaması (0 konsol hatası)
 
-## Faz 5 — Gelecek Fikirler (başlanmadı)
+## Faz 5 — `📚 Kütüphaneler` (Kategorili Kütüphane Gezgini & Yerleşik Lab Modülleri)
+- [x] **Yeni Etkinlik Çubuğu Görünümü (`📚 Kütüphaneler`):** `🧩` ile `🛡️` arasında canlı aramalı, daraltılabilir 5 kategorili (`🧮 Hesaplamalar`, `🎨 Grafik & Görselleştirme`, `🔤 Metin, Veri & Yapılar`, `🚀 Gelişmiş Lab Modülleri`, `📁 Çalışma Alanı Modülleri`) gezgin
+- [x] **4 Yerleşik Saf Python Lab Modülü (`PYLAB_MODULES`):** `istatistik.py`, `matris.py`, `kripto.py`, `veriyapilari.py` (+ Skulpt 1.2.0 `json.py` uyumluluk katmanı)
+- [x] **Çalışma Alanı Çoklu Dosya `import` Desteği:** `pylabSkulptRead` ve `clearCachedUserModules` hem Çalıştır hem İzleyici içinde etkin (`yardimci.py` → `import yardimci`)
+- [x] **Etkileşimli Kartlar:** `Standart` / `Gelişmiş` / `Yerel` rozetleri, `+ import` (kart durumunu koruyarak), `⚡ Örnek Aç`, `👁️ Kaynağı Gör` (`#libSrcModal`) ve tıklanabilir fonksiyon parçacıkları
+- [x] **Komut Paleti:** `📚 Kütüphaneler Panelini Aç` komutu
+- [x] Statik, Skulpt uyumluluk ve canlı tarayıcı testleri (0 JS konsol hatası)
+
+## Faz 6 — Gelecek Fikirler (başlanmadı)
 - [ ] Skulpt/JSZip yerel kopyası ile tamamen çevrimdışı laboratuvar paketi
-- [ ] Çalışma alanındaki `.py` dosyaları arasında çoklu dosya `import` desteği
 - [ ] Öğretmen için laboratuvar ödev/otomatik test paketi içe aktarma
 - [ ] Gerçek laboratuvar bilgisayarlarında (Edge/Chrome) saha testi

@@ -574,6 +574,35 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
 .st-remote{background:rgba(255,255,255,.14)!important;font-weight:700;max-width:210px;overflow:hidden;text-overflow:ellipsis}
 .bridge-code{margin:0;padding:10px 12px;border-radius:6px;border:1px solid var(--border);background:var(--code-bg);color:var(--code-text);font-family:var(--mono);font-size:12.5px;line-height:1.55;overflow:auto;user-select:all}
 
+/* ====================== 7. Libraries Explorer (📚 Kütüphaneler) ====================== */
+.lib-cat{border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent)}
+.lib-cat summary{list-style:none;cursor:pointer;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--text);display:flex;align-items:center;gap:5px;user-select:none;background:color-mix(in srgb,var(--wb-text) 3%,transparent)}
+.lib-cat summary::before{content:'▸';font-size:10px;transition:transform .12s;display:inline-block}
+.lib-cat[open] summary::before{transform:rotate(90deg)}
+.lib-cat summary .cnt{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700}
+.lib-list{padding:5px 7px 7px;display:flex;flex-direction:column;gap:5px}
+.lib-card{border:1px solid var(--border);border-radius:5px;background:color-mix(in srgb,var(--code-bg) 55%,transparent);overflow:hidden}
+.lib-card[open]{border-color:color-mix(in srgb,var(--accent) 60%,var(--border))}
+.lib-card>summary{list-style:none;cursor:pointer;padding:6px 8px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);user-select:none;background:transparent}
+.lib-card>summary::before{content:'▸';font-size:9.5px;color:var(--muted);transition:transform .12s;display:inline-block}
+.lib-card[open]>summary::before{transform:rotate(90deg);color:var(--accent)}
+.lib-card>summary:hover{background:var(--wb-hover)}
+.lib-card .lib-nm{font-family:var(--mono);font-size:11.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib-badge{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;white-space:nowrap;flex:none;border:1px solid transparent}
+.lib-badge.b-std{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.lib-badge.b-adv{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.lib-badge.b-loc{background:var(--tip-soft);color:var(--tk-hint);border-color:color-mix(in srgb,var(--tk-hint) 35%,transparent)}
+.lib-body{padding:0 8px 8px;display:flex;flex-direction:column;gap:6px;border-top:1px solid color-mix(in srgb,var(--border) 45%,transparent)}
+.lib-desc{font-size:11px;color:var(--muted);line-height:1.4;margin:6px 0 0}
+.lib-acts{display:flex;flex-wrap:wrap;gap:4px}
+.lib-acts .btn{font-size:10.5px;padding:2px 6px}
+.lib-fns{display:flex;flex-direction:column;gap:2px}
+.lib-fn-btn{width:100%;border:0;background:color-mix(in srgb,var(--wb-side) 65%,transparent);color:var(--text);border-radius:4px;padding:4px 6px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px}
+.lib-fn-btn:hover{background:var(--accent-soft)}
+.lib-fn-sig{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--tk-fn);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-fn-ds{font-size:10.5px;color:var(--muted);line-height:1.3}
+.lib-src-pre{margin:0;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--code-bg);color:var(--code-text);font-family:var(--mono);font-size:12.5px;line-height:1.55;overflow:auto;max-height:56vh;white-space:pre;tab-size:4}
+
 @media (max-width:900px){
   .titlebar{grid-template-columns:auto 1fr auto}
   .tb-sub{display:none}
@@ -626,6 +655,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <button type="button" class="act-btn on" data-act="explorer" title="Dosya Gezgini (Ctrl+B)" aria-label="Dosya Gezgini">📁</button>
     <button type="button" class="act-btn" data-act="search" title="Kodda Ara (Ctrl+Shift+F)" aria-label="Kodda Ara">🔎</button>
     <button type="button" class="act-btn" data-act="templates" title="Hazır Lab Şablonları & Kod Parçacıkları" aria-label="Şablonlar ve Kod Parçacıkları">🧩</button>
+    <button type="button" class="act-btn" data-act="libraries" title="Kütüphaneler &amp; Yerleşik Modüller" aria-label="Kütüphaneler">📚</button>
     <button type="button" class="act-btn" data-act="security" title="Kod Kalitesi & Güvenlik Analizi" aria-label="Kod Kalitesi ve Güvenlik Analizi">
       🛡️<span class="act-badge" id="actSecBadge" hidden>0</span>
     </button>
@@ -686,7 +716,19 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
       </details>
     </div>
 
-    <!-- View 4: Security & Quality Sidebar -->
+    <!-- View 4: Libraries Explorer (📚 Kütüphaneler) -->
+    <div class="sb-view" data-sb="libraries" hidden>
+      <div class="sb-head">
+        <span class="sb-title">Kütüphaneler</span>
+        <span class="cnt" id="libTotalCnt" style="font-size:11px;color:var(--muted);font-weight:700">0</span>
+      </div>
+      <div class="sb-pad">
+        <input type="search" class="wb-inp" id="libSearchIn" placeholder="Kütüphane veya fonksiyon ara... (ör. karekök, kripto)" aria-label="Kütüphanelerde ara">
+      </div>
+      <div class="sb-scroll" id="libCatList"></div>
+    </div>
+
+    <!-- View 5: Security & Quality Sidebar -->
     <div class="sb-view" data-sb="security" hidden>
       <div class="sb-head">
         <span class="sb-title">Güvenlik & Analiz</span>
@@ -1081,6 +1123,21 @@ npm start</pre>
   </div>
 </div>
 
+<!-- ==================== 10. LIBRARY SOURCE VIEWER MODAL ==================== -->
+<div class="modal-bg" id="libSrcModal" hidden>
+  <div class="rep-modal" style="width:min(680px,calc(100% - 24px))" role="dialog" aria-modal="true" aria-label="Modül Kaynak Kodu">
+    <div class="key-hd"><span id="libSrcTitle">👁️ Modül Kaynak Kodu</span><button type="button" class="icon-btn" id="libSrcClose">×</button></div>
+    <div class="rep-body">
+      <pre class="lib-src-pre" id="libSrcCode"></pre>
+    </div>
+    <div class="rep-foot">
+      <button type="button" class="btn" id="libSrcCopy">📋 Kopyala</button>
+      <button type="button" class="btn" id="libSrcOpenTab">📄 Yeni Sekmede Aç</button>
+      <button type="button" class="btn run" id="libSrcOk">Kapat</button>
+    </div>
+  </div>
+</div>
+
 <button type="button" class="zen-exit" id="zenExit" hidden>⛶ Zen Modundan Çık · Esc</button>
 
 <script>
@@ -1257,6 +1314,410 @@ const viewSet={theme:store.get('pylab-theme','darkplus')};
 if(!THEME_NAMES[viewSet.theme])viewSet.theme='darkplus';
 let wordWrap=!!store.get('pylab-wrap',false);
 
+/* ================= PyLab Yerleşik Lab Modülleri (Skulpt 1.2.0 Uyumlu) ================= */
+const PYLAB_MODULES={
+  istatistik:{
+    file:'istatistik.py',
+    code:[
+      '# istatistik.py — PyLab Yerleşik İstatistik Modülü (Skulpt 1.2.0 uyumlu)',
+      'import math',
+      '',
+      'def _kontrol(veri):',
+      '    liste = list(veri)',
+      '    if len(liste) == 0:',
+      '        raise ValueError("Veri listesi boş olamaz.")',
+      '    return liste',
+      '',
+      'def ortalama(veri):',
+      '    """Aritmetik ortalamayı hesaplar."""',
+      '    liste = _kontrol(veri)',
+      '    return sum(liste) / float(len(liste))',
+      '',
+      'def medyan(veri):',
+      '    """Ortanca değeri (medyan) bulur."""',
+      '    sirali = sorted(_kontrol(veri))',
+      '    n = len(sirali)',
+      '    orta = n // 2',
+      '    if n % 2 == 1:',
+      '        return sirali[orta]',
+      '    return (sirali[orta - 1] + sirali[orta]) / 2.0',
+      '',
+      'def mod(veri):',
+      '    """En sık tekrar eden değeri (mod) döndürür."""',
+      '    liste = _kontrol(veri)',
+      '    sayim = {}',
+      '    for x in liste:',
+      '        sayim[x] = sayim.get(x, 0) + 1',
+      '    en_cok = max(sayim.values())',
+      '    for x in liste:',
+      '        if sayim[x] == en_cok:',
+      '            return x',
+      '    return liste[0]',
+      '',
+      'def varyans(veri, orneklem=False):',
+      '    """Popülasyon veya örneklem varyansını hesaplar."""',
+      '    liste = _kontrol(veri)',
+      '    n = len(liste)',
+      '    if orneklem and n < 2:',
+      '        raise ValueError("Örneklem varyansı için en az 2 veri gerekir.")',
+      '    ort = ortalama(liste)',
+      '    kare_toplam = sum([(x - ort) ** 2 for x in liste])',
+      '    payda = (n - 1) if orneklem else n',
+      '    return kare_toplam / float(payda)',
+      '',
+      'def standart_sapma(veri, orneklem=False):',
+      '    """Standart sapmayı hesaplar."""',
+      '    return math.sqrt(varyans(veri, orneklem))',
+      '',
+      'def min_max(veri):',
+      '    """En küçük ve en büyük değeri (min, max) demeti olarak döndürür."""',
+      '    liste = _kontrol(veri)',
+      '    return (min(liste), max(liste))',
+      ''
+    ].join('\n')
+  },
+  matris:{
+    file:'matris.py',
+    code:[
+      '# matris.py — PyLab Yerleşik Matris İşlemleri Modülü',
+      '',
+      'def olustur(satir, sutun, deger=0):',
+      '    """Belirtilen boyutlarda sabit değerli matris oluşturur."""',
+      '    if satir <= 0 or sutun <= 0:',
+      '        raise ValueError("Satır ve sütun sayısı pozitif olmalıdır.")',
+      '    return [[deger for _ in range(sutun)] for _ in range(satir)]',
+      '',
+      'def topla(a, b):',
+      '    """Aynı boyuttaki iki matrisi toplar."""',
+      '    if len(a) != len(b) or len(a[0]) != len(b[0]):',
+      '        raise ValueError("Toplama için matris boyutları eşit olmalıdır.")',
+      '    sonuc = []',
+      '    for i in range(len(a)):',
+      '        satir = []',
+      '        for j in range(len(a[0])):',
+      '            satir.append(a[i][j] + b[i][j])',
+      '        sonuc.append(satir)',
+      '    return sonuc',
+      '',
+      'def carp(a, b):',
+      '    """İki matrisi çarpar (A sütun sayısı == B satır sayısı)."""',
+      '    if len(a[0]) != len(b):',
+      '        raise ValueError("Çarpım için A sütun sayısı B satır sayısına eşit olmalıdır.")',
+      '    sonuc = olustur(len(a), len(b[0]), 0)',
+      '    for i in range(len(a)):',
+      '        for j in range(len(b[0])):',
+      '            toplam = 0',
+      '            for k in range(len(b)):',
+      '                toplam += a[i][k] * b[k][j]',
+      '            sonuc[i][j] = toplam',
+      '    return sonuc',
+      '',
+      'def transpoz(m):',
+      '    """Matrisin devriğini (transpozunu) döndürür."""',
+      '    satir = len(m)',
+      '    sutun = len(m[0])',
+      '    return [[m[i][j] for i in range(satir)] for j in range(sutun)]',
+      '',
+      'def yazdir(m, baslik=""):',
+      '    """Matrisi düzgün hizalanmış şekilde konsola yazar."""',
+      '    if baslik:',
+      '        print(baslik)',
+      '    for satir in m:',
+      '        print("[ " + "  ".join([str(x).rjust(4) for x in satir]) + " ]")',
+      ''
+    ].join('\n')
+  },
+  kripto:{
+    file:'kripto.py',
+    code:[
+      '# kripto.py — PyLab Yerleşik Kriptografi & Siber Güvenlik Eğitim Modülü',
+      '',
+      'def sezar_sifrele(metin, kaydirma=3):',
+      '    """Latin harflerini Sezar algoritmasıyla kaydırarak şifreler."""',
+      '    sonuc = []',
+      '    k = int(kaydirma) % 26',
+      '    for ch in str(metin):',
+      '        kod = ord(ch)',
+      '        if 65 <= kod <= 90:',
+      '            sonuc.append(chr((kod - 65 + k) % 26 + 65))',
+      '        elif 97 <= kod <= 122:',
+      '            sonuc.append(chr((kod - 97 + k) % 26 + 97))',
+      '        else:',
+      '            sonuc.append(ch)',
+      '    return "".join(sonuc)',
+      '',
+      'def sezar_coz(metin, kaydirma=3):',
+      '    """Sezar şifreli metni çözer."""',
+      '    return sezar_sifrele(metin, -int(kaydirma))',
+      '',
+      'def xor_sifrele(metin, anahtar):',
+      '    """Simetrik XOR şifreleme / çözme işlemi (eğitim amaçlıdır)."""',
+      '    if not anahtar:',
+      '        raise ValueError("Anahtar boş olamaz.")',
+      '    m = str(metin)',
+      '    a = str(anahtar)',
+      '    sonuc = []',
+      '    for i in range(len(m)):',
+      '        sonuc.append(chr(ord(m[i]) ^ ord(a[i % len(a)])))',
+      '    return "".join(sonuc)',
+      '',
+      'def frekans_analizi(metin):',
+      '    """Metindeki harflerin görülme sıklığını azalan sırada döndürür."""',
+      '    sayim = {}',
+      '    for ch in str(metin).upper():',
+      '        if ch.isalpha():',
+      '            sayim[ch] = sayim.get(ch, 0) + 1',
+      '    sirali = sorted(sayim.items(), key=lambda kv: (-kv[1], kv[0]))',
+      '    sonuc = {}',
+      '    for harf, adet in sirali:',
+      '        sonuc[harf] = adet',
+      '    return sonuc',
+      ''
+    ].join('\n')
+  },
+  veriyapilari:{
+    file:'veriyapilari.py',
+    code:[
+      '# veriyapilari.py — PyLab Yerleşik Veri Yapıları Modülü',
+      '',
+      'class Yigin:',
+      '    """LIFO (Son giren ilk çıkar) yığın yapısı."""',
+      '    def __init__(self):',
+      '        self._ogeler = []',
+      '',
+      '    def ekle(self, oge):',
+      '        self._ogeler.append(oge)',
+      '',
+      '    def cikar(self):',
+      '        if self.bos_mu():',
+      '            raise IndexError("Yığın boş.")',
+      '        return self._ogeler.pop()',
+      '',
+      '    def tepe(self):',
+      '        if self.bos_mu():',
+      '            raise IndexError("Yığın boş.")',
+      '        return self._ogeler[-1]',
+      '',
+      '    def bos_mu(self):',
+      '        return len(self._ogeler) == 0',
+      '',
+      '    def boyut(self):',
+      '        return len(self._ogeler)',
+      '',
+      '    def __repr__(self):',
+      '        return "Yigin(" + str(self._ogeler) + ")"',
+      '',
+      'class Kuyruk:',
+      '    """FIFO (İlk giren ilk çıkar) kuyruk yapısı."""',
+      '    def __init__(self):',
+      '        self._ogeler = []',
+      '',
+      '    def ekle(self, oge):',
+      '        self._ogeler.append(oge)',
+      '',
+      '    def cikar(self):',
+      '        if self.bos_mu():',
+      '            raise IndexError("Kuyruk boş.")',
+      '        return self._ogeler.pop(0)',
+      '',
+      '    def on(self):',
+      '        if self.bos_mu():',
+      '            raise IndexError("Kuyruk boş.")',
+      '        return self._ogeler[0]',
+      '',
+      '    def bos_mu(self):',
+      '        return len(self._ogeler) == 0',
+      '',
+      '    def boyut(self):',
+      '        return len(self._ogeler)',
+      '',
+      '    def __repr__(self):',
+      '        return "Kuyruk(" + str(self._ogeler) + ")"',
+      '',
+      'def ikili_arama(sirali_liste, hedef):',
+      '    """Sıralı listede ikili arama yapar; bulamazsa -1 döndürür."""',
+      '    sol = 0',
+      '    sag = len(sirali_liste) - 1',
+      '    while sol <= sag:',
+      '        orta = (sol + sag) // 2',
+      '        if sirali_liste[orta] == hedef:',
+      '            return orta',
+      '        if sirali_liste[orta] < hedef:',
+      '            sol = orta + 1',
+      '        else:',
+      '            sag = orta - 1',
+      '    return -1',
+      ''
+    ].join('\n')
+  },
+  json:{
+    file:'json.py',
+    code:[
+      '# json.py — Skulpt 1.2.0 için saf Python JSON modülü (PyLab uyumluluk katmanı)',
+      '',
+      'def _kacis(s):',
+      '    out = ["\\""]',
+      '    for ch in s:',
+      '        if ch == "\\"": out.append("\\\\\\"")',
+      '        elif ch == "\\\\": out.append("\\\\\\\\")',
+      '        elif ch == "\\n": out.append("\\\\n")',
+      '        elif ch == "\\r": out.append("\\\\r")',
+      '        elif ch == "\\t": out.append("\\\\t")',
+      '        else: out.append(ch)',
+      '    out.append("\\"")',
+      '    return "".join(out)',
+      '',
+      'def dumps(obj, indent=None):',
+      '    """Python nesnesini JSON metnine dönüştürür."""',
+      '    def _ser(v, lvl):',
+      '        if v is None: return "null"',
+      '        if isinstance(v, bool): return "true" if v else "false"',
+      '        if isinstance(v, (int, float)): return str(v)',
+      '        if isinstance(v, str): return _kacis(v)',
+      '        if isinstance(v, (list, tuple)):',
+      '            if not v: return "[]"',
+      '            if indent is not None:',
+      '                pad = " " * (indent * (lvl + 1))',
+      '                endp = " " * (indent * lvl)',
+      '                return "[\\n" + ",\\n".join([pad + _ser(x, lvl + 1) for x in v]) + "\\n" + endp + "]"',
+      '            return "[" + ", ".join([_ser(x, lvl + 1) for x in v]) + "]"',
+      '        if isinstance(v, dict):',
+      '            if not v: return "{}"',
+      '            items = list(v.items())',
+      '            if indent is not None:',
+      '                pad = " " * (indent * (lvl + 1))',
+      '                endp = " " * (indent * lvl)',
+      '                return "{\\n" + ",\\n".join([pad + _kacis(str(k)) + ": " + _ser(val, lvl + 1) for k, val in items]) + "\\n" + endp + "}"',
+      '            return "{" + ", ".join([_kacis(str(k)) + ": " + _ser(val, lvl + 1) for k, val in items]) + "}"',
+      '        raise TypeError("JSON serileştirme desteklenmiyor: " + str(type(v)))',
+      '    return _ser(obj, 0)',
+      '',
+      'def loads(s):',
+      '    """JSON metnini güvenli şekilde Python nesnesine dönüştürür."""',
+      '    txt = str(s)',
+      '    n = len(txt)',
+      '    pos = [0]',
+      '    def _ws():',
+      '        while pos[0] < n and txt[pos[0]] in " \\t\\r\\n":',
+      '            pos[0] += 1',
+      '    def _str():',
+      '        pos[0] += 1',
+      '        res = []',
+      '        while pos[0] < n:',
+      '            ch = txt[pos[0]]',
+      '            pos[0] += 1',
+      '            if ch == "\\"": return "".join(res)',
+      '            if ch == "\\\\" and pos[0] < n:',
+      '                esc = txt[pos[0]]',
+      '                pos[0] += 1',
+      '                if esc == "n": res.append("\\n")',
+      '                elif esc == "r": res.append("\\r")',
+      '                elif esc == "t": res.append("\\t")',
+      '                elif esc == "\\"": res.append("\\"")',
+      '                elif esc == "\\\\": res.append("\\\\")',
+      '                elif esc == "/": res.append("/")',
+      '                elif esc == "u" and pos[0] + 4 <= n:',
+      '                    res.append(chr(int(txt[pos[0]:pos[0]+4], 16)))',
+      '                    pos[0] += 4',
+      '                else: res.append(esc)',
+      '            else:',
+      '                res.append(ch)',
+      '        raise ValueError("Kapanmamış JSON metni.")',
+      '    def _num():',
+      '        st = pos[0]',
+      '        if pos[0] < n and txt[pos[0]] == "-": pos[0] += 1',
+      '        while pos[0] < n and txt[pos[0]].isdigit(): pos[0] += 1',
+      '        is_f = False',
+      '        if pos[0] < n and txt[pos[0]] == ".":',
+      '            is_f = True; pos[0] += 1',
+      '            while pos[0] < n and txt[pos[0]].isdigit(): pos[0] += 1',
+      '        if pos[0] < n and txt[pos[0]] in "eE":',
+      '            is_f = True; pos[0] += 1',
+      '            if pos[0] < n and txt[pos[0]] in "+-": pos[0] += 1',
+      '            while pos[0] < n and txt[pos[0]].isdigit(): pos[0] += 1',
+      '        raw = txt[st:pos[0]]',
+      '        return float(raw) if is_f else int(raw)',
+      '    def _val():',
+      '        _ws()',
+      '        if pos[0] >= n: raise ValueError("Beklenmeyen JSON sonu.")',
+      '        ch = txt[pos[0]]',
+      '        if ch == "\\"": return _str()',
+      '        if ch == "{":',
+      '            pos[0] += 1; obj = {}; _ws()',
+      '            if pos[0] < n and txt[pos[0]] == "}": pos[0] += 1; return obj',
+      '            while True:',
+      '                _ws()',
+      '                k = _str()',
+      '                _ws()',
+      '                if pos[0] >= n or txt[pos[0]] != ":": raise ValueError("JSON içinde : bekleniyor.")',
+      '                pos[0] += 1',
+      '                obj[k] = _val()',
+      '                _ws()',
+      '                if pos[0] < n and txt[pos[0]] == ",": pos[0] += 1; continue',
+      '                if pos[0] < n and txt[pos[0]] == "}": pos[0] += 1; return obj',
+      '                raise ValueError("JSON nesnesinde , veya } bekleniyor.")',
+      '        if ch == "[":',
+      '            pos[0] += 1; arr = []; _ws()',
+      '            if pos[0] < n and txt[pos[0]] == "]": pos[0] += 1; return arr',
+      '            while True:',
+      '                arr.append(_val())',
+      '                _ws()',
+      '                if pos[0] < n and txt[pos[0]] == ",": pos[0] += 1; continue',
+      '                if pos[0] < n and txt[pos[0]] == "]": pos[0] += 1; return arr',
+      '                raise ValueError("JSON dizisinde , veya ] bekleniyor.")',
+      '        if txt[pos[0]:pos[0]+4] == "true": pos[0] += 4; return True',
+      '        if txt[pos[0]:pos[0]+5] == "false": pos[0] += 5; return False',
+      '        if txt[pos[0]:pos[0]+4] == "null": pos[0] += 4; return None',
+      '        if ch == "-" or ch.isdigit(): return _num()',
+      '        raise ValueError("Geçersiz JSON karakteri: " + ch)',
+      '    out = _val()',
+      '    _ws()',
+      '    if pos[0] != n: raise ValueError("JSON sonunda beklenmeyen karakterler var.")',
+      '    return out',
+      ''
+    ].join('\n')
+  }
+};
+
+function pylabSkulptRead(x){
+  if(Sk.builtinFiles&&Sk.builtinFiles.files[x]!==undefined)return Sk.builtinFiles.files[x];
+  const m=String(x||'').match(/^(?:\.\/|src\/lib\/)?([A-Za-z_][A-Za-z0-9_]*)\.py$/);
+  if(m){
+    const modName=m[1];
+    if(typeof files!=='undefined'&&Array.isArray(files)){
+      const target=modName.toLowerCase()+'.py';
+      const f=files.find(it=>it&&it.name&&it.name.toLowerCase()===target);
+      if(f){
+        const src=(typeof activeId!=='undefined'&&f.id===activeId&&typeof ed!=='undefined')?ed.value:f.code;
+        return fstrFix(src);
+      }
+    }
+    if(PYLAB_MODULES[modName]){
+      return fstrFix(PYLAB_MODULES[modName].code);
+    }
+  }
+  throw "Dosya bulunamadı: '"+x+"'";
+}
+
+function clearCachedUserModules(){
+  if(Sk.builtinFiles&&Sk.builtinFiles.files){
+    delete Sk.builtinFiles.files['src/lib/json/__init__.js'];
+    delete Sk.builtinFiles.files['src/lib/json.js'];
+    delete Sk.builtinFiles.files['src/lib/json/__init__.py'];
+  }
+  const names=['turtle',...Object.keys(PYLAB_MODULES)];
+  if(typeof files!=='undefined'&&Array.isArray(files)){
+    files.forEach(f=>{
+      if(f&&f.name&&/\.py$/i.test(f.name)){
+        names.push(f.name.replace(/\.py$/i,''));
+      }
+    });
+  }
+  names.forEach(nm=>{
+    try{Sk.sysmodules.mp$del_subscript(new Sk.builtin.str(nm))}catch(_){}
+  });
+}
+
 /* ================= PyLab: Python Çalıştırıcı (Skulpt 1.2.0) ================= */
 function stageW(){const p=$('#panel');return Math.max(280,Math.min(560,(p?p.clientWidth:420)-30))}
 function setRunUI(on){['runK','traceK'].forEach(id=>{const b=$('#'+id);if(b)b.disabled=on});const s=$('#stopK');if(s)s.disabled=!on}
@@ -1280,12 +1741,12 @@ function runPython(code){
   if(!engineReady()){appendOut(out,'✖ Python motoru yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.\n','err');showPanel('console');return}
   const stage=$('#stageK');
   try{if(Sk.TurtleGraphics&&Sk.TurtleGraphics.reset)Sk.TurtleGraphics.reset()}catch(e){}
-  try{Sk.sysmodules.mp$del_subscript(new Sk.builtin.str('turtle'))}catch(e){}
+  clearCachedUserModules();
   stage.innerHTML='';
   running=true;stopReq=false;setRunUI(true);
   Sk.configure({
     output:t=>{lastConsoleText+=t;appendOut(out,t)},
-    read:x=>{if(Sk.builtinFiles===undefined||Sk.builtinFiles.files[x]===undefined)throw"Dosya bulunamadı: '"+x+"'";return Sk.builtinFiles.files[x]},
+    read:pylabSkulptRead,
     inputfun:p=>askInput(out,p),inputfunTakesPrompt:true,
     __future__:Sk.python3,yieldLimit:100,execLimit:null
   });
@@ -2289,7 +2750,7 @@ function openWelcome(){
 }
 $('#welcomeActBtn').onclick=openWelcome;
 
-function renderAll(){renderTabs();renderExplorer();edIDE.updateStatus();syncEditorVisibility()}
+function renderAll(){renderTabs();renderExplorer();edIDE.updateStatus();syncEditorVisibility();if(curAct==='libraries')renderLibraries()}
 function renderTabs(){
   const bar=$('#edTabs');
   bar.innerHTML=openIds.map(id=>{
@@ -2716,6 +3177,7 @@ function openSidebarView(name,toggleIfSame){
   $$('.act-btn[data-act]').forEach(b=>b.classList.toggle('on',b.dataset.act===name));
   $$('.sb-view').forEach(v=>v.hidden=v.dataset.sb!==name);
   if(name==='search'){setTimeout(()=>$('#gSearchIn').focus(),20);runGlobalSearch()}
+  if(name==='libraries')renderLibraries();
   if(name==='security')runAnalysis(ed.value);
   if(name==='remote'){updateBridgeHttpWarning();checkBridgeHealth(true)}
 }
@@ -3421,7 +3883,7 @@ function runTrace(){
   const out=$('#outK'),stage=$('#stageK');
   out.innerHTML='';
   try{if(Sk.TurtleGraphics&&Sk.TurtleGraphics.reset)Sk.TurtleGraphics.reset()}catch(e){}
-  try{Sk.sysmodules.mp$del_subscript(new Sk.builtin.str('turtle'))}catch(e){}
+  clearCachedUserModules();
   stage.innerHTML='';
 
   running=true;stopReq=false;setRunUI(true);
@@ -3443,7 +3905,7 @@ function runTrace(){
 
   Sk.configure({
     output:t=>{outBuf+=t;appendOut(out,t)},
-    read:x=>{if(Sk.builtinFiles===undefined||Sk.builtinFiles.files[x]===undefined)throw"Dosya bulunamadı: '"+x+"'";return Sk.builtinFiles.files[x]},
+    read:pylabSkulptRead,
     inputfun:p=>askInput(out,p).then(v=>{outBuf+=(p||'')+v+'\n';return v}),
     inputfunTakesPrompt:true,
     __future__:Sk.python3,yieldLimit:100,execLimit:hasInput?null:5000
@@ -4415,6 +4877,318 @@ $('#sshFileList').addEventListener('click',e=>{
 // Doğrulama testleri için salt yardımcı işlevler (kimlik bilgisi / token asla açılmaz)
 window.__pylabRemote={resolveCloudUrl,isInsecureRemoteBridgeUrl,parseGithubRepo,utf8ToBase64,base64ToUtf8};
 
+/* ================= 📚 Kütüphaneler Gezgini & Etkileşimli Modül Kataloğu ================= */
+const LIBRARY_CATALOG=[
+  {
+    id:'math_cat',title:'🧮 Hesaplamalar',open:true,
+    items:[
+      {
+        mod:'math',file:'math.py',badge:'std',badgeLbl:'Standart',
+        desc:'Karekök, üs, trigonometri, faktöriyel, yuvarlama ve logaritma gibi temel matematik fonksiyonları.',
+        fns:[
+          ['math.sqrt(x)','Karekök hesaplar'],
+          ['math.pow(x, y)','x üssü y hesaplar'],
+          ['math.sin(x)','Radyan cinsinden sinüs'],
+          ['math.cos(x)','Radyan cinsinden kosinüs'],
+          ['math.pi','Pi sabiti (3.14159...)'],
+          ['math.factorial(n)','n! faktöriyel hesaplar'],
+          ['math.floor(x)','Aşağı yuvarlar'],
+          ['math.ceil(x)','Yukarı yuvarlar'],
+          ['math.log(x)','Doğal logaritma (ln)']
+        ],
+        example:`# math.py — Matematik Modülü Örneği\nimport math\n\nprint("Karekök(144) =", math.sqrt(144))\nprint("2^10 =", math.pow(2, 10))\nprint("Pi sayısı =", round(math.pi, 5))\nprint("5! faktöriyel =", math.factorial(5))\nprint("floor(3.8) =", math.floor(3.8), "| ceil(3.2) =", math.ceil(3.2))\nprint("sin(90°) =", round(math.sin(math.pi / 2), 4))\nprint("ln(e) =", round(math.log(math.e), 4))\n`
+      },
+      {
+        mod:'random',file:'random.py',badge:'std',badgeLbl:'Standart',
+        desc:'Rastgele sayı üretimi, listeden seçim yapma ve karıştırma işlemleri.',
+        fns:[
+          ['random.randint(1, 100)','a ile b dahil rastgele tam sayı'],
+          ['random.choice(liste)','Listeden rastgele bir öğe seçer'],
+          ['random.shuffle(liste)','Listeyi yerinde karıştırır'],
+          ['random.random()','0.0 ile 1.0 arası ondalıklı sayı'],
+          ['random.uniform(1.0, 5.0)','Belirtilen aralıkta ondalıklı sayı']
+        ],
+        example:`# random.py — Rastgelelik Modülü Örneği\nimport random\n\nzar = random.randint(1, 6)\nprint("Atılan zar:", zar)\n\nrenkler = ["Kırmızı", "Mavi", "Yeşil", "Sarı"]\nprint("Rastgele renk:", random.choice(renkler))\n\nrandom.shuffle(renkler)\nprint("Karışık liste:", renkler)\nprint("0-1 arası:", round(random.random(), 4))\nprint("1.5-5.5 arası:", round(random.uniform(1.5, 5.5), 2))\n`
+      },
+      {
+        mod:'time',file:'time.py',badge:'std',badgeLbl:'Standart',
+        desc:'Süre ölçümü, zaman damgası alma ve bekleme (sleep) işlemleri.',
+        fns:[
+          ['time.time()','Saniye cinsinden zaman damgası'],
+          ['time.sleep(1)','Programı belirtilen saniye bekletir'],
+          ['time.ctime()','Okunabilir güncel tarih/saat metni']
+        ],
+        example:`# time.py — Zaman Ölçümü Örneği\nimport time\n\nprint("Şu an:", time.ctime())\nbas = time.time()\ntoplam = 0\nfor i in range(10000):\n    toplam += i\nbit = time.time()\nprint("Toplam:", toplam)\nprint("Geçen süre:", round((bit - bas) * 1000, 2), "ms")\n`
+      },
+      {
+        mod:'datetime',file:'datetime.py',badge:'std',badgeLbl:'Standart',
+        desc:'Tarih ve saat oluşturma, gün farkı hesaplama ve biçimlendirme.',
+        fns:[
+          ['datetime.datetime.now()','Anlık tarih ve saat'],
+          ['datetime.date.today()','Bugünün tarihi'],
+          ['datetime.timedelta(days=7)','Zaman aralığı / gün farkı'],
+          ['.strftime("%d.%m.%Y")','Tarihi özel biçime çevirir']
+        ],
+        example:`# datetime.py — Tarih ve Saat Örneği\nimport datetime\n\nsimdi = datetime.datetime.now()\nbugun = datetime.date.today()\nbir_hafta_sonra = bugun + datetime.timedelta(days=7)\nprint("Şu an:", simdi.strftime("%d.%m.%Y %H:%M:%S"))\nprint("Bugün:", bugun.strftime("%d.%m.%Y"))\nprint("7 gün sonra:", bir_hafta_sonra.strftime("%d.%m.%Y"))\n`
+      }
+    ]
+  },
+  {
+    id:'gfx_cat',title:'🎨 Grafik & Görselleştirme',open:false,
+    items:[
+      {
+        mod:'turtle',file:'turtle.py',badge:'std',badgeLbl:'Standart',
+        desc:'Kaplumbağa grafikleriyle geometrik şekiller, yıldızlar ve desenler çizme.',
+        fns:[
+          ['t = turtle.Turtle()','Yeni kaplumbağa nesnesi oluşturur'],
+          ['t.forward(100)','İleri doğru piksel ilerler'],
+          ['t.right(90)','Sağa açı kadar döner'],
+          ['t.left(90)','Sola açı kadar döner'],
+          ['t.circle(50)','Belirtilen yarıçapta çember çizer'],
+          ['t.color("blue")','Çizgi rengini ayarlar'],
+          ['t.speed(0)','Çizim hızını ayarlar (0 = en hızlı)']
+        ],
+        example:`# turtle.py — Renkli Geometrik Çizim Örneği\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\nrenkler = ["#2563eb", "#16a34a", "#f59e0b", "#dc2626", "#7c3aed", "#0891b2"]\n\nfor i in range(36):\n    t.color(renkler[i % len(renkler)])\n    t.forward(90)\n    t.right(170)\n`
+      }
+    ]
+  },
+  {
+    id:'text_cat',title:'🔤 Metin, Veri & Yapılar',open:false,
+    items:[
+      {
+        mod:'json',file:'json.py',badge:'std',badgeLbl:'Standart',
+        desc:'Python sözlük ve listelerini JSON metnine çevirme ve JSON verisi okuma.',
+        fns:[
+          ['json.dumps(nesne)','Python verisini JSON metnine çevirir'],
+          ['json.loads(metin)','JSON metnini Python nesnesine dönüştürür']
+        ],
+        example:`# json.py — Veri Serileştirme Örneği\nimport json\n\nogrenci = {\n    "ad": "Ayşe Yılmaz",\n    "bolum": "Bilgisayar Programcılığı",\n    "notlar": [85, 92, 78]\n}\n\nmetin = json.dumps(ogrenci)\nprint("JSON metni:", metin)\n\ngeri = json.loads(metin)\nprint("Öğrenci adı:", geri["ad"])\nprint("Ortalama:", round(sum(geri["notlar"]) / len(geri["notlar"]), 1))\n`
+      },
+      {
+        mod:'re',file:'re.py',badge:'std',badgeLbl:'Standart',
+        desc:'Düzenli ifadeler (Regex) ile metin içinde desen arama ve yakalama (Skulpt 1.2.0: search, findall, match desteklenir; re.sub tarayıcı motorunda yoktur).',
+        fns:[
+          ['re.search(r"desen", metin)','İlk eşleşmeyi arar'],
+          ['re.findall(r"\\d+", metin)','Tüm eşleşmeleri liste olarak döndürür'],
+          ['re.match(r"desen", metin)','Metin başındaki eşleşmeyi kontrol eder']
+        ],
+        example:`# re.py — Düzenli İfadeler Örneği\nimport re\n\nmetin = "Sınıf kodları: BP101, BP204 ve YZ305 (2026)"\nprint("Tüm sayılar:", re.findall(r"\\d+", metin))\n\neslesme = re.search(r"BP\\d{3}", metin)\nif eslesme:\n    print("İlk BP dersi:", eslesme.group(0))\n\nbas = re.match(r"Sınıf", metin)\nprint("Başlangıç eşleşti mi?", bool(bas))\n# Not: re.sub Skulpt 1.2.0'da desteklenmez; basit değişimler için str.replace() kullanın.\n`
+      },
+      {
+        mod:'string',file:'string.py',badge:'std',badgeLbl:'Standart',
+        desc:'Hazır harf, rakam ve noktalama karakter kümeleri.',
+        fns:[
+          ['string.ascii_letters','Tüm küçük ve büyük Latin harfleri'],
+          ['string.digits','0-9 rakam karakterleri'],
+          ['string.punctuation','Noktalama işaretleri kümesi']
+        ],
+        example:`# string.py — Karakter Kümeleri & Parola Üretici\nimport string\nimport random\n\nprint("Harfler:", string.ascii_letters[:10] + "...")\nprint("Rakamlar:", string.digits)\nprint("Noktalama:", string.punctuation[:10] + "...")\n\nhavuz = string.ascii_letters + string.digits + "!@#$"\nparola = "".join([random.choice(havuz) for _ in range(12)])\nprint("Örnek parola:", parola)\n`
+      }
+    ]
+  },
+  {
+    id:'adv_cat',title:'🚀 Gelişmiş Lab Modülleri',open:true,
+    items:[
+      {
+        mod:'istatistik',file:'istatistik.py',badge:'adv',badgeLbl:'Gelişmiş',hasSource:true,
+        desc:'PyLab yerleşik modülü: ortalama, medyan, mod, varyans, standart sapma ve uç değerler.',
+        fns:[
+          ['istatistik.ortalama(veriler)','Aritmetik ortalama'],
+          ['istatistik.medyan(veriler)','Ortanca değer (medyan)'],
+          ['istatistik.mod(veriler)','En sık tekrar eden değer'],
+          ['istatistik.standart_sapma(veriler)','Standart sapma'],
+          ['istatistik.varyans(veriler)','Varyans hesabı'],
+          ['istatistik.min_max(veriler)','(min, max) demeti']
+        ],
+        example:`# istatistik.py — PyLab Yerleşik Modül Örneği\nimport istatistik\n\nnotlar = [65, 72, 85, 85, 90, 78, 95, 85, 60]\nprint("Veri:", notlar)\nprint("Ortalama:", round(istatistik.ortalama(notlar), 2))\nprint("Medyan:", istatistik.medyan(notlar))\nprint("Mod:", istatistik.mod(notlar))\nprint("Varyans:", round(istatistik.varyans(notlar), 2))\nprint("Standart Sapma:", round(istatistik.standart_sapma(notlar), 2))\nprint("Min / Max:", istatistik.min_max(notlar))\n`
+      },
+      {
+        mod:'matris',file:'matris.py',badge:'adv',badgeLbl:'Gelişmiş',hasSource:true,
+        desc:'PyLab yerleşik modülü: matris oluşturma, toplama, çarpma, devrik (transpoz) ve yazdırma.',
+        fns:[
+          ['matris.olustur(2, 3, 0)','Sabit değerli matris oluşturur'],
+          ['matris.topla(A, B)','İki matrisi toplar'],
+          ['matris.carp(A, B)','İki matrisi çarpar'],
+          ['matris.transpoz(A)','Matrisin devriğini alır'],
+          ['matris.yazdir(A, "A")','Hizalı biçimde konsola yazar']
+        ],
+        example:`# matris.py — PyLab Yerleşik Modül Örneği\nimport matris\n\nA = [[1, 2], [3, 4]]\nB = [[5, 6], [7, 8]]\n\nmatris.yazdir(A, "Matris A:")\nmatris.yazdir(B, "Matris B:")\nmatris.yazdir(matris.topla(A, B), "A + B:")\nmatris.yazdir(matris.carp(A, B), "A x B:")\nmatris.yazdir(matris.transpoz(A), "A Transpoz:")\n`
+      },
+      {
+        mod:'kripto',file:'kripto.py',badge:'adv',badgeLbl:'Gelişmiş',hasSource:true,
+        desc:'Siber güvenlik eğitim modülü: Sezar şifreleme/çözme, XOR şifreleme ve frekans analizi.',
+        fns:[
+          ['kripto.sezar_sifrele(metin, 3)','Sezar ile metin şifreler'],
+          ['kripto.sezar_coz(sifreli, 3)','Sezar şifresini çözer'],
+          ['kripto.xor_sifrele(metin, "anahtar")','Simetrik XOR şifreleme/çözme'],
+          ['kripto.frekans_analizi(metin)','Harf sıklığı analizi yapar']
+        ],
+        example:`# kripto.py — Kriptografi Lab Örneği\nimport kripto\n\nmesaj = "Cinarcik MYO Python Lab"\nsifreli = kripto.sezar_sifrele(mesaj, 5)\ncozulmus = kripto.sezar_coz(sifreli, 5)\nprint("Orijinal :", mesaj)\nprint("Sezar(+5):", sifreli)\nprint("Çözülmüş :", cozulmus)\n\nxor_kod = kripto.xor_sifrele("LAB123", "K")\nprint("XOR tekrar çözüldü:", kripto.xor_sifrele(xor_kod, "K"))\nprint("Frekans:", kripto.frekans_analizi("MERHABA DUNYA"))\n`
+      },
+      {
+        mod:'veriyapilari',file:'veriyapilari.py',badge:'adv',badgeLbl:'Gelişmiş',hasSource:true,
+        desc:'PyLab yerleşik modülü: Yığın (Stack), Kuyruk (Queue) ve İkili Arama (Binary Search).',
+        fns:[
+          ['y = veriyapilari.Yigin()','LIFO yığın nesnesi'],
+          ['k = veriyapilari.Kuyruk()','FIFO kuyruk nesnesi'],
+          ['veriyapilari.ikili_arama(liste, hedef)','Sıralı listede hızlı arama']
+        ],
+        example:`# veriyapilari.py — Yığın, Kuyruk ve İkili Arama\nimport veriyapilari\n\ny = veriyapilari.Yigin()\ny.ekle("A"); y.ekle("B"); y.ekle("C")\nprint("Yığın:", y, "| Çıkarılan:", y.cikar())\n\nk = veriyapilari.Kuyruk()\nk.ekle("1. Öğrenci"); k.ekle("2. Öğrenci")\nprint("Kuyruk:", k, "| Sıradaki:", k.cikar())\n\nsayilar = [3, 8, 15, 22, 37, 41, 56, 72]\nprint("37 indeks:", veriyapilari.ikili_arama(sayilar, 37))\nprint("99 indeks:", veriyapilari.ikili_arama(sayilar, 99))\n`
+      }
+    ]
+  }
+];
+
+function getWorkspaceLibCategory(){
+  const items=(files||[]).filter(f=>f&&/\.py$/i.test(f.name)).map(f=>{
+    const stem=f.name.replace(/\.py$/i,'');
+    const validId=/^[A-Za-z_][A-Za-z0-9_]*$/.test(stem);
+    const liveCode=(f.id===activeId)?ed.value:f.code;
+    const outline=parseOutline(liveCode);
+    const fns=outline.map(it=>[
+      validId?`${stem}.${it.name}${it.kind==='fn'?'()':''}`:it.name,
+      `${it.kind==='cls'?'Sınıf':'Fonksiyon'} (satır ${it.line})`
+    ]);
+    return{
+      mod:stem,file:f.name,fileId:f.id,validId,
+      badge:'loc',badgeLbl:'Yerel',
+      desc:validId
+        ?`Çalışma alanındaki bu dosyayı başka bir dosyadan "import ${stem}" ile çağırabilirsiniz.`
+        :`⚠️ "${f.name}" dosya adı Python modül kuralına uymuyor (boşluk/özel karakter/Türkçe harf içermemeli).`,
+      fns
+    };
+  });
+  return{id:'ws_cat',title:'📁 Çalışma Alanı Modülleri',open:false,isWorkspace:true,items};
+}
+
+function findCatalogItem(modName){
+  for(const cat of LIBRARY_CATALOG){
+    for(const it of cat.items){if(it.mod===modName)return it}
+  }
+  return null;
+}
+
+function renderLibraries(){
+  const listEl=$('#libCatList');
+  const openCats=new Set([...listEl.querySelectorAll('.lib-cat[open]')].map(d=>d.dataset.catid).filter(Boolean));
+  const openCards=new Set([...listEl.querySelectorAll('.lib-card[open]')].map(d=>d.dataset.libmod).filter(Boolean));
+  const hadRender=listEl.children.length>0;
+  const q=trFold($('#libSearchIn').value.trim());
+  const cats=[...LIBRARY_CATALOG,getWorkspaceLibCategory()];
+  let totalVisible=0;
+
+  const html=cats.map(cat=>{
+    const matched=cat.items.map(it=>{
+      const fnMatches=it.fns.filter(([sig,ds])=>!q||trFold(sig+' '+ds).includes(q));
+      const headMatch=!q||trFold(it.mod+' '+it.file+' '+it.desc+' '+it.badgeLbl).includes(q);
+      if(!headMatch&&!fnMatches.length)return null;
+      return{it,fnsToShow:(q&&!headMatch)?fnMatches:it.fns};
+    }).filter(Boolean);
+
+    if(!matched.length)return'';
+    totalVisible+=matched.length;
+    const catOpen=q?true:(hadRender?openCats.has(cat.id):cat.open);
+    const cards=matched.map(({it,fnsToShow})=>{
+      const cardKey=cat.isWorkspace?('ws:'+it.mod):it.mod;
+      const cardOpen=q?true:openCards.has(cardKey);
+      const badgeCls=it.badge==='adv'?'b-adv':it.badge==='loc'?'b-loc':'b-std';
+      const canImport=!cat.isWorkspace||it.validId;
+      const acts=[];
+      if(canImport)acts.push(`<button type="button" class="btn sm run" data-lib-imp="${esc(it.mod)}">+ import</button>`);
+      if(it.example)acts.push(`<button type="button" class="btn sm" data-lib-ex="${esc(it.mod)}">⚡ Örnek Aç</button>`);
+      if(it.hasSource)acts.push(`<button type="button" class="btn sm" data-lib-src="${esc(it.mod)}">👁️ Kaynağı Gör</button>`);
+      if(cat.isWorkspace&&it.fileId)acts.push(`<button type="button" class="btn sm" data-lib-open="${esc(it.fileId)}">👁️ Dosyayı Aç</button>`);
+      const fnsHtml=fnsToShow.length
+        ?`<div class="lib-fns">${fnsToShow.map(([sig,ds])=>`<button type="button" class="lib-fn-btn" data-lib-snip="${esc(sig)}" title="İmlece ekle: ${esc(sig)}"><span class="lib-fn-sig">${esc(sig)}</span><span class="lib-fn-ds">${esc(ds)}</span></button>`).join('')}</div>`
+        :(cat.isWorkspace?'<p class="lib-desc">Henüz fonksiyon veya sınıf tanımı yok.</p>':'');
+      return `<details class="lib-card" data-libmod="${esc(cardKey)}"${cardOpen?' open':''}>
+        <summary><span class="lib-nm">${esc(it.file)}</span><span class="lib-badge ${badgeCls}">${esc(it.badgeLbl)}</span></summary>
+        <div class="lib-body">
+          <p class="lib-desc">${esc(it.desc)}</p>
+          ${acts.length?`<div class="lib-acts">${acts.join('')}</div>`:''}
+          ${fnsHtml}
+        </div>
+      </details>`;
+    }).join('');
+    return `<details class="lib-cat" data-catid="${esc(cat.id)}"${catOpen?' open':''}>
+      <summary>${esc(cat.title)} <span class="cnt">${matched.length}</span></summary>
+      <div class="lib-list">${cards}</div>
+    </details>`;
+  }).join('');
+
+  $('#libTotalCnt').textContent=totalVisible;
+  listEl.innerHTML=html||'<p class="empty-note">Aramanızla eşleşen kütüphane veya fonksiyon bulunamadı.</p>';
+}
+
+function ensureEditableTab(){
+  if(!isWelcomeActive()&&getActive())return true;
+  if(files.length){openFile(files[0].id);return true}
+  newFile('calisma_1.py','');return true;
+}
+function insertImportStatement(modName){
+  ensureEditableTab();
+  const f=getActive();if(!f)return;
+  const code=ed.value;
+  const escMod=modName.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp(`^\\s*(?:import\\s+${escMod}\\b|from\\s+${escMod}\\s+import\\b)`,'m');
+  if(re.test(code)){
+    toast(`ℹ️ "import ${modName}" zaten bu dosyada ekli.`);return;
+  }
+  const lines=code.split('\n');
+  let insIdx=0;
+  while(insIdx<lines.length&&lines[insIdx].trim().startsWith('#'))insIdx++;
+  lines.splice(insIdx,0,`import ${modName}`);
+  const next=lines.join('\n');
+  f.code=next;f.dirty=true;
+  edIDE.setValue(next);
+  renderAll();saveAll();runAnalysis(next);ed.focus();
+  toast(`➕ import ${modName} eklendi`);
+}
+function openLibraryExample(modName){
+  const it=findCatalogItem(modName);
+  if(!it||!it.example)return;
+  newFile(`ornek_${modName}.py`,it.example);
+  toast(`⚡ ornek_${modName}.py açıldı — Çalıştır (Ctrl+Enter)`);
+}
+
+let curLibSrcMod=null;
+function openLibrarySource(modName){
+  const m=PYLAB_MODULES[modName];if(!m)return;
+  curLibSrcMod=modName;
+  toggleSetPop(false);$('#cmdModal').hidden=true;$('#keyModal').hidden=true;$('#repModal').hidden=true;$('#bridgeModal').hidden=true;$('#ghCommitModal').hidden=true;
+  $('#libSrcTitle').textContent=`👁️ ${m.file} — Kaynak Kodu`;
+  $('#libSrcCode').innerHTML=hl(m.code);
+  $('#libSrcModal').hidden=false;
+}
+function closeLibrarySource(){$('#libSrcModal').hidden=true;if(!isWelcomeActive())ed.focus()}
+
+$('#libSrcClose').onclick=$('#libSrcOk').onclick=closeLibrarySource;
+$('#libSrcModal').addEventListener('click',e=>{if(e.target===$('#libSrcModal'))closeLibrarySource()});
+$('#libSrcCopy').onclick=async()=>{
+  const m=curLibSrcMod&&PYLAB_MODULES[curLibSrcMod];if(!m)return;
+  try{await navigator.clipboard.writeText(m.code);toast('📋 Kaynak kodu kopyalandı')}
+  catch(_){toast('Kod seçilerek kopyalanabilir')}
+};
+$('#libSrcOpenTab').onclick=()=>{
+  const m=curLibSrcMod&&PYLAB_MODULES[curLibSrcMod];if(!m)return;
+  closeLibrarySource();
+  newFile(m.file,m.code);
+  toast(`📄 ${m.file} yeni sekmede açıldı`);
+};
+$('#libSearchIn').addEventListener('input',renderLibraries);
+$('#libCatList').addEventListener('click',e=>{
+  const imp=e.target.closest('[data-lib-imp]');if(imp){insertImportStatement(imp.dataset.libImp);return}
+  const ex=e.target.closest('[data-lib-ex]');if(ex){openLibraryExample(ex.dataset.libEx);return}
+  const src=e.target.closest('[data-lib-src]');if(src){openLibrarySource(src.dataset.libSrc);return}
+  const op=e.target.closest('[data-lib-open]');if(op){openFile(op.dataset.libOpen);return}
+  const sn=e.target.closest('[data-lib-snip]');
+  if(sn){
+    ensureEditableTab();
+    edIDE.insertAtCursor(sn.dataset.libSnip);
+    toast('🧩 Kod parçacığı eklendi');
+  }
+});
+
 /* ================= Komut Paleti (Ctrl+Shift+P / F1) & Kısayollar Modalı ================= */
 function getCommands(){
   const cmds=[
@@ -4435,6 +5209,7 @@ function getCommands(){
     {cat:'Görünüm',lbl:'⛶ Zen / Sunum Modu Aç / Kapat',kbd:'Ctrl+K Z',fn:()=>toggleZen()},
     {cat:'Görünüm',lbl:'🗺️ Kod Haritasını (Minimap) Aç / Kapat',kbd:'',fn:()=>applyMinimap(!minimapOn)},
     {cat:'Görünüm',lbl:'👋 Hoş Geldiniz Ekranını Aç',kbd:'',fn:openWelcome},
+    {cat:'Görünüm',lbl:'📚 Kütüphaneler Panelini Aç',kbd:'',fn:()=>openSidebarView('libraries',false)},
     {cat:'Paylaş',lbl:'🔗 Aktif Dosyayı Linkle Paylaş',kbd:'',fn:shareCurrentFile},
     {cat:'Rapor',lbl:'📄 Lab Ödev Teslim Raporu (PDF)',kbd:'',fn:openReportModal},
     {cat:'Uzak Erişim',lbl:'☁️ Uzak Erişim Panelini Aç',kbd:'',fn:()=>openSidebarView('remote',false)},
@@ -4542,6 +5317,7 @@ document.addEventListener('keydown',e=>{
     if(!$('#repModal').hidden){e.preventDefault();closeReportModal();return}
     if(!$('#ghCommitModal').hidden){e.preventDefault();closeGhCommitModal();return}
     if(!$('#bridgeModal').hidden){e.preventDefault();closeBridgeModal();return}
+    if(!$('#libSrcModal').hidden){e.preventDefault();closeLibrarySource();return}
     if(!setPop.hidden){e.preventDefault();toggleSetPop(false);return}
     if(!$('#findBox').hidden&&document.activeElement!==ed){e.preventDefault();closeFind();return}
     if(zenOn){e.preventDefault();toggleZen(false);return}

@@ -1,5 +1,18 @@
 # CHANGELOG.md
 
+## 2026-12-22 (Faz 9.1 — Projeksiyon / Tam Ekran Çözünürlük Uyumu & Ayrı Mobil Duyarlılık Kuralları)
+- **Projeksiyon & Sınıf Ekranı Kırılımları (`1920×1080` @ %125–%150 DPI, `1366×768`, `1280×720`, `1024×768`, `:fullscreen` / F11):**
+  - `html, body` ve `:fullscreen` için `100dvh` + `overflow-x: clip` kök kabuk koruması eklendi; `zoom` hilesi kullanılmadan imleç, IntelliSense ve akış şeması koordinatları korundu.
+  - Üst başlık çubuğu (`.titlebar`) `<= 1440px`, `<= 1280px`, `<= 1080px` (4:3 `1024×768` dahil) ve `<= 900px` kırılımlarında aşamalı olarak daraltılarak düğme taşması/kesilmesi giderildi.
+  - Kenar çubuğu (`.sidebar`), etkinlik çubuğu (`.actbar` dikey taşma korumalı), minimap, alt/sağ panel (`.panel` `min/max` sınırları), panel sekme eylem düğmeleri (`.pacts` yapışkan/`sticky`), Turtle (`#stageK`), Grafik (`#chartOut`), durum çubuğu (`.st-low` / `.st-med` öncelikli gizleme) ve tüm modallar (`calc(100dvh - 28px)` + kaydırılabilir gövde) kısa ekranlarda (`max-height: 760px` dahil) tam oturacak şekilde düzenlendi.
+  - `fullscreenchange` ve `resize` olaylarında editör/minimap otomatik yenilenir.
+- **Ayrı Mobil Uyum Kuralları (`<= 768px` ve `390×844` / `<= 420px`):**
+  - Masaüstü/projeksiyon kırılımlarından tamamen ayrı `@media (max-width:768px)` ve `@media (max-width:420px)` kuralları güncellendi (`isMobileView` `<= 768px` ile hizalandı).
+  - `overflow-x: clip` + `100dvh` ile `#chartOut`, `#stageK`, sekme çubuğu, editör ve modallarda yatay taşma önlendi; dokunmatik hedef yükseklikleri (`36px–48px`) ve dosya satırı eylemleri mobil için optimize edildi.
+  - Sanal klavye desteği (`visualViewport` → `body.mob-kb-open` ve `max-height: 520px`): klavye açıldığında alt gezinme çubuğu gizlenerek `#mobileKeys` (yapışkan `▶` Çalıştır dahil) erişilebilir tutulur ve açık modallar kaydırılabilir kalır.
+- **Service Worker (`sw.js` v10):** Önbellek sürümü `pylab-editor-v10` olarak yükseltildi; masaüstü ve mobil istemciler güncel CSS/JS dosyasını hemen alır.
+- **Doğrulama:** Statik kontroller (`index.html`, `sw.js`, `bridge/server.js` sözdizimi, `manifest.json` + 3 ikon, 288 DOM ID, `locals(` = 0, izinli `pylab-*` `localStorage` anahtarları, `fstrFix` koruması) geçti.
+
 ## 2026-12-20 (Faz 9 — WordPress Tarzı Proje & Eklenti Mağazası (`🏪 Mağaza`) & Pro Lisanslama)
 - **`🏪 Proje & Eklenti Mağazası` (`#storeModal`):** Etkinlik çubuğu (`#storeActBtn`), mobil `#mobileMenuSheet`, Hoş Geldiniz ekranı ve Komut Paleti (`Ctrl+Shift+P`) üzerinden açılan canlı aramalı, 7 filtre haplı (`Tümü`, `🆓 Ücretsiz`, `⭐ Pro`, `📊 Veri Bilimi`, `🛡️ Siber Güvenlik`, `🎓 Otomasyon & Ders`, `🔌 Eklentiler`) mağaza eklendi.
 - **6 Çok Dosyalı Hazır Türkçe Proje (17 `.py` dosyası):** `🎓 Öğrenci Not & Karne Otomasyonu`, `🛡️ Siber Güvenlik Araç Seti`, `📊 Satış & Veri Analizi Paneli` (Ücretsiz) ve `📈 Bilimsel İstatistik & Regresyon Laboratuvarı`, `🧮 Gelişmiş Matris & Fizik Simülatörü`, `⚡ Yüksek Performanslı Monte Carlo & Numba Paketi` (Pro). Tüm 17 dosya Python 3 `compile()` ve `analyzePython()` (100/100 A+) kontrollerinden geçti.

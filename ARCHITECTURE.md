@@ -5,7 +5,7 @@ Sıfır derleme, `file://` ve GitHub Pages alt yol (`./`) uyumlu PWA mimarisi:
 - `manifest.json`, `sw.js`, `icons/` (`icon.svg`, `icon-192.png`, `icon-512.png`) — çevrimdışı PWA desteği
 - `bridge/` (`server.js`, `package.json`, `README.md`) — isteğe bağlı SFTP/FTP & CORS köprü servisi
 
-## VS Code Workbench Yerleşimi (`100vh`)
+## VS Code Workbench Yerleşimi (`100dvh` / `100vh`)
 
 ```
 ┌──────────── Üst Başlık Çubuğu (36px: Marka · Komut Paleti · Çalıştır/İzle/Açıkla/Akış/Diff · 🔗 📄 ⛶ ? · 📲 · Motor Seçici)┐
@@ -39,11 +39,12 @@ Sıfır derleme, `file://` ve GitHub Pages alt yol (`./`) uyumlu PWA mimarisi:
 | **☁️ Uzak Erişim**, **📚 Kütüphaneler**, **🔀 SVG Akış Şeması** | GitHub REST API v3, Bulut Linki, SFTP/FTP köprü istemcisi, 5 kategorili kütüphane gezgini, `#flowchartModal` |
 | **⚖️ Yan Yana Diff Görüntüleyici** (`computeLineDiff`, `renderDiffView`, `#diffModal`) | LCS tabanlı satır farkı algoritması, `+X eklendi · -Y silindi` özeti, yeşil/kırmızı vurgular, `Sadece Değişiklikler` geçişi |
 | **Çevrimdışı PWA** (`initPwa`, `updateNetStatus`, `sw.js`, `manifest.json`) | `file://` güvenli kayıt, `beforeinstallprompt` (`📲 Uygulamayı Kur`), ağ/çevrimdışı durum göstergesi (`#stNet`), yeni sürüm bandı (`#swUpdateBanner`) |
-| **Mobil & Tablet Duyarlı Arayüz (`< 768px`)** (`#mobileNav`, `#mobileKeys`, `#mobileMenuSheet`, `#sbBackdrop`) | Sabit alt gezinme çubuğu (`Kod / Çıktı / Dosyalar / Kütüphane / Menü`), kaydırılabilir Python hızlı tuş şeridi (`Tab : ( ) [ ] { } " ' = # _ ▶`), soldan açılır çekmece kenar çubuğu (`max-width: 85vw`), `96vw` uyumlu modallar |
+| **Projeksiyon & Sınıf Ekranı Kırılımları (`769px–1440px`, `:fullscreen`)** | `<= 1440px` (`1366×768` / %125–%150 DPI), `<= 1280px` (`1280×720`), `<= 1080px` (`1024×768` 4:3) ve `max-height: 760px` kırılımlarında kademeli başlık/durum çubuğu daraltma, yapışkan panel araçları (`.pacts`), sınırlı split pane (`min/max`), `100dvh` kaydırılabilir modallar ve `fullscreenchange` yenilemesi |
+| **Mobil & Tablet Duyarlı Arayüz (`<= 768px` & `<= 420px`)** (`#mobileNav`, `#mobileKeys`, `#mobileMenuSheet`, `#sbBackdrop`, `bindViewportSync`) | Masaüstü/projeksiyondan ayrı kurallar: `overflow-x: clip` + `100dvh`, sabit alt gezinme çubuğu (`Kod / Çıktı / Dosyalar / Kütüphane / Menü`), kaydırılabilir Python hızlı tuş şeridi (`Tab : ( ) [ ] { } " ' = # _ ▶`), soldan açılır çekmece (`max-width: 86vw`), `visualViewport` sanal klavye uyumu (`mob-kb-open`), dokunmatik hedefler ve `calc(100vw - 16px)` modallar |
 | **🏪 Proje & Eklenti Mağazası, Lisanslama & Şablon Paketleri** (`STORE_PROJECTS`, `STORE_PLUGINS`, `PYLAB_CHECKOUT_URL`, `validateProLicenseKey`, `detectWorkspacePyodidePackages`, `#storeModal`, `#licenseModal`, `#projInstallModal`) | WordPress tarzı aranabilir/filtrelenebilir mağaza; 6 çok dosyalı hazır Türkçe proje (3 Ücretsiz + 3 Pro, Skulpt & Pyodide); 2 çalışma alanı eklentisi (`auto-docstring`, `pro-pdf-cover`); tek tıkla proje önizleme & kurulum (Ekle / Yeni Alan); Shopier/Iyzico/LemonSqueezy ödeme kancası + deterministik sağlama & Demo anahtar (`PYLAB-PRO-2026-CMYO`); `.pylab-paket.json` dışa/içe aktarma; çok dosyalı özyinelemeli Pyodide paket algılaması |
 
 ## Service Worker Önbellek Stratejisi (`sw.js`)
-- Önbellek: `pylab-editor-v9` (eski sürümler `activate` aşamasında temizlenir).
+- Önbellek: `pylab-editor-v10` (eski sürümler `activate` aşamasında temizlenir).
 - Ön önbellek (install): `./`, `./index.html`, `./manifest.json`, `./icons/*` + en iyi çaba ile Skulpt 1.2.0 CDN dosyaları (`skulpt.min.js`, `skulpt-stdlib.js`).
 - `index.html` / navigasyon: **Ağ öncelikli** (çevrimdışıysa önbellekten).
 - Statik varlıklar & Skulpt CDN: **Önbellek öncelikli**.

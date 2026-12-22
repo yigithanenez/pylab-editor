@@ -47,6 +47,11 @@
 - [x] **`.pylab-paket.json` Dışa / İçe Aktarma:** Çalışma alanını özel şablon paketi olarak indirip geri yükleme
 - [x] **`sw.js` v9** & tam mobil uyum (`390×844` tek sütun kartlar, sıfır yatay taşma, 0 JS konsol hatası)
 
+## Faz 9.1 — Projeksiyon / Tam Ekran Çözünürlük Uyumu & Ayrı Mobil Kurallar
+- [x] **Projeksiyon & Sınıf Ekranı Uyumu (`1920×1080` DPI, `1366×768`, `1280×720`, `1024×768`, F11 / `:fullscreen`):** `100dvh` + `overflow-x: clip`, kademeli başlık/durum çubuğu daraltma, yapışkan `.pacts`, sınırlı split pane ve `100dvh` kaydırılabilir modallar
+- [x] **Ayrı Mobil Kurallar (`<= 768px` & `390×844`):** Dokunmatik hedefler, `#chartOut`/`#stageK` sıfır taşma ve `visualViewport` sanal klavye (`mob-kb-open`) koruması
+- [x] **`sw.js` v10** önbellek güncellemesi ve statik bütünlük doğrulaması
+
 ## Faz 10 — Gelecek Fikirler (başlanmadı)
 - [ ] Gerçek ödeme sağlayıcısı (`PYLAB_CHECKOUT_URL`) ve öğretmen ödev/otomatik test paketi entegrasyonu
 - [ ] Gerçek laboratuvar bilgisayarlarında (Edge/Chrome) ve telefonlarda saha testi

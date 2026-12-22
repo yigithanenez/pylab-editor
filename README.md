@@ -10,7 +10,8 @@
 > İlk çevrimiçi açılışta Skulpt 1.2.0 (`skulpt.min.js`, `skulpt-stdlib.js`) Service Worker tarafından önbelleğe alınır; sonraki ziyaretlerde internet olmadan Python çalıştırılabilir. `file://` üzerinde PWA kaydı sessizce atlanır.
 
 ## Öne Çıkan Özellikler
-- **Gerçekçi VS Code Workbench & 12 Tema:** 36px başlık çubuğu, 48px sol etkinlik çubuğu (`📁 🔎 🧩 📚 🛡️ ☁️ 👋 ⚙️`), **👋 Hoş Geldiniz**, canlı **Breadcrumbs**, sürüklenebilir **Alt / Sağ Panel**, 12 VS Code teması, 4 yazı tipi, **Zen / Sunum Modu (`Ctrl+K Z`)** ve **Kod Haritası (Minimap)**.
+- **Gerçekçi VS Code Workbench & 12 Tema:** 36px başlık çubuğu, 48px sol etkinlik çubuğu (`📁 🔎 🧩 📚 🛡️ ☁️ 🏪 👋 ⚙️`), **👋 Hoş Geldiniz**, canlı **Breadcrumbs**, sürüklenebilir **Alt / Sağ Panel**, 12 VS Code teması, 4 yazı tipi, **Zen / Sunum Modu (`Ctrl+K Z`)** ve **Kod Haritası (Minimap)**.
+- **🏪 Proje & Eklenti Mağazası & Pro Lisanslama:** WordPress tarzı aranabilir ve filtrelenebilir mağaza; 6 çok dosyalı hazır Türkçe proje (3 Ücretsiz + 3 Pro, Skulpt & Pyodide), 2 çalışma alanı eklentisi (`📝 Otomatik Docstring`, `🎨 Özel PDF Kurumsal Kapak`), mağaza içi kod önizleme, tek tıkla kurulum, `.pylab-paket.json` şablon paketi dışa/içe aktarma, yapılandırılabilir `PYLAB_CHECKOUT_URL` ödeme kancası ve **`🧪 Demo Pro Anahtarı Dene`** (`PYLAB-PRO-2026-CMYO`).
 - **Çevrimdışı PWA & Sıfır Bağımlılıklı ZIP:**
   - `manifest.json`, `sw.js` ve maskable ikonlarla tam çevrimdışı kullanım desteği.
   - **Harici kütüphane olmadan** saf JS ZIP motoru: Explorer’dan **`📦 ZIP İndir`** (`pylab-proje-YYYYMMDD.zip`) ve **`📥 ZIP Yükle`** (Birleştir / Değiştir, path traversal korumalı, UTF-8 ve Deflate destekli).
@@ -19,8 +20,13 @@
   - **Akıllı Modül IntelliSense (`modul.`):** Standart modüller, 10 yerleşik PyLab modülü, takma adlar ve yerel çalışma alanı `.py` dosyaları için nokta tetiklemeli tamamlama.
   - **⚖️ Yan Yana Kod Karşılaştırıcı (Diff):** LCS tabanlı diff görünümü (`Uzak / İlk Sürüm` veya başka bir dosya ile `+X eklendi · -Y silindi`, `Sadece Değişiklikler`).
   - **🔀 Görsel Akış Şeması (SVG):** Zoom ve `📥 SVG İndir` destekli otomatik akış şeması.
-  - **📊 `grafik.py` (SVG Grafik Çıktısı):** Python’dan sütun, çizgi ve pasta grafiği üretip indirme.
-- **📚 Kütüphaneler Gezgini & 10 Yerleşik Lab Modülü:** `math`, `random`, `time`, `datetime`, `turtle`, `json` (saf Python), `re`, `string` + yerleşik `istatistik`, `matris`, `kripto`, `veriyapilari`, `grafik`, `siber`, `fizik`, `donusum`, `metin_analiz` + çalışma alanı çoklu dosya `import`.
+  - **📊 `grafik.py` (SVG) & `matplotlib`/`seaborn` (PNG) Çıktısı:** Python’dan grafik üretip SVG veya PNG olarak indirme.
+- **Hibrit Python Motoru (Skulpt 1.2.0 + Pyodide v0.27.5 WebAssembly):**
+  - `⚡ Otomatik` (varsayılan), `🐍 Skulpt (Hızlı)` ve `🧪 Pyodide (Veri Bilimi)` motor seçici.
+  - `numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn` (`micropip`) ve saf Python `numba` uyumluluk katmanı (`@njit`, `prange`, `typed.List`).
+  - `matplotlib` / `seaborn` grafikleri otomatik yüksek DPI PNG olarak **`📊 GRAFİK`** paneline aktarılır (**`📥 PNG / SVG İndir`**).
+- **Tam Mobil & Tablet Uyum (`< 768px`):** Sabit alt gezinme çubuğu (`Kod / Çıktı / Dosyalar / Kütüphane / Menü`), Python hızlı tuş şeridi (`Tab : ( ) [ ] { } " ' = # _ ▶`), soldan açılır çekmece kenar çubuğu ve mobil uyumlu modallar.
+- **📚 Kütüphaneler Gezgini & 10 Yerleşik Lab Modülü + 6 Veri Bilimi Kartı:** `math`, `random`, `time`, `datetime`, `turtle`, `json` (saf Python), `re`, `string` + yerleşik `istatistik`, `matris`, `kripto`, `veriyapilari`, `grafik`, `siber`, `fizik`, `donusum`, `metin_analiz` + Pyodide `numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn`, `numba` + çalışma alanı çoklu dosya `import`.
 - **☁️ Güvenli Uzak Erişim:** 🐙 GitHub REST API v3 (okuma/yazma, `Ctrl+Alt+S`), 🔗 Bulut Linki (akıllı çözümleyici + CORS yedeği) ve isteğe bağlı `bridge/` servisiyle 🖥️ SSH/SFTP & FTP. Uzak kimlik bilgileri asla `localStorage`’a kaydedilmez.
 - **Sınıf & Laboratuvar Araçları:** 🔗 Linkle Paylaş (`#share=...`), 📄 Lab Ödev Teslim Raporu (PDF), 🛡️ Kod Sağlık Puanı (`0–100` + `A+`–`D`) & `✨ Düzelt`, interaktif Konsol, `locals()` olmayan Değişken İzleyici, Turtle Sahnesi, Satır Satır Açıklama.
 

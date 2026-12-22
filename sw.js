@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'pylab-editor-v7';
+const CACHE_NAME = 'pylab-editor-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -61,6 +61,13 @@ function shouldBypassCache(url) {
     host === 'onedrive.live.com' ||
     host === '1drv.ms' ||
     host.endsWith('.sharepoint.com')
+  ) {
+    return true;
+  }
+  if (
+    host === 'pypi.org' ||
+    host === 'files.pythonhosted.org' ||
+    url.pathname.includes('/pyodide/')
   ) {
     return true;
   }

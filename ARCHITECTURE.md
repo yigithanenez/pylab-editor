@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — PyLab Editör Mimarisi (Faz 7)
+# ARCHITECTURE.md — PyLab Editör Mimarisi (Faz 9)
 
 Sıfır derleme, `file://` ve GitHub Pages alt yol (`./`) uyumlu PWA mimarisi:
 - `index.html` (ana uygulama, HTML + CSS + JS)
@@ -8,7 +8,7 @@ Sıfır derleme, `file://` ve GitHub Pages alt yol (`./`) uyumlu PWA mimarisi:
 ## VS Code Workbench Yerleşimi (`100vh`)
 
 ```
-┌──────────── Üst Başlık Çubuğu (36px: Marka · Komut Paleti · Çalıştır/İzle/Açıkla/Akış/Diff · 🔗 📄 ⛶ ? · 📲 · Motor)┐
+┌──────────── Üst Başlık Çubuğu (36px: Marka · Komut Paleti · Çalıştır/İzle/Açıkla/Akış/Diff · 🔗 📄 ⛶ ? · 📲 · Motor Seçici)┐
 │Etkinlik│ Kenar Çubuğu (255px)  │ Sekmeler (👋 Hoş Geldiniz · 🐍 dosya.py · 🐙 repo.py ● × +) + Ara/Kaydır/Yerleşim  │
 │Çubuğu  │  📁 Gezgin (📦/📥 ZIP)│ Breadcrumbs (pylab-workspace / 🐙 owner/repo › dosya › class › def)              │
 │ (48px) │  🔎 Tüm Dosyalarda Ara│ Editör + Sağ Kod Haritası (Canvas Minimap) / veya Hoş Geldiniz Ekranı            │
@@ -17,7 +17,7 @@ Sıfır derleme, `file://` ve GitHub Pages alt yol (`./`) uyumlu PWA mimarisi:
 │ 🛡️ ☁️  │  🛡️ Güvenlik & Analiz │  🖥️ KONSOL · 🔎 İZLEYİCİ · 🐢 TURTLE · 📊 GRAFİK · 🔍 AÇIKLAMA · 🛡️ GÜVENLİK    │
 │ 👋 ⚙️  │  ☁️ Uzak Erişim       │                                                                                  │
 ├────────┴───────────────────────┴──────────────────────────────────────────────────────────────────────────────────┤
-│ VS Code Durum Çubuğu (24px: PyLab · ✖/⚠ · Yerleşim · Uzak │ Satır/Sütun · UTF-8 · Tema · ⚡ Çevrimdışı Hazır · Py3)│
+│ VS Code Durum Çubuğu (24px: PyLab · ✖/⚠ · Yerleşim · Uzak │ Satır/Sütun · UTF-8 · Tema · ⚡ Çevrimdışı Hazır · Motor) │
 └───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -28,7 +28,8 @@ Sıfır derleme, `file://` ve GitHub Pages alt yol (`./`) uyumlu PWA mimarisi:
 | `fstrFix`, `fstrFields`, `convert` | f-string → `.format()` uyumluluk katmanı (Skulpt 1.2.0) |
 | `$`, `$$`, `esc`, `store`, `hl`, `THEMES`, `FONT_FAMILIES` | Yardımcılar, sözdizimi renklendirme, 12 VS Code teması, 4 yazı tipi |
 | `PYLAB_MODULES`, `pylabSkulptRead`, `clearCachedUserModules` | **10 yerleşik saf Python 3 modülü** (`istatistik`, `matris`, `kripto`, `veriyapilari`, `json`, `grafik`, `siber`, `fizik`, `donusum`, `metin_analiz`) + çalışma alanı `.py` canlı `import` |
-| SVG Grafik Köprüsü (`buildChartSvg`, `renderPyLabChart`, `bindChartBridge`) | `grafik.py` için tema uyumlu SVG sütun/çizgi/pasta grafikleri ve `📥 SVG İndir` |
+| **Hibrit Python Motoru (Skulpt 1.2.0 + Pyodide v0.27.5 WASM)** (`detectPyodidePackages`, `setEngineMode`, `ensurePyodide`, `ensurePyodidePackages`, `syncWorkspaceToPyodide`, `setupMatplotlibHook`, `runPyodide`) | `⚡ Otomatik` / `🐍 Skulpt (Hızlı)` / `🧪 Pyodide (Veri Bilimi)` yönlendirme; tembel CDN yükleme; `numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn` (`micropip`), saf Python `numba` uyumluluk katmanı; `/home/pyodide/` çalışma alanı senkronizasyonu; `setStdout`/`setStderr` UTF-8 akışı |
+| Grafik Köprüsü (`buildChartSvg`, `renderPyLabChart`, `renderPyLabPngChart`, `bindChartBridge`) | `grafik.py` için tema uyumlu SVG ve `matplotlib`/`seaborn` için yüksek DPI PNG grafikleri (`📊 GRAFİK`), `📥 SVG/PNG İndir` |
 | Türkçe Hata Tercümanı (`translatePythonError`, `appendErrorCard`) | Konsolda **Ne oldu? / Nasıl düzeltirsin?** ve `↗ Satır N’e git` tanı kartı |
 | `createCodeIDE`, `getModuleCompletions` | Akıllı Modül IntelliSense (`modul.` + takma ad + yerel modüller), parametre ipuçları, hata vurgusu, satır çoğaltma/taşıma |
 | `WELCOME_ID`, Dosya Modeli (`origCode` takibi), Anahat & Breadcrumbs | Hoş Geldiniz ekranı, sekme/dosya yönetimi, uzak rozetler (`🐙`/`☁️`/`🖥️`), `origCode` bellek içi sürüm takibi |
@@ -38,15 +39,17 @@ Sıfır derleme, `file://` ve GitHub Pages alt yol (`./`) uyumlu PWA mimarisi:
 | **☁️ Uzak Erişim**, **📚 Kütüphaneler**, **🔀 SVG Akış Şeması** | GitHub REST API v3, Bulut Linki, SFTP/FTP köprü istemcisi, 5 kategorili kütüphane gezgini, `#flowchartModal` |
 | **⚖️ Yan Yana Diff Görüntüleyici** (`computeLineDiff`, `renderDiffView`, `#diffModal`) | LCS tabanlı satır farkı algoritması, `+X eklendi · -Y silindi` özeti, yeşil/kırmızı vurgular, `Sadece Değişiklikler` geçişi |
 | **Çevrimdışı PWA** (`initPwa`, `updateNetStatus`, `sw.js`, `manifest.json`) | `file://` güvenli kayıt, `beforeinstallprompt` (`📲 Uygulamayı Kur`), ağ/çevrimdışı durum göstergesi (`#stNet`), yeni sürüm bandı (`#swUpdateBanner`) |
+| **Mobil & Tablet Duyarlı Arayüz (`< 768px`)** (`#mobileNav`, `#mobileKeys`, `#mobileMenuSheet`, `#sbBackdrop`) | Sabit alt gezinme çubuğu (`Kod / Çıktı / Dosyalar / Kütüphane / Menü`), kaydırılabilir Python hızlı tuş şeridi (`Tab : ( ) [ ] { } " ' = # _ ▶`), soldan açılır çekmece kenar çubuğu (`max-width: 85vw`), `96vw` uyumlu modallar |
+| **🏪 Proje & Eklenti Mağazası, Lisanslama & Şablon Paketleri** (`STORE_PROJECTS`, `STORE_PLUGINS`, `PYLAB_CHECKOUT_URL`, `validateProLicenseKey`, `detectWorkspacePyodidePackages`, `#storeModal`, `#licenseModal`, `#projInstallModal`) | WordPress tarzı aranabilir/filtrelenebilir mağaza; 6 çok dosyalı hazır Türkçe proje (3 Ücretsiz + 3 Pro, Skulpt & Pyodide); 2 çalışma alanı eklentisi (`auto-docstring`, `pro-pdf-cover`); tek tıkla proje önizleme & kurulum (Ekle / Yeni Alan); Shopier/Iyzico/LemonSqueezy ödeme kancası + deterministik sağlama & Demo anahtar (`PYLAB-PRO-2026-CMYO`); `.pylab-paket.json` dışa/içe aktarma; çok dosyalı özyinelemeli Pyodide paket algılaması |
 
 ## Service Worker Önbellek Stratejisi (`sw.js`)
-- Önbellek: `pylab-editor-v7` (eski sürümler `activate` aşamasında temizlenir).
+- Önbellek: `pylab-editor-v9` (eski sürümler `activate` aşamasında temizlenir).
 - Ön önbellek (install): `./`, `./index.html`, `./manifest.json`, `./icons/*` + en iyi çaba ile Skulpt 1.2.0 CDN dosyaları (`skulpt.min.js`, `skulpt-stdlib.js`).
 - `index.html` / navigasyon: **Ağ öncelikli** (çevrimdışıysa önbellekten).
-- Statik varlıklar & CDN: **Önbellek öncelikli**.
-- Asla önbelleğe alınmayanlar: `GET` dışı istekler, `api.github.com`, `raw.githubusercontent.com`, bulut paylaşım hostları, `/api/` ve `:8787` köprü istekleri.
+- Statik varlıklar & Skulpt CDN: **Önbellek öncelikli**.
+- Asla önbelleğe alınmayanlar: `GET` dışı istekler, `api.github.com`, `raw.githubusercontent.com`, bulut paylaşım hostları, `pypi.org`, `files.pythonhosted.org`, `/pyodide/`, `/api/` ve `:8787` köprü istekleri.
 
 ## Kalıcı Veriler (`localStorage` & `sessionStorage`)
-- **`localStorage` (yalnızca 11 izinli anahtar):** `pylab-files`, `pylab-theme`, `pylab-fs`, `pylab-font`, `pylab-wrap`, `pylab-minimap`, `pylab-welcome`, `pylab-student`, `pylab-layout`, `pylab-split`, `pylab-sidebar`.
+- **`localStorage` (yalnızca 13 izinli anahtar):** `pylab-files`, `pylab-theme`, `pylab-fs`, `pylab-font`, `pylab-wrap`, `pylab-minimap`, `pylab-welcome`, `pylab-student`, `pylab-layout`, `pylab-split`, `pylab-sidebar`, `pylab-plugins`, `pylab-license` (yalnızca durum bayrağı; ham lisans anahtarı saklanmaz).
 - **`sessionStorage`:** `pylab-sess-gh-pat`.
 - **Yalnızca RAM:** SSH/FTP parolaları, özel anahtarlar, köprü `sessionId`, `origCode` ve uzak dosya meta verileri.

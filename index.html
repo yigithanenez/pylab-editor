@@ -598,6 +598,10 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
 .lib-badge.b-std{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
 .lib-badge.b-adv{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
 .lib-badge.b-loc{background:var(--tip-soft);color:var(--tk-hint);border-color:color-mix(in srgb,var(--tk-hint) 35%,transparent)}
+.lib-badge.b-pyo{background:rgba(139,92,246,.18);color:#c4b5fd;border-color:rgba(139,92,246,.42)}
+.lib-badge.b-compat{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(245,158,11,.42)}
+:root[data-ctheme="lightplus"] .lib-badge.b-pyo,:root[data-ctheme="githublight"] .lib-badge.b-pyo{color:#6d28d9}
+:root[data-ctheme="lightplus"] .lib-badge.b-compat,:root[data-ctheme="githublight"] .lib-badge.b-compat{color:#b45309}
 .lib-body{padding:0 8px 8px;display:flex;flex-direction:column;gap:6px;border-top:1px solid color-mix(in srgb,var(--border) 45%,transparent)}
 .lib-desc{font-size:11px;color:var(--muted);line-height:1.4;margin:6px 0 0}
 .lib-acts{display:flex;flex-wrap:wrap;gap:4px}
@@ -675,19 +679,178 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
 :root[data-ctheme="lightplus"] .diff-tbl td.diff-add,:root[data-ctheme="githublight"] .diff-tbl td.diff-add{background:rgba(22,163,74,.12)}
 .diff-gap td{background:color-mix(in srgb,var(--wb-text) 5%,transparent);color:var(--muted);text-align:center;font-size:11px;padding:3px!important;font-style:italic}
 
+/* ====================== 10. Phase 8: Hybrid Pyodide Engine & Mobile Responsiveness ====================== */
+.eng-sel{height:24px;background:var(--wb-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-size:11.5px;font-weight:600;padding:0 6px;cursor:pointer;outline:none;max-width:170px}
+.eng-sel:hover,.eng-sel:focus{border-color:var(--accent)}
+.engine.pyo{background:rgba(139,92,246,.22);color:#c4b5fd}
+:root[data-ctheme="lightplus"] .engine.pyo,:root[data-ctheme="githublight"] .engine.pyo{color:#6d28d9}
+.con-info-banner{margin:8px 0 6px;padding:8px 11px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));border-left:4px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--wb-side) 84%,var(--accent-soft));color:var(--text);font-family:var(--ui);font-size:12px;line-height:1.45;white-space:normal}
+.con-info-banner.warn{border-color:color-mix(in srgb,#d97706 55%,var(--border));border-left-color:#d97706;background:color-mix(in srgb,var(--wb-side) 84%,var(--tip-soft))}
+.con-info-banner code{font-family:var(--mono);font-size:11.5px;padding:0 4px;border-radius:3px;background:var(--code-bg);color:var(--code-text)}
+.chart-card img.chart-img{display:block;width:100%;height:auto;max-width:660px;margin:0 auto;border-radius:4px;background:#fff}
+
+/* Mobile-only elements hidden on desktop */
+.mob-nav,.mob-keys,.mob-more-btn,.sb-mob-close,.sb-backdrop{display:none}
+.mob-sheet-bg{align-items:flex-end;justify-content:center;padding:0}
+.mob-sheet{width:100%;max-width:520px;background:var(--wb-side);border:1px solid var(--border);border-radius:14px 14px 0 0;box-shadow:0 -12px 34px rgba(0,0,0,.55);padding:10px 12px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;max-height:82dvh;overflow-y:auto}
+.mob-sheet-hd{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.mob-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mob-sheet-btn{min-height:46px;border:1px solid var(--border);border-radius:8px;background:var(--wb-input);color:var(--text);font-size:13px;font-weight:600;padding:8px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left}
+.mob-sheet-btn:active{background:var(--accent-soft);border-color:var(--accent)}
+.mob-sheet-eng{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:color-mix(in srgb,var(--code-bg) 70%,transparent);font-size:12.5px}
+
+/* ====================== 11. Phase 9: Proje & Eklenti Mağazası, Lisanslama ====================== */
+#storeModal{z-index:155;padding-top:26px;align-items:flex-start}
+#licenseModal{z-index:165;padding-top:42px;align-items:flex-start}
+#projInstallModal{z-index:170;padding-top:64px;align-items:flex-start}
+.store-modal{width:min(1040px,calc(100% - 24px));max-height:88vh;background:var(--wb-side);border:1px solid var(--border);border-radius:10px;box-shadow:0 20px 52px rgba(0,0,0,.58);display:flex;flex-direction:column;overflow:hidden}
+.store-hd{padding:11px 14px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--wb-title) 75%,var(--wb-side));display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.store-hd-left{display:flex;align-items:center;gap:8px;min-width:0;font-weight:800;font-size:14.5px}
+.store-hd-sub{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store-hd-right{display:flex;align-items:center;gap:7px;flex:none}
+.plan-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
+.plan-badge.free{background:var(--wb-input);color:var(--text)}
+.plan-badge.pro{background:color-mix(in srgb,#f59e0b 22%,transparent);border-color:#f59e0b;color:#fbbf24}
+:root[data-ctheme="lightplus"] .plan-badge.pro,:root[data-ctheme="githublight"] .plan-badge.pro{color:#92400e;background:rgba(245,158,11,.18)}
+.store-toolbar{padding:10px 14px 8px;border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent);display:flex;align-items:center;gap:8px;flex:none;background:var(--wb-side)}
+.store-search{flex:1;min-width:180px}
+.store-pack-acts{display:flex;align-items:center;gap:6px;flex:none}
+.store-filters{padding:8px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none;background:color-mix(in srgb,var(--code-bg) 42%,var(--wb-side))}
+.sflt-btn{border:1px solid var(--border);background:var(--wb-input);color:var(--text);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
+.sflt-btn:hover{border-color:var(--accent);background:var(--wb-hover)}
+.sflt-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.store-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:14px}
+.store-sec-title{margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.store-sec-cnt{font-size:10.5px;padding:1px 6px;border-radius:999px;background:var(--wb-input);color:var(--text);font-family:var(--mono)}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:12px}
+.scard{border:1px solid var(--border);border-radius:8px;background:color-mix(in srgb,var(--code-bg) 68%,var(--wb-side));padding:12px;display:flex;flex-direction:column;gap:8px;transition:border-color .12s,box-shadow .12s}
+.scard:hover{border-color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.scard.is-pro{border-color:color-mix(in srgb,#f59e0b 45%,var(--border))}
+.scard.is-pro:hover{border-color:#f59e0b}
+.scard-top{display:flex;align-items:flex-start;gap:9px}
+.scard-ico{font-size:24px;line-height:1.1;flex:none;width:36px;height:36px;border-radius:8px;background:color-mix(in srgb,var(--wb-text) 6%,transparent);display:grid;place-items:center}
+.scard-hd{flex:1;min-width:0}
+.scard-ttl{font-size:13.5px;font-weight:800;line-height:1.3;color:var(--text)}
+.scard-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.sbadge{font-size:10.2px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid transparent;white-space:nowrap}
+.sb-free{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.sb-pro{background:color-mix(in srgb,#f59e0b 20%,transparent);color:#fbbf24;border-color:color-mix(in srgb,#f59e0b 50%,transparent)}
+:root[data-ctheme="lightplus"] .sb-pro,:root[data-ctheme="githublight"] .sb-pro{color:#92400e}
+.sb-skulpt{background:color-mix(in srgb,#10b981 14%,transparent);color:#6ee7b7}
+:root[data-ctheme="lightplus"] .sb-skulpt,:root[data-ctheme="githublight"] .sb-skulpt{color:#047857}
+.sb-pyodide{background:rgba(139,92,246,.2);color:#c4b5fd}
+:root[data-ctheme="lightplus"] .sb-pyodide,:root[data-ctheme="githublight"] .sb-pyodide{color:#6d28d9}
+.sb-cat{background:var(--wb-input);color:var(--text)}
+.sb-files{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.scard-desc{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+.scard-mods{display:flex;flex-wrap:wrap;gap:4px}
+.scard-mod{font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:3px;background:var(--wb-side);border:1px solid var(--border);color:var(--text)}
+.scard-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:4px;align-items:center}
+.scard-acts .btn.pro-lock{background:color-mix(in srgb,#f59e0b 20%,var(--wb-input));border-color:#d97706;color:#fbbf24}
+:root[data-ctheme="lightplus"] .scard-acts .btn.pro-lock,:root[data-ctheme="githublight"] .scard-acts .btn.pro-lock{color:#92400e}
+.scard-status{font-size:11px;font-weight:700;color:var(--ok)}
+.scard-status.off{color:var(--muted)}
+.store-prev{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+.store-prev-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.store-prev-ttl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.store-prev-ttl h3{margin:0;font-size:15px}
+.sprev-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.sprev-tab{border:1px solid var(--border);background:var(--wb-input);color:var(--muted);border-radius:5px;padding:4px 9px;font-family:var(--mono);font-size:11.5px;font-weight:700;cursor:pointer}
+.sprev-tab:hover{color:var(--text);border-color:var(--accent)}
+.sprev-tab.on{background:var(--accent-soft);color:var(--text);border-color:var(--accent)}
+.store-prev .lib-src-pre{max-height:46vh;min-height:220px}
+.store-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--border);border-radius:8px}
+
+/* License / Pro Modal */
+.lic-modal{width:min(680px,calc(100% - 24px));max-height:86vh;background:var(--wb-side);border:1px solid var(--border);border-radius:10px;box-shadow:0 20px 52px rgba(0,0,0,.58);display:flex;flex-direction:column;overflow:hidden}
+.lic-body{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.lic-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lic-plan{border:1px solid var(--border);border-radius:8px;padding:12px;background:color-mix(in srgb,var(--code-bg) 62%,var(--wb-side));display:flex;flex-direction:column;gap:8px}
+.lic-plan.pro{border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 6%,var(--code-bg))}
+.lic-plan h3{margin:0;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lic-price{font-size:19px;font-weight:900;font-family:var(--mono);color:var(--text)}
+.lic-price small{font-size:11px;font-weight:500;color:var(--muted)}
+.lic-plan ul{margin:0;padding-left:18px;font-size:12px;line-height:1.6;color:var(--text)}
+.lic-key-box{border:1px solid var(--border);border-radius:8px;padding:11px 12px;background:color-mix(in srgb,var(--code-bg) 50%,var(--wb-side));display:flex;flex-direction:column;gap:7px}
+.lic-key-row{display:flex;gap:6px;align-items:center}
+.lic-key-row .wb-inp{font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;text-transform:uppercase}
+.lic-hint{font-size:11.5px;color:var(--muted);line-height:1.4;margin:0}
+
 @media (max-width:1280px){
   .tb-sub,.cmd-trig kbd{display:none}
   #flowBtn .tb-btn-lbl,#diffBtn .tb-btn-lbl{display:none}
 }
-@media (max-width:900px){
-  .sidebar{width:205px}
+@media (max-width:1023px) and (min-width:768px){
+  .sidebar{width:215px}
   .key-body,.wlc-grid{grid-template-columns:1fr}
+  .eng-sel{max-width:140px}
 }
-@media (max-width:680px){
-  .cmd-trig kbd,.tb-btn-lbl,.minimap{display:none}
-  .wlc-cards{grid-template-columns:1fr}
-  .work[data-layout="side"]{flex-direction:column}
-  .work[data-layout="side"] .split{width:auto;height:4px;cursor:row-resize}
+@media (max-width:767px){
+  html,body{overflow-x:hidden;max-width:100vw;height:100vh;height:100dvh}
+  .actbar,.statusbar,.minimap,.cmd-trig,.tb-sub,.tb-brand-full,
+  #traceK,#explainBtn,#flowBtn,#diffBtn,#shareBtn,#reportBtn,#zenBtn,#keysBtn,#tabLayoutBtn,#installBtn,.split{display:none!important}
+  .titlebar{height:44px;padding:0 6px;gap:4px}
+  .tb-left{gap:4px;flex:0 0 auto}
+  .tb-logo{font-size:17px}
+  .tb-brand{font-size:13.5px}
+  .tb-right{flex:1 1 auto;min-width:0;gap:4px}
+  .eng-sel{height:30px;max-width:116px;min-width:86px;font-size:12px;padding:0 4px}
+  .engine{max-width:86px;overflow:hidden;text-overflow:ellipsis;padding:2px 6px;font-size:10.5px;margin-left:0}
+  #runK,#stopK{height:32px;min-width:34px;padding:0 9px;font-size:13px;justify-content:center}
+  #runK .tb-btn-lbl{display:none}
+  .mob-more-btn{display:grid;width:34px;height:34px;font-size:18px;flex:none}
+  .workbench{position:relative;flex:1;min-height:0;overflow:hidden}
+  .sb-backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:115}
+  .sidebar{position:fixed;top:0;bottom:0;left:0;width:min(320px,85vw)!important;max-width:85vw;z-index:120;transform:translateX(-105%);transition:transform .2s ease;display:flex!important;box-shadow:6px 0 28px rgba(0,0,0,.55);border-right:1px solid var(--border)}
+  body.mob-sb-open .sidebar{transform:translateX(0)}
+  .sb-head{height:44px;padding:0 8px 0 12px}
+  .sb-mob-close{display:grid;width:34px;height:34px;font-size:16px;flex:none}
+  .sb-tools .icon-btn{width:32px;height:32px;font-size:15px}
+  .work{flex-direction:column!important;min-width:0;width:100%}
+  .ed-col{flex:1 1 auto;min-height:0}
+  .tabs-row{height:38px}
+  .ed-tabs{-webkit-overflow-scrolling:touch;touch-action:pan-x}
+  .ed-tab{padding:0 11px;font-size:12.5px}
+  .ed-tab-x{width:24px;height:24px;font-size:15px}
+  .crumbs{height:24px;padding:0 8px;font-size:11px;overflow-x:auto;scrollbar-width:none}
+  .crumbs::-webkit-scrollbar{display:none}
+  .gutter{min-width:38px;padding:10px 6px 36px 4px;font-size:14px!important}
+  .ed-hl,#ed{font-size:14px!important;padding:10px 10px 36px}
+  .panel{display:none!important;border-top:2px solid var(--accent);flex:0 0 54%!important;max-height:60dvh}
+  body.mob-panel-open .panel{display:flex!important}
+  body.mob-panel-open .pane{display:block!important}
+  body.mob-panel-open .pane[hidden]{display:none!important}
+  .ptabs{height:38px;padding:0 4px;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+  .ptab{font-size:11.5px;padding:0 8px}
+  .mob-keys{display:flex;flex:none;align-items:center;gap:5px;height:42px;padding:4px 6px;background:var(--wb-tabbar);border-top:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none}
+  .mob-keys::-webkit-scrollbar{display:none}
+  .mkey-btn{flex:none;min-width:38px;height:33px;border:1px solid var(--border);border-radius:6px;background:var(--wb-input);color:var(--text);font-family:var(--mono);font-size:15px;font-weight:700;display:inline-grid;place-items:center;padding:0 8px;cursor:pointer;user-select:none}
+  .mkey-btn:active{background:var(--accent-soft);border-color:var(--accent)}
+  .mkey-btn.mkey-tab{min-width:48px;font-family:var(--ui);font-size:12px}
+  .mkey-btn.mkey-run{margin-left:auto;background:#16825d;border-color:#16825d;color:#fff;min-width:46px;font-size:14px;position:sticky;right:0;box-shadow:-6px 0 10px var(--wb-tabbar)}
+  .mob-nav{display:grid;grid-template-columns:repeat(5,1fr);flex:none;height:calc(54px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--wb-act);border-top:1px solid var(--border);z-index:100}
+  .mnav-btn{border:0;background:transparent;color:var(--wb-act-fg);opacity:.72;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:600;padding:4px 2px;cursor:pointer;border-top:2px solid transparent}
+  .mnav-btn .mnav-ic{font-size:17px;line-height:1}
+  .mnav-btn.on{opacity:1;color:var(--text);border-top-color:var(--accent);background:var(--wb-hover)}
+  .wb-inp,.pop-sel,.cmd-in,.rm-ta,.con-in{font-size:14px!important}
+  .wlc-grid,.wlc-cards,.key-body{grid-template-columns:1fr}
+  .welcome{padding:16px 14px}
+  .cmd-modal,.key-modal,.rep-modal,.flow-modal,.diff-modal,
+  #libSrcModal .rep-modal,#zipImportModal .rep-modal,#bridgeModal .rep-modal,
+  .store-modal,.lic-modal,#licenseModal .rep-modal,#projInstallModal .rep-modal{width:96vw!important;max-width:96vw!important;max-height:88dvh!important}
+  .store-grid,.lic-compare{grid-template-columns:1fr!important}
+  .store-hd,.store-toolbar,.store-prev-hd,.lic-key-row{flex-wrap:wrap}
+  .store-pack-acts{width:100%;flex-wrap:wrap}
+  .store-pack-acts .btn{flex:1 1 auto;justify-content:center}
+  .store-filters{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none}
+  .store-filters::-webkit-scrollbar{display:none}
+  .sflt-btn{flex:none;min-height:34px}
+  .store-hd-sub{display:none}
+  .diff-hdrs{font-size:10.5px}
+  .diff-tbl{font-size:11px}
+  .popover{position:fixed;left:2vw;right:2vw;top:auto;bottom:calc(62px + env(safe-area-inset-bottom,0px));width:96vw;max-height:74dvh;overflow-y:auto;z-index:140}
+  .sw-banner{left:8px;right:8px;bottom:calc(104px + env(safe-area-inset-bottom,0px));justify-content:space-between}
+  .toast{bottom:calc(106px + env(safe-area-inset-bottom,0px));max-width:92vw}
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
@@ -699,7 +862,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
 <header class="titlebar">
   <div class="tb-left">
     <span class="tb-logo">🐍</span>
-    <span class="tb-brand">PyLab Editör</span>
+    <span class="tb-brand">PyLab<span class="tb-brand-full"> Editör</span></span>
     <span class="tb-sub">· Çınarcık MYO · Kurulumsuz Python Lab Ortamı</span>
   </div>
   <button type="button" class="cmd-trig" id="cmdTrig" title="Komut Paletini aç (Ctrl+Shift+P / F1)">
@@ -717,13 +880,20 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <button type="button" class="icon-btn" id="zenBtn" title="Zen / Sunum Modu (Ctrl+K Z)" aria-label="Zen Modu">⛶</button>
     <button type="button" class="icon-btn" id="keysBtn" title="Klavye Kısayolları (Ctrl+K)" aria-label="Klavye Kısayolları">?</button>
     <button type="button" class="btn run sm" id="installBtn" hidden title="PyLab Editör’ü masaüstü/uygulama olarak kur">📲 <span class="tb-btn-lbl">Uygulamayı Kur</span></button>
+    <select id="engineMode" class="eng-sel" title="Python Çalıştırma Motoru" aria-label="Python Çalıştırma Motoru">
+      <option value="auto">⚡ Otomatik</option>
+      <option value="skulpt">🐍 Skulpt (Hızlı)</option>
+      <option value="pyodide">🧪 Pyodide (Veri Bilimi)</option>
+    </select>
     <span class="engine" id="engine">⏳ Python yükleniyor…</span>
+    <button type="button" class="icon-btn mob-more-btn" id="mobMoreBtn" title="Menü" aria-label="Menü">⋮</button>
   </div>
 </header>
 
 <input type="file" id="pyFileIn" accept=".py,text/x-python,text/plain" multiple hidden>
 <input type="file" id="bkFileIn" accept=".json,application/json" hidden>
 <input type="file" id="zipFileIn" accept=".zip,application/zip" hidden>
+<input type="file" id="packFileIn" accept=".json,.pylab-paket.json,application/json" hidden>
 
 <!-- ==================== 2. WORKBENCH ==================== -->
 <div class="workbench">
@@ -739,10 +909,14 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <button type="button" class="act-btn" data-act="remote" title="Uzak Erişim (GitHub, Bulut Linki, SSH/FTP)" aria-label="Uzak Erişim">
       ☁️<span class="act-badge ok" id="actRemoteBadge" hidden>●</span>
     </button>
+    <button type="button" class="act-btn" id="storeActBtn" title="Proje &amp; Eklenti Mağazası (Hazır Projeler, Eklentiler, Pro)" aria-label="Proje ve Eklenti Mağazası">🏪</button>
     <span class="act-spacer"></span>
     <button type="button" class="act-btn" id="welcomeActBtn" title="Hoş Geldiniz Ekranı" aria-label="Hoş Geldiniz Ekranı">👋</button>
     <button type="button" class="act-btn" id="gearBtn" title="Ayarlar & Temalar" aria-label="Ayarlar ve Temalar" aria-haspopup="true" aria-expanded="false">⚙️</button>
   </nav>
+
+  <!-- Mobile drawer backdrop -->
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
 
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar" aria-label="Kenar Çubuğu">
@@ -756,6 +930,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
           <button type="button" class="icon-btn" id="dlPyBtn" title="Aktif .py İndir">💾</button>
           <button type="button" class="icon-btn" id="zipK" title="ZIP İndir (Çalışma Alanı)">📦</button>
           <button type="button" class="icon-btn" id="zipInBtn" title="ZIP Yükle (Projeyi İçe Aktar)">📥</button>
+          <button type="button" class="icon-btn sb-mob-close" data-sb-close="1" title="Kapat" aria-label="Menüyü kapat">✕</button>
         </div>
       </div>
       <details class="sb-sec grow" open>
@@ -770,7 +945,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
 
     <!-- View 2: Global Search -->
     <div class="sb-view" data-sb="search" hidden>
-      <div class="sb-head"><span class="sb-title">Kodda Ara</span></div>
+      <div class="sb-head"><span class="sb-title">Kodda Ara</span><button type="button" class="icon-btn sb-mob-close" data-sb-close="1" title="Kapat" aria-label="Menüyü kapat">✕</button></div>
       <div class="sb-pad">
         <div class="sb-inp-row">
           <input type="search" class="wb-inp" id="gSearchIn" placeholder="Tüm dosyalarda ara..." aria-label="Tüm dosyalarda ara">
@@ -783,7 +958,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
 
     <!-- View 3: Templates & Snippets -->
     <div class="sb-view" data-sb="templates" hidden>
-      <div class="sb-head"><span class="sb-title">Şablonlar & Parçacıklar</span></div>
+      <div class="sb-head"><span class="sb-title">Şablonlar & Parçacıklar</span><button type="button" class="icon-btn sb-mob-close" data-sb-close="1" title="Kapat" aria-label="Menüyü kapat">✕</button></div>
       <details class="sb-sec grow" open>
         <summary>HAZIR LAB ŞABLONLARI <span class="cnt">6</span></summary>
         <div class="sb-scroll"><div class="tpl-list" id="tplList"></div></div>
@@ -798,7 +973,10 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <div class="sb-view" data-sb="libraries" hidden>
       <div class="sb-head">
         <span class="sb-title">Kütüphaneler</span>
-        <span class="cnt" id="libTotalCnt" style="font-size:11px;color:var(--muted);font-weight:700">0</span>
+        <div class="sb-tools">
+          <span class="cnt" id="libTotalCnt" style="font-size:11px;color:var(--muted);font-weight:700">0</span>
+          <button type="button" class="icon-btn sb-mob-close" data-sb-close="1" title="Kapat" aria-label="Menüyü kapat">✕</button>
+        </div>
       </div>
       <div class="sb-pad">
         <input type="search" class="wb-inp" id="libSearchIn" placeholder="Kütüphane veya fonksiyon ara... (ör. karekök, kripto)" aria-label="Kütüphanelerde ara">
@@ -812,6 +990,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
         <span class="sb-title">Güvenlik & Analiz</span>
         <div class="sb-tools">
           <button type="button" class="icon-btn" id="sbSecScan" title="Yeniden Tara">🔄</button>
+          <button type="button" class="icon-btn sb-mob-close" data-sb-close="1" title="Kapat" aria-label="Menüyü kapat">✕</button>
         </div>
       </div>
       <div class="sb-scroll" id="sbSecList"></div>
@@ -824,6 +1003,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
         <div class="sb-tools">
           <button type="button" class="icon-btn" id="rmBridgeHelpBtn" title="Köprü Kurulumu">📖</button>
           <button type="button" class="icon-btn" id="rmDisconnectAllBtn" title="Tüm Uzak Bağlantıları Kes &amp; Temizle">🔌</button>
+          <button type="button" class="icon-btn sb-mob-close" data-sb-close="1" title="Kapat" aria-label="Menüyü kapat">✕</button>
         </div>
       </div>
       <div class="rm-sec-banner" id="rmSecBanner">🔒 Kimlik bilgileri tarayıcıda kalıcı saklanmaz; sekme kapanınca silinir.</div>
@@ -968,6 +1148,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
         <div class="tabs-row">
           <div class="ed-tabs" id="edTabs" role="tablist" aria-label="Açık Python sekmeleri"></div>
           <div class="tab-acts">
+            <button type="button" class="icon-btn" id="tabDocstringBtn" hidden title="Otomatik Docstring &amp; Başlık Ekle (Eklenti)" aria-label="Otomatik Docstring Ekle">📝</button>
             <button type="button" class="icon-btn" id="tabFindBtn" title="Bul (Ctrl+F)">🔎</button>
             <button type="button" class="icon-btn" id="tabWrapBtn" title="Sözcük Kaydırma (Alt+Z)">↩</button>
             <button type="button" class="icon-btn" id="tabLayoutBtn" title="Panel Yerleşimi (Alt / Sağ)">⬓</button>
@@ -1039,11 +1220,11 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
       <div class="pane" data-p="stage" hidden><div class="stage-wrap"><div class="stage" id="stageK"></div></div></div>
       <div class="pane" data-p="chart" hidden>
         <div class="chart-bar">
-          <span style="margin-right:auto;font-size:11.5px;color:var(--muted)" id="chartMeta">SVG Grafik Çıktısı</span>
+          <span style="margin-right:auto;font-size:11.5px;color:var(--muted)" id="chartMeta">Grafik Çıktısı (SVG / PNG)</span>
           <button type="button" class="btn sm" id="chartDlBtn" disabled>📥 SVG İndir</button>
           <button type="button" class="btn sm" id="chartClrBtn">🗑 Temizle</button>
         </div>
-        <div class="chart-wrap" id="chartOut"><p class="trace-empty" style="padding:4px 0">📊 <b>Grafik Çıktısı</b>: <code>import grafik</code> ile sütun, çizgi veya pasta grafiği çizdiğinizde tema uyumlu SVG grafik burada görünür.</p></div>
+        <div class="chart-wrap" id="chartOut"><p class="trace-empty" style="padding:4px 0">📊 <b>Grafik Çıktısı</b>: <code>import grafik</code> (SVG) veya <code>matplotlib</code> / <code>seaborn</code> (PNG) ile grafik çizdiğinizde burada görünür.</p></div>
       </div>
       <div class="pane" data-p="explain" hidden><div class="pane-pad" id="explain"><p class="trace-empty" style="padding:4px 0">🔍 Üstteki “Açıkla” düğmesine basınca aktif dosyanın satır satır Türkçe açıklaması burada görünür.</p></div></div>
       <div class="pane" data-p="security" hidden><div id="panelSecList"></div></div>
@@ -1068,9 +1249,36 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
     <button type="button" class="st-item" id="stWrap" title="Sözcük kaydırmayı değiştir (Alt+Z)">Sözcük Kaydırma: Kapalı</button>
     <button type="button" class="st-item" id="edStTheme" title="Tema seç (Komut Paleti)">VS Code Dark+</button>
     <span class="st-item" id="stNet" title="Bağlantı ve çevrimdışı durum">🌐 Çevrimiçi</span>
-    <span class="st-item">Python 3 (Skulpt)</span>
+    <button type="button" class="st-item" id="stEngine" title="Python motorunu değiştir (Otomatik / Skulpt / Pyodide)">⚡ Otomatik · Skulpt</button>
   </div>
 </footer>
+
+<!-- Mobile Python Quick-Keys Strip (< 768px) -->
+<div class="mob-keys" id="mobileKeys" aria-label="Hızlı Python tuşları">
+  <button type="button" class="mkey-btn mkey-tab" data-mkey="    ">Tab</button>
+  <button type="button" class="mkey-btn" data-mkey=":">:</button>
+  <button type="button" class="mkey-btn" data-mkey="(">(</button>
+  <button type="button" class="mkey-btn" data-mkey=")">)</button>
+  <button type="button" class="mkey-btn" data-mkey="[">[</button>
+  <button type="button" class="mkey-btn" data-mkey="]">]</button>
+  <button type="button" class="mkey-btn" data-mkey="{">{</button>
+  <button type="button" class="mkey-btn" data-mkey="}">}</button>
+  <button type="button" class="mkey-btn" data-mkey="&quot;">"</button>
+  <button type="button" class="mkey-btn" data-mkey="'">'</button>
+  <button type="button" class="mkey-btn" data-mkey="=">=</button>
+  <button type="button" class="mkey-btn" data-mkey="#">#</button>
+  <button type="button" class="mkey-btn" data-mkey="_">_</button>
+  <button type="button" class="mkey-btn mkey-run" id="mobRunBtn" aria-label="Çalıştır">▶</button>
+</div>
+
+<!-- Mobile Bottom Navigation Bar (< 768px) -->
+<nav class="mob-nav" id="mobileNav" aria-label="Mobil Gezinme">
+  <button type="button" class="mnav-btn on" data-mnav="code"><span class="mnav-ic">💻</span><span>Kod</span></button>
+  <button type="button" class="mnav-btn" data-mnav="output"><span class="mnav-ic">🖥️</span><span>Çıktı</span></button>
+  <button type="button" class="mnav-btn" data-mnav="explorer"><span class="mnav-ic">📁</span><span>Dosyalar</span></button>
+  <button type="button" class="mnav-btn" data-mnav="libraries"><span class="mnav-ic">📚</span><span>Kütüphane</span></button>
+  <button type="button" class="mnav-btn" data-mnav="menu"><span class="mnav-ic">☰</span><span>Menü</span></button>
+</nav>
 
 <!-- ==================== 4. SETTINGS & THEMES POPOVER ==================== -->
 <div class="popover" id="setPop" hidden role="dialog" aria-label="Ayarlar ve Temalar">
@@ -1166,6 +1374,7 @@ body.zen-on .titlebar,body.zen-on .actbar,body.zen-on .sidebar,body.zen-on .spli
       <div class="rep-fld"><label for="repStuName">Öğrenci Adı Soyadı</label><input type="text" class="wb-inp" id="repStuName" placeholder="Örn: Ayşe Yılmaz"></div>
       <div class="rep-fld"><label for="repStuNo">Öğrenci Numarası</label><input type="text" class="wb-inp" id="repStuNo" placeholder="Örn: 240101042"></div>
       <div class="rep-fld"><label for="repCourse">Ders / Uygulama Adı</label><input type="text" class="wb-inp" id="repCourse" value="Python Programlama Lab"></div>
+      <div class="rm-ok-box" id="repProCoverNotice" hidden>🎨 <b>Özel PDF Kurumsal Kapak Eklentisi Aktif:</b> Raporunuza Çınarcık MYO kurumsal kapak kutusu, çalışma alanı çoklu dosya envanteri ve eğitmen onay alanı eklenecektir.</div>
     </div>
     <div class="rep-foot">
       <button type="button" class="btn" id="repCancel">Vazgeç</button>
@@ -1287,6 +1496,124 @@ npm start</pre>
   </div>
 </div>
 
+<!-- ==================== 14. PROJECT & PLUGIN MARKETPLACE MODAL (🏪 Mağaza) ==================== -->
+<div class="modal-bg" id="storeModal" hidden>
+  <div class="store-modal" role="dialog" aria-modal="true" aria-label="Proje ve Eklenti Mağazası">
+    <div class="store-hd">
+      <div class="store-hd-left">
+        <span>🏪 Proje &amp; Eklenti Mağazası</span>
+        <span class="store-hd-sub">· Çok dosyalı hazır projeler, eklentiler ve özel şablon paketleri</span>
+      </div>
+      <div class="store-hd-right">
+        <span class="plan-badge free" id="storePlanBadge">Plan: Ücretsiz</span>
+        <button type="button" class="btn sm" id="storeLicenseBtn">🔑 Lisans / Pro'ya Geç</button>
+        <button type="button" class="icon-btn" id="storeCloseBtn" title="Kapat (Esc)" aria-label="Mağazayı kapat">×</button>
+      </div>
+    </div>
+    <div class="store-toolbar">
+      <input type="search" class="wb-inp store-search" id="storeSearchIn" placeholder="🔍 Proje veya eklenti ara..." aria-label="Proje veya eklenti ara">
+      <div class="store-pack-acts">
+        <button type="button" class="btn sm" id="storeExportPackBtn" title="Mevcut çalışma alanını .pylab-paket.json olarak dışa aktar">📤 Şablon Paketi Dışa Aktar</button>
+        <button type="button" class="btn sm" id="storeImportPackBtn" title="Özel .pylab-paket.json paketi yükle">📥 Özel Paket Yükle</button>
+      </div>
+    </div>
+    <div class="store-filters" id="storeFilters" role="tablist" aria-label="Mağaza kategorileri">
+      <button type="button" class="sflt-btn on" role="tab" data-sfilter="all">Tümü</button>
+      <button type="button" class="sflt-btn" role="tab" data-sfilter="free">🆓 Ücretsiz</button>
+      <button type="button" class="sflt-btn" role="tab" data-sfilter="pro">⭐ Pro</button>
+      <button type="button" class="sflt-btn" role="tab" data-sfilter="datascience">📊 Veri Bilimi</button>
+      <button type="button" class="sflt-btn" role="tab" data-sfilter="cyber">🛡️ Siber Güvenlik</button>
+      <button type="button" class="sflt-btn" role="tab" data-sfilter="edu">🎓 Otomasyon &amp; Ders</button>
+      <button type="button" class="sflt-btn" role="tab" data-sfilter="plugins">🔌 Eklentiler</button>
+    </div>
+    <div class="store-body">
+      <div id="storeCatalogView"></div>
+      <div class="store-prev" id="storePreviewView" hidden>
+        <div class="store-prev-hd">
+          <button type="button" class="btn sm" id="storePrevBackBtn">← Mağazaya Dön</button>
+          <div class="store-prev-ttl">
+            <h3 id="storePrevTitle">Proje Önizleme</h3>
+            <div class="scard-badges" id="storePrevBadges"></div>
+          </div>
+          <button type="button" class="btn sm run" id="storePrevInstallBtn">⬇️ Projeyi Kur</button>
+        </div>
+        <p class="scard-desc" id="storePrevDesc"></p>
+        <div class="sprev-tabs" id="storePrevTabs" role="tablist" aria-label="Proje dosyaları"></div>
+        <pre class="lib-src-pre" id="storePrevCode"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 15. PRO UPGRADE & LICENSE MODAL ==================== -->
+<div class="modal-bg" id="licenseModal" hidden>
+  <div class="lic-modal" role="dialog" aria-modal="true" aria-label="PyLab Pro ve Lisans Yönetimi">
+    <div class="key-hd">
+      <span>🔑 PyLab Pro &amp; Lisans Yönetimi</span>
+      <button type="button" class="icon-btn" id="licenseClose" title="Kapat (Esc)">×</button>
+    </div>
+    <div class="lic-body">
+      <div id="licStatusBanner" class="rm-note"></div>
+      <div class="lic-compare">
+        <div class="lic-plan">
+          <h3><span>🆓 Ücretsiz Plan</span><span class="sbadge sb-free">Varsayılan</span></h3>
+          <div class="lic-price">₺0 <small>/ süresiz</small></div>
+          <ul>
+            <li>Skulpt 1.2.0 + Pyodide hibrit motor</li>
+            <li>12 VS Code teması, PWA, ZIP, Diff, Akış Şeması</li>
+            <li>3 ücretsiz çok dosyalı proje şablonu</li>
+            <li>Otomatik Docstring &amp; Yorum eklentisi</li>
+            <li>Özel <code>.pylab-paket.json</code> içe/dışa aktarma</li>
+          </ul>
+        </div>
+        <div class="lic-plan pro">
+          <h3><span>⭐ PyLab Pro</span><span class="sbadge sb-pro">Tam Paket</span></h3>
+          <div class="lic-price">₺149 <small>/ tek seferlik (örnek)</small></div>
+          <ul>
+            <li>Ücretsiz plandaki tüm özellikler</li>
+            <li>Bilimsel İstatistik &amp; Regresyon (SciPy + Seaborn)</li>
+            <li>Gelişmiş Matris &amp; Fizik Simülatörü (SVG Grafik)</li>
+            <li>Monte Carlo &amp; Numba Paketi (Pyodide)</li>
+            <li>Özel PDF Kurumsal Kapak Eklentisi</li>
+          </ul>
+          <button type="button" class="btn run" id="buyProBtn" style="justify-content:center;margin-top:auto">💳 Pro Satın Al</button>
+        </div>
+      </div>
+      <div class="lic-key-box">
+        <label for="licenseKeyIn" style="font-size:12px;font-weight:700">🔑 Lisans Anahtarı ile Etkinleştir</label>
+        <div class="lic-key-row">
+          <input type="text" class="wb-inp" id="licenseKeyIn" placeholder="PYLAB-PRO-XXXX-XXXX" autocomplete="off">
+          <button type="button" class="btn run sm" id="activateKeyBtn">🔑 Etkinleştir</button>
+          <button type="button" class="btn sm" id="tryDemoKeyBtn">🧪 Demo Pro Anahtarı Dene</button>
+        </div>
+        <p class="lic-hint">Eğitmen incelemesi için <b>🧪 Demo Pro Anahtarı Dene</b> düğmesi <code>PYLAB-PRO-2026-CMYO</code> anahtarını uygular. Gizlilik gereği ham anahtar metni <code>localStorage</code>’a yazılmaz; yalnızca lisans durum bayrağı saklanır.</p>
+        <div id="licenseMsg"></div>
+      </div>
+    </div>
+    <div class="rep-foot">
+      <button type="button" class="btn stop sm" id="revokeProBtn" hidden style="margin-right:auto">↩ Ücretsiz Plana Dön</button>
+      <button type="button" class="btn" id="licenseOkBtn">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 16. MULTI-FILE PROJECT INSTALL MODAL ==================== -->
+<div class="modal-bg" id="projInstallModal" hidden>
+  <div class="rep-modal" style="width:min(500px,calc(100% - 24px))" role="dialog" aria-modal="true" aria-label="Proje Kurulum Seçenekleri">
+    <div class="key-hd"><span id="projInstTitle">⬇️ Projeyi Kur</span><button type="button" class="icon-btn" id="projInstClose" title="Kapat (Esc)">×</button></div>
+    <div class="rep-body">
+      <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45" id="projInstDesc"></p>
+      <ul class="zip-list" id="projInstList"></ul>
+      <p class="rm-note">Kurulan <code>.py</code> dosyaları çalışma alanında anında <code>import</code> edilebilir ve ana giriş dosyası editörde açılır.</p>
+    </div>
+    <div class="rep-foot">
+      <button type="button" class="btn" id="projInstCancel">Vazgeç</button>
+      <button type="button" class="btn" id="projInstMerge">➕ Mevcut dosyalara ekle</button>
+      <button type="button" class="btn run" id="projInstReplace">🚀 Yeni çalışma alanı olarak aç</button>
+    </div>
+  </div>
+</div>
+
 <div class="sw-banner" id="swUpdateBanner" hidden role="status">
   <span>✨ Yeni sürüm hazır</span>
   <button type="button" class="btn run sm" id="swReloadBtn">Yenile</button>
@@ -1295,8 +1622,43 @@ npm start</pre>
 
 <button type="button" class="zen-exit" id="zenExit" hidden>⛶ Zen Modundan Çık · Esc</button>
 
+<!-- ==================== 14. MOBILE QUICK MENU SHEET ==================== -->
+<div class="modal-bg mob-sheet-bg" id="mobileMenuSheet" hidden>
+  <div class="mob-sheet" role="dialog" aria-modal="true" aria-label="Mobil Hızlı Menü">
+    <div class="mob-sheet-hd">
+      <span>☰ PyLab Hızlı Menü</span>
+      <button type="button" class="icon-btn" id="mobSheetClose" style="width:34px;height:34px;font-size:17px" aria-label="Kapat">✕</button>
+    </div>
+    <div class="mob-sheet-eng">
+      <span><b>Motor:</b> <span id="mobEngineInfo">⚡ Otomatik</span></span>
+      <button type="button" class="btn sm" id="mobEngineCycleBtn">Değiştir</button>
+    </div>
+    <div class="mob-sheet-grid">
+      <button type="button" class="mob-sheet-btn" data-mact="store">🏪 Mağaza</button>
+      <button type="button" class="mob-sheet-btn" data-mact="license">🔑 Lisans / Pro</button>
+      <button type="button" class="mob-sheet-btn" data-mact="remote">☁️ Uzak Erişim</button>
+      <button type="button" class="mob-sheet-btn" data-mact="templates">🧩 Şablonlar</button>
+      <button type="button" class="mob-sheet-btn" data-mact="search">🔎 Kodda Ara</button>
+      <button type="button" class="mob-sheet-btn" data-mact="security">🛡️ Güvenlik</button>
+      <button type="button" class="mob-sheet-btn" data-mact="trace">🔎 İzleyici</button>
+      <button type="button" class="mob-sheet-btn" data-mact="explain">🔍 Satır Açıkla</button>
+      <button type="button" class="mob-sheet-btn" data-mact="flow">🔀 Akış Şeması</button>
+      <button type="button" class="mob-sheet-btn" data-mact="diff">⚖️ Diff</button>
+      <button type="button" class="mob-sheet-btn" data-mact="share">🔗 Paylaş</button>
+      <button type="button" class="mob-sheet-btn" data-mact="report">📄 PDF Rapor</button>
+      <button type="button" class="mob-sheet-btn" data-mact="welcome">👋 Hoş Geldiniz</button>
+      <button type="button" class="mob-sheet-btn" data-mact="settings">⚙️ Ayarlar &amp; Temalar</button>
+    </div>
+  </div>
+</div>
+
 <script>
 "use strict";
+/* ================= PyLab Mağaza & Pro Ödeme Entegrasyonu (Shopier / Iyzico / LemonSqueezy) =================
+   Gerçek ödeme almak için aşağıdaki PYLAB_CHECKOUT_URL sabitine kendi Shopier, Iyzico, LemonSqueezy
+   veya Gumroad ürün ödeme bağlantınızı yapıştırın (Örn: 'https://www.shopier.com/ShowProductNew/products.php?id=XXXXXX').
+   Boş ('') bırakıldığında "💳 Pro Satın Al" düğmesi kurulum/demo bilgilendirme mesajı gösterir. */
+const PYLAB_CHECKOUT_URL='';
 /* ================= f-string uyumluluk katmanı =================
    Tarayıcıdaki Python motoru için f"..." ifadelerini eşdeğer "...".format(...) biçimine çevirir.
    Desteklenenler: {ifade}, {ifade:biçim}, {ifade!r}, {ifade=}, iç içe biçim {x:>{w}}, {{ }} kaçışı,
@@ -1414,10 +1776,94 @@ function hlString(tok,brkSet=null,tokOff=0){
     buf+=c;k++}
   flush();return o+esc(tail)+'</span>';
 }
-const LIBS={numpy:'NumPy',pandas:'Pandas',sklearn:'scikit-learn',flask:'Flask',fastapi:'FastAPI',pydantic:'Pydantic',django:'Django',uvicorn:'Uvicorn',matplotlib:'Matplotlib',seaborn:'Seaborn',requests:'requests'};
-const PIP={numpy:'numpy',pandas:'pandas',sklearn:'scikit-learn',flask:'flask',fastapi:'fastapi uvicorn',pydantic:'pydantic',django:'django',uvicorn:'uvicorn',matplotlib:'matplotlib',seaborn:'seaborn',requests:'requests'};
+const LIBS={sklearn:'scikit-learn',flask:'Flask',fastapi:'FastAPI',pydantic:'Pydantic',django:'Django',uvicorn:'Uvicorn',requests:'requests'};
+const PIP={sklearn:'scikit-learn',flask:'flask',fastapi:'fastapi uvicorn',pydantic:'pydantic',django:'django',uvicorn:'uvicorn',requests:'requests'};
 function libsIn(code){const s=new Set();let m;const re=/^\s*(?:import|from)\s+([A-Za-z_]\w*)/gm;while((m=re.exec(code)))if(LIBS[m[1]])s.add(m[1]);return[...s]}
 const pipCmd=libs=>'pip install '+[...new Set(libs.flatMap(l=>PIP[l].split(' ')))].join(' ');
+
+/* ================= Pyodide (WebAssembly) Hibrit Motor Ayarları ================= */
+const PYODIDE_INDEX_URL='https://cdn.jsdelivr.net/pyodide/v0.27.5/full/';
+const PYODIDE_CDN_JS=PYODIDE_INDEX_URL+'pyodide.js';
+const PYODIDE_DS_PKGS=new Set(['numpy','pandas','scipy','matplotlib','seaborn','numba']);
+let engineMode='auto';
+const pyoState={instance:null,loadingPromise:null,loadedPkgs:new Set(),initialized:false,activeOut:null,stopRequested:false};
+function detectPyodidePackages(code){
+  const masked=maskCodeStrings(String(code||'')).split('\n').map(l=>{
+    const idx=l.indexOf('#');return idx>=0?l.slice(0,idx):l;
+  }).join('\n');
+  const found=new Set();
+  for(const line of masked.split('\n')){
+    let m;
+    if((m=line.match(/^\s*from\s+([A-Za-z_]\w*)(?:\.[\w.]+)?\s+import\b/))){
+      if(PYODIDE_DS_PKGS.has(m[1]))found.add(m[1]);
+    }else if((m=line.match(/^\s*import\s+(.+)/))){
+      for(const part of m[1].split(',')){
+        const pm=part.trim().match(/^([A-Za-z_]\w*)/);
+        if(pm&&PYODIDE_DS_PKGS.has(pm[1]))found.add(pm[1]);
+      }
+    }
+  }
+  return[...found];
+}
+function detectWorkspacePyodidePackages(entryCode){
+  const found=new Set();
+  const visited=new Set();
+  const scan=src=>{
+    for(const pkg of detectPyodidePackages(src))found.add(pkg);
+    const masked=maskCodeStrings(String(src||'')).split('\n').map(l=>{
+      const idx=l.indexOf('#');return idx>=0?l.slice(0,idx):l;
+    }).join('\n');
+    const localRefs=new Set();
+    for(const line of masked.split('\n')){
+      let m;
+      if((m=line.match(/^\s*from\s+([A-Za-z_]\w*)\s+import\b/))){
+        localRefs.add(m[1]);
+      }else if((m=line.match(/^\s*import\s+(.+)/))){
+        for(const part of m[1].split(',')){
+          const pm=part.trim().match(/^([A-Za-z_]\w*)/);
+          if(pm)localRefs.add(pm[1]);
+        }
+      }
+    }
+    if(typeof files!=='undefined'&&Array.isArray(files)){
+      for(const mod of localRefs){
+        const key=mod.toLowerCase();
+        if(visited.has(key))continue;
+        const target=files.find(f=>f&&f.name&&f.name.toLowerCase()===key+'.py');
+        if(target){
+          visited.add(key);
+          const fSrc=(typeof activeId!=='undefined'&&target.id===activeId&&typeof ed!=='undefined')?ed.value:target.code;
+          scan(fSrc);
+        }
+      }
+    }
+  };
+  const act=(typeof getActive==='function')?getActive():null;
+  if(act&&act.name)visited.add(act.name.replace(/\.py$/i,'').toLowerCase());
+  scan(entryCode);
+  return[...found];
+}
+function engineModeLabel(mode){
+  if(mode==='skulpt')return'🐍 Skulpt (Hızlı)';
+  if(mode==='pyodide')return'🧪 Pyodide (Veri Bilimi)';
+  return pyoState.instance?'⚡ Otomatik · Pyodide':'⚡ Otomatik · Skulpt';
+}
+function setEngineMode(mode,silent){
+  if(mode!=='auto'&&mode!=='skulpt'&&mode!=='pyodide')mode='auto';
+  engineMode=mode;
+  const sel=$('#engineMode');if(sel&&sel.value!==mode)sel.value=mode;
+  const st=$('#stEngine');if(st)st.textContent=engineModeLabel(mode);
+  const mi=$('#mobEngineInfo');if(mi)mi.textContent=engineModeLabel(mode);
+  updateEngine();
+  if(!silent){
+    const msg=mode==='auto'?'⚡ Motor: Otomatik (Skulpt + gerektiğinde Pyodide)':mode==='skulpt'?'🐍 Motor: Skulpt (Hızlı standart Python)':'🧪 Motor: Pyodide (CPython 3.12 · Veri Bilimi)';
+    toast(msg);
+  }
+}
+function cycleEngineMode(){
+  const order=['auto','skulpt','pyodide'];
+  setEngineMode(order[(order.indexOf(engineMode)+1)%order.length],false);
+}
 /* ================= PYTHON ÇALIŞTIRICI (Skulpt) ================= */
 const HINTS={
   SyntaxError:'Yazım hatası: parantez, tırnak ya da satır sonundaki iki nokta (:) eksik olabilir.',
@@ -2189,8 +2635,8 @@ function clearCachedUserModules(){
   });
 }
 
-/* ================= PyLab: SVG Grafik Köprüsü (grafik.py) ================= */
-let lastChartSvgs=[],drewChartInRun=false;
+/* ================= PyLab: Grafik Köprüsü (SVG: grafik.py & PNG: Matplotlib/Seaborn) ================= */
+let lastCharts=[],drewChartInRun=false;
 const CHART_COLORS=['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#84cc16'];
 function getChartTheme(){
   const cs=getComputedStyle(document.documentElement);
@@ -2204,11 +2650,11 @@ function getChartTheme(){
   };
 }
 function clearPyLabCharts(){
-  lastChartSvgs=[];
+  lastCharts=[];
   const el=$('#chartOut');
-  if(el)el.innerHTML='<p class="trace-empty" style="padding:4px 0">📊 <b>Grafik Çıktısı</b>: <code>import grafik</code> ile sütun, çizgi veya pasta grafiği çizdiğinizde tema uyumlu SVG grafik burada görünür.</p>';
-  const dl=$('#chartDlBtn');if(dl)dl.disabled=true;
-  const meta=$('#chartMeta');if(meta)meta.textContent='SVG Grafik Çıktısı';
+  if(el)el.innerHTML='<p class="trace-empty" style="padding:4px 0">📊 <b>Grafik Çıktısı</b>: <code>import grafik</code> (SVG) veya <code>matplotlib</code> / <code>seaborn</code> (PNG) ile grafik çizdiğinizde burada görünür.</p>';
+  const dl=$('#chartDlBtn');if(dl){dl.disabled=true;dl.textContent='📥 SVG İndir'}
+  const meta=$('#chartMeta');if(meta)meta.textContent='Grafik Çıktısı (SVG / PNG)';
 }
 function buildChartSvg(kind,labels,values,title){
   const th=getChartTheme();
@@ -2294,15 +2740,34 @@ function buildChartSvg(kind,labels,values,title){
 function renderPyLabChart(kind,labels,values,title){
   if(kind==='clear'){clearPyLabCharts();return}
   const el=$('#chartOut');if(!el)return;
-  if(!lastChartSvgs.length)el.innerHTML='';
+  if(!lastCharts.length||!drewChartInRun)el.innerHTML='';
+  if(!drewChartInRun)lastCharts=[];
   const svg=buildChartSvg(kind,labels,values,title);
-  lastChartSvgs.push(svg);
+  lastCharts.push({type:'svg',data:svg});
   const card=document.createElement('div');
   card.className='chart-card';
   card.innerHTML=svg;
   el.append(card);
-  $('#chartDlBtn').disabled=false;
-  $('#chartMeta').textContent=`${lastChartSvgs.length} SVG grafik oluşturuldu`;
+  const dl=$('#chartDlBtn');if(dl){dl.disabled=false;dl.textContent='📥 SVG İndir'}
+  $('#chartMeta').textContent=`${lastCharts.length} SVG grafik oluşturuldu`;
+  drewChartInRun=true;
+}
+function renderPyLabPngChart(dataUrl,title){
+  const el=$('#chartOut');if(!el)return;
+  if(!drewChartInRun){lastCharts=[];el.innerHTML=''}
+  const src=String(dataUrl||'');
+  if(!src.startsWith('data:image/png;base64,'))return;
+  lastCharts.push({type:'png',data:src});
+  const card=document.createElement('div');
+  card.className='chart-card';
+  const img=document.createElement('img');
+  img.className='chart-img';
+  img.src=src;
+  img.alt=title||`Grafik ${lastCharts.length}`;
+  card.append(img);
+  el.append(card);
+  const dl=$('#chartDlBtn');if(dl){dl.disabled=false;dl.textContent='📥 PNG İndir'}
+  $('#chartMeta').textContent=`${lastCharts.length} grafik oluşturuldu (PNG)`;
   drewChartInRun=true;
 }
 function bindChartBridge(){
@@ -2316,9 +2781,18 @@ function bindChartBridge(){
   });
 }
 $('#chartDlBtn').onclick=()=>{
-  if(!lastChartSvgs.length)return;
-  const svg=lastChartSvgs[lastChartSvgs.length-1];
-  downloadBlob(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),'pylab-grafik.svg');
+  if(!lastCharts.length)return;
+  const item=lastCharts[lastCharts.length-1];
+  if(item.type==='png'){
+    const b64=item.data.split(',')[1]||'';
+    const bin=atob(b64);
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    downloadBlob(new Blob([bytes],{type:'image/png'}),'pylab-grafik.png');
+    toast('📥 Grafik PNG olarak indirildi');
+    return;
+  }
+  downloadBlob(new Blob([item.data],{type:'image/svg+xml;charset=utf-8'}),'pylab-grafik.svg');
   toast('📥 Grafik SVG olarak indirildi');
 };
 $('#chartClrBtn').onclick=()=>{clearPyLabCharts();toast('🗑 Grafik alanı temizlendi')};
@@ -2428,13 +2902,340 @@ $('#outK').addEventListener('click',e=>{
   if(b)edIDE.scrollToLine(+b.dataset.jumpln,true);
 });
 
-/* ================= PyLab: Python Çalıştırıcı (Skulpt 1.2.0) ================= */
+/* ================= PyLab: Hibrit Python Çalıştırıcı (Skulpt 1.2.0 + Pyodide WASM) ================= */
+function appendConBanner(out,html,warn){
+  const div=document.createElement('div');
+  div.className='con-info-banner'+(warn?' warn':'');
+  div.innerHTML=html;
+  out.append(div);
+  out.scrollTop=out.scrollHeight;
+}
+function showPyodideOfflineNotice(out,detail){
+  const extra=detail?`<div style="margin-top:4px;font-size:11px;color:var(--muted)">${esc(detail)}</div>`:'';
+  appendConBanner(out,`📡 <b>Çevrimdışı / Bağlantı Yok:</b> Veri bilimi motoru (<b>Pyodide WebAssembly</b>) ilk kullanımda internetten yüklenir. İnternet bağlantınız yokken <b>Skulpt</b> motorundaki yerleşik <code>istatistik</code>, <code>matris</code> ve <code>grafik</code> modüllerini anında kullanabilirsiniz.${extra}`,true);
+}
+function loadPyodideScript(){
+  if(typeof window.loadPyodide==='function')return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const old=document.querySelector('script[data-pyodide-loader]');
+    if(old){
+      old.addEventListener('load',()=>res(),{once:true});
+      old.addEventListener('error',()=>rej(new Error('Pyodide betiği yüklenemedi.')),{once:true});
+      return;
+    }
+    const sc=document.createElement('script');
+    sc.src=PYODIDE_CDN_JS;
+    sc.async=true;
+    sc.dataset.pyodideLoader='1';
+    sc.onload=()=>res();
+    sc.onerror=()=>{sc.remove();rej(new Error('Pyodide CDN erişilemedi.'))};
+    document.head.append(sc);
+  });
+}
+function installPyodideJsHooks(){
+  window.__pylabPyodideWrite=(text,isErr)=>{
+    const out=pyoState.activeOut||$('#outK');
+    if(!out)return;
+    const s=String(text==null?'':text);
+    lastConsoleText+=s;
+    appendOut(out,s,isErr?'err':'');
+  };
+  window.__pylabPyodideInput=(promptText)=>{
+    const out=pyoState.activeOut||$('#outK');
+    const p=String(promptText==null?'':promptText);
+    const val=window.prompt(p||'Girdi:', '');
+    if(val===null)return null;
+    if(out){
+      if(p)appendOut(out,p);
+      appendOut(out,val+'\n','con-typed');
+    }
+    lastConsoleText+=p+val+'\n';
+    return val;
+  };
+  window.__pylabRenderPng=(dataUrl,title)=>{
+    renderPyLabPngChart(String(dataUrl||''),String(title||''));
+  };
+  window.__pylabSvgChartBridge=(cmd,labelsProxy,valuesProxy,title)=>{
+    let lbls=[],vals=[];
+    try{lbls=labelsProxy&&labelsProxy.toJs?labelsProxy.toJs():Array.from(labelsProxy||[])}catch(_){}
+    try{vals=valuesProxy&&valuesProxy.toJs?valuesProxy.toJs():Array.from(valuesProxy||[])}catch(_){}
+    renderPyLabChart(String(cmd||''),lbls,vals,String(title||''));
+  };
+}
+async function initPyodideRuntime(pyodide){
+  if(pyoState.initialized)return;
+  installPyodideJsHooks();
+  const outDec=new TextDecoder('utf-8');
+  const errDec=new TextDecoder('utf-8');
+  const bindStream=(setter,dec,isErr)=>{
+    if(typeof pyodide[setter]==='function'){
+      try{
+        pyodide[setter]({
+          write:buf=>{
+            const text=dec.decode(buf,{stream:true});
+            if(text)window.__pylabPyodideWrite(text,isErr);
+            return buf.length;
+          }
+        });
+        return true;
+      }catch(_){
+        try{
+          pyodide[setter]({batched:s=>window.__pylabPyodideWrite(String(s)+'\n',isErr)});
+          return true;
+        }catch(__){}
+      }
+    }
+    return false;
+  };
+  bindStream('setStdout',outDec,false);
+  bindStream('setStderr',errDec,true);
+  await pyodide.runPythonAsync(`
+import sys, builtins, types
+import js
+
+def _pylab_pyodide_input(prompt=""):
+    res = js.__pylabPyodideInput("" if prompt is None else str(prompt))
+    if res is None:
+        raise EOFError("Kullanıcı girdiyi iptal etti.")
+    return str(res)
+
+builtins.input = _pylab_pyodide_input
+builtins._pylab_chart = lambda cmd, labels=None, values=None, title="": js.__pylabSvgChartBridge(cmd, labels, values, title)
+
+# Pure-Python Numba tarayici uyumluluk katmani (LLVM JIT WebAssembly'de calismaz)
+_nb = types.ModuleType("numba")
+_nb.__doc__ = "PyLab tarayıcı içi pure-Python Numba uyumluluk katmanı."
+_nb.__version__ = "0.0-pylab-compat"
+_nb.prange = range
+
+def _make_passthrough_decorator(use_np_vec=False):
+    def _dec(*args, **kwargs):
+        if len(args) == 1 and callable(args[0]) and not kwargs:
+            fn = args[0]
+            return fn
+        def _wrap(fn):
+            if use_np_vec:
+                try:
+                    import numpy as _np
+                    _vfn = _np.vectorize(fn)
+                    def _wrapped(*fargs, **fkwargs):
+                        if any(hasattr(a, "shape") for a in fargs):
+                            return _vfn(*fargs, **fkwargs)
+                        return fn(*fargs, **fkwargs)
+                    _wrapped.__name__ = getattr(fn, "__name__", "vectorized")
+                    _wrapped.__doc__ = getattr(fn, "__doc__", "")
+                    return _wrapped
+                except Exception:
+                    return fn
+            return fn
+        return _wrap
+    return _dec
+
+_nb.jit = _make_passthrough_decorator(False)
+_nb.njit = _make_passthrough_decorator(False)
+_nb.guvectorize = _make_passthrough_decorator(False)
+_nb.vectorize = _make_passthrough_decorator(True)
+_nb.stencil = _make_passthrough_decorator(False)
+
+_nb_typed = types.ModuleType("numba.typed")
+class _TypedList(list):
+    @classmethod
+    def empty_list(cls, item_type=None, allocated=0):
+        return cls()
+    def append(self, item):
+        super().append(item)
+_nb_typed.List = _TypedList
+
+class _TypesStub(types.ModuleType):
+    def __getattr__(self, name):
+        return object
+_nb_types = _TypesStub("numba.types")
+_nb.typed = _nb_typed
+_nb.types = _nb_types
+sys.modules["numba"] = _nb
+sys.modules["numba.typed"] = _nb_typed
+sys.modules["numba.types"] = _nb_types
+`);
+  pyoState.initialized=true;
+}
+async function ensurePyodide(out){
+  if(pyoState.instance)return pyoState.instance;
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){
+    showPyodideOfflineNotice(out,'Tarayıcı şu anda çevrimdışı görünüyor.');
+    return null;
+  }
+  if(pyoState.loadingPromise)return pyoState.loadingPromise;
+  const engEl=$('#engine');
+  engEl.textContent='⏳ Pyodide yükleniyor…';engEl.className='engine';
+  appendOut(out,'⏳ Veri bilimi motoru (Pyodide WebAssembly) yükleniyor… İlk açılışta birkaç saniye sürebilir.\n','hint');
+  await new Promise(r=>setTimeout(r,20));
+  pyoState.loadingPromise=(async()=>{
+    await loadPyodideScript();
+    installPyodideJsHooks();
+    const py=await window.loadPyodide({
+      indexURL:PYODIDE_INDEX_URL,
+      stdout:s=>window.__pylabPyodideWrite(String(s)+'\n',false),
+      stderr:s=>window.__pylabPyodideWrite(String(s)+'\n',true)
+    });
+    await initPyodideRuntime(py);
+    pyoState.instance=py;
+    updateEngine();
+    setEngineMode(engineMode,true);
+    return py;
+  })();
+  try{
+    return await pyoState.loadingPromise;
+  }catch(err){
+    pyoState.loadingPromise=null;
+    updateEngine();
+    showPyodideOfflineNotice(out,err&&err.message?err.message:'');
+    return null;
+  }
+}
+async function ensurePyodidePackages(pyodide,dsPkgs,out){
+  const nativeSet=new Set();
+  for(const p of dsPkgs){
+    if(p==='numpy'||p==='pandas'||p==='scipy'||p==='matplotlib')nativeSet.add(p);
+    if(p==='seaborn'){nativeSet.add('numpy');nativeSet.add('pandas');nativeSet.add('matplotlib');nativeSet.add('micropip')}
+  }
+  const toLoad=[...nativeSet].filter(p=>!pyoState.loadedPkgs.has(p));
+  const engEl=$('#engine');
+  if(toLoad.length){
+    engEl.textContent='⏳ Paketler yükleniyor…';engEl.className='engine';
+    appendOut(out,`⏳ Paketler yükleniyor (${toLoad.join(', ')})…\n`,'hint');
+    await new Promise(r=>setTimeout(r,20));
+    await pyodide.loadPackage(toLoad);
+    toLoad.forEach(p=>pyoState.loadedPkgs.add(p));
+  }
+  if(dsPkgs.includes('seaborn')&&!pyoState.loadedPkgs.has('seaborn')){
+    engEl.textContent='⏳ seaborn kuruluyor…';engEl.className='engine';
+    appendOut(out,'⏳ seaborn paketi (micropip) kuruluyor…\n','hint');
+    await new Promise(r=>setTimeout(r,20));
+    await pyodide.runPythonAsync(`
+import micropip
+await micropip.install("seaborn")
+`);
+    pyoState.loadedPkgs.add('seaborn');
+  }
+  updateEngine();
+}
+function syncWorkspaceToPyodide(pyodide){
+  const fs=pyodide.FS;
+  const cwd='/home/pyodide';
+  try{fs.mkdirTree(cwd)}catch(_){}
+  const syncedStems=[];
+  if(typeof PYLAB_MODULES!=='undefined'){
+    for(const [k,m] of Object.entries(PYLAB_MODULES)){
+      if(k==='json')continue; // CPython yerel json modülü korunsun
+      try{fs.writeFile(`${cwd}/${m.file}`,m.code,{encoding:'utf8'});syncedStems.push(k)}catch(_){}
+    }
+  }
+  if(Array.isArray(files)){
+    for(const f of files){
+      if(!f||!/\.py$/i.test(f.name))continue;
+      const safeName=String(f.name).replace(/[/\\]/g,'_');
+      const liveCode=(f.id===activeId)?ed.value:f.code;
+      try{
+        fs.writeFile(`${cwd}/${safeName}`,String(liveCode||''),{encoding:'utf8'});
+        const stem=safeName.replace(/\.py$/i,'');
+        if(/^[A-Za-z_]\w*$/.test(stem))syncedStems.push(stem);
+      }catch(_){}
+    }
+  }
+  try{
+    pyodide.runPython(`
+import sys, importlib, os
+if "/home/pyodide" not in sys.path:
+    sys.path.insert(0, "/home/pyodide")
+for _m in ${JSON.stringify(syncedStems)}:
+    if _m in sys.modules:
+        del sys.modules[_m]
+importlib.invalidate_caches()
+`);
+  }catch(_){}
+}
+async function setupMatplotlibHook(pyodide){
+  await pyodide.runPythonAsync(`
+import os, io, base64
+os.environ["MPLBACKEND"] = "Agg"
+import matplotlib
+matplotlib.use("Agg", force=True)
+import matplotlib.pyplot as _pylab_plt
+import js
+_pylab_plt.close("all")
+
+def _pylab_mpl_show(*args, **kwargs):
+    figs = _pylab_plt.get_fignums()
+    for _idx, _num in enumerate(figs):
+        _fig = _pylab_plt.figure(_num)
+        _buf = io.BytesIO()
+        _fig.savefig(_buf, format="png", dpi=150, bbox_inches="tight", facecolor=_fig.get_facecolor())
+        _buf.seek(0)
+        _b64 = base64.b64encode(_buf.read()).decode("ascii")
+        js.__pylabRenderPng("data:image/png;base64," + _b64, f"Grafik {_idx + 1}")
+        _buf.close()
+    _pylab_plt.close("all")
+
+_pylab_plt.show = _pylab_mpl_show
+`);
+}
+async function runPyodide(code,dsPkgs){
+  const out=$('#outK');
+  running=true;stopReq=false;pyoState.stopRequested=false;pyoState.activeOut=out;drewChartInRun=false;
+  setRunUI(true);
+  showPanel('console');
+  try{
+    const pyodide=await ensurePyodide(out);
+    if(!pyodide)return;
+    if(dsPkgs.length)await ensurePyodidePackages(pyodide,dsPkgs,out);
+    syncWorkspaceToPyodide(pyodide);
+    const usesMpl=dsPkgs.includes('matplotlib')||dsPkgs.includes('seaborn')||pyoState.loadedPkgs.has('matplotlib');
+    if(usesMpl)await setupMatplotlibHook(pyodide);
+    await pyodide.runPythonAsync(code);
+    if(usesMpl){
+      try{
+        await pyodide.runPythonAsync(`
+import sys
+if "matplotlib.pyplot" in sys.modules:
+    import matplotlib.pyplot as _pylab_plt2
+    if _pylab_plt2.get_fignums():
+        _pylab_mpl_show()
+`);
+      }catch(_){}
+    }
+    if(dsPkgs.includes('numba')){
+      appendConBanner(out,'ℹ️ <b>Numba</b> tarayıcı uyumluluk modunda (pure Python) çalıştırıldı. Gerçek LLVM JIT hızlandırması için projeyi <b>ZIP</b> olarak indirip yerel Python\'da çalıştırabilirsiniz.');
+    }
+    appendOut(out,'\n✔ Program tamamlandı (Pyodide · CPython 3.12).\n','ok');
+    if(drewChartInRun){
+      appendOut(out,'📊 Grafiği görmek için “GRAFİK” sekmesi açıldı.\n','hint');
+      showPanel('chart');
+    }
+  }catch(e){
+    const raw=e&&e.message?String(e.message):String(e);
+    const lines=raw.trim().split('\n');
+    const lastLine=lines[lines.length-1]||raw;
+    let ln=null;
+    const execMatches=[...raw.matchAll(/File "<exec>", line (\d+)/g)];
+    if(execMatches.length)ln=+execMatches[execMatches.length-1][1];
+    appendOut(out,'\n✖ '+(lastLine==='lost sys.stderr'?raw:lastLine)+'\n','err');
+    if(!/EOFError:.*iptal|durduruldu/i.test(lastLine)){
+      appendErrorCard(out,lastLine,code,ln);
+    }
+    if(ln)setEdError(ln,lastLine);
+    if(curPanel!=='console')showPanel('console');
+  }finally{
+    running=false;pendingInput=null;pyoState.activeOut=null;
+    setRunUI(false);
+    updateEngine();
+  }
+}
 function stageW(){const p=$('#panel');return Math.max(280,Math.min(560,(p?p.clientWidth:420)-30))}
 function setRunUI(on){['runK','traceK'].forEach(id=>{const b=$('#'+id);if(b)b.disabled=on});const s=$('#stopK');if(s)s.disabled=!on}
 function showOffline(out,libs){
   out.innerHTML='';lastConsoleText='';
-  appendOut(out,`🔒 Bu kod ${libs.map(l=>LIBS[l]).join(', ')} kütüphanesini kullanıyor. Tarayıcıdaki Python motoru yalnızca standart Python’u (turtle, math, random… dahil) çalıştırabilir.\n`,'lib');
-  appendOut(out,`\n💻 Bilgisayarında çalıştırmak için:\n   ${pipCmd(libs)}\n  komutuyla kütüphaneleri kur, sonra kodu .py dosyası olarak kaydedip çalıştır. “⬇ Proje (.zip)” düğmesi hazır proje klasörü verir.\n`,'lib');
+  appendOut(out,`🔒 Bu kod ${libs.map(l=>LIBS[l]).join(', ')} kütüphanesini kullanıyor. Tarayıcıdaki Python motorları bu sunucu/özel kütüphaneyi çalıştıramaz.\n`,'lib');
+  appendOut(out,`\n💻 Bilgisayarında çalıştırmak için:\n   ${pipCmd(libs)}\n  komutuyla kütüphaneleri kur, sonra kodu .py dosyası olarak kaydedip çalıştır. “📦 ZIP İndir” düğmesi hazır proje klasörü verir.\n`,'lib');
 }
 function runPython(code){
   const out=$('#outK');
@@ -2442,12 +3243,33 @@ function runPython(code){
   clearEdError();clearTraceHighlight();
   runAnalysis(code);
   const libs=libsIn(code);
+  const dsPkgs=detectWorkspacePyodidePackages(code);
   const usesTurtle=/^\s*(?:import\s+turtle|from\s+turtle\s+import)/m.test(code);
   const usesInput=/\binput\s*\(/.test(maskCodeStrings(code));
   out.innerHTML='';lastConsoleText='';
+  if(!code.trim()){appendOut(out,'Çalıştırılacak kod yok. Editöre bir Python kodu yaz.\n','hint');showPanel('console');return}
+  if(engineMode==='pyodide'){
+    if(usesTurtle){
+      showPanel('console');
+      appendConBanner(out,'🐢 <b>turtle</b> grafik modülü yalnızca <b>Skulpt</b> motorunda çalışır. Motor seçiciyi <code>⚡ Otomatik</code> veya <code>🐍 Skulpt (Hızlı)</code> konumuna alın.',true);
+      return;
+    }
+    if(libs.length){showPanel('console');showOffline(out,libs);return}
+    runPyodide(code,dsPkgs);
+    return;
+  }
+  if(engineMode==='auto'&&dsPkgs.length){
+    if(libs.length){showPanel('console');showOffline(out,libs);return}
+    runPyodide(code,dsPkgs);
+    return;
+  }
+  if(engineMode==='skulpt'&&dsPkgs.length){
+    showPanel('console');
+    appendConBanner(out,`🧪 Bu kod <b>${esc(dsPkgs.join(', '))}</b> veri bilimi paketini kullanıyor. Çalıştırmak için motor seçiciyi <code>⚡ Otomatik</code> veya <code>🧪 Pyodide (Veri Bilimi)</code> olarak değiştirin.`,true);
+    return;
+  }
   if(libs.length){showPanel('console');showOffline(out,libs);return}
   showPanel(usesTurtle&&!usesInput?'stage':'console');
-  if(!code.trim()){appendOut(out,'Çalıştırılacak kod yok. Editöre bir Python kodu yaz.\n','hint');showPanel('console');return}
   if(!engineReady()){appendOut(out,'✖ Python motoru yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.\n','err');showPanel('console');return}
   const stage=$('#stageK');
   try{if(Sk.TurtleGraphics&&Sk.TurtleGraphics.reset)Sk.TurtleGraphics.reset()}catch(e){}
@@ -2489,8 +3311,9 @@ function runPython(code){
     .finally(()=>{try{delete Sk.builtins._pylab_chart}catch(_){}running=false;pendingInput=null;setRunUI(false)});
 }
 function stopPython(){
-  if(!running)return;stopReq=true;
+  if(!running)return;stopReq=true;pyoState.stopRequested=true;
   if(pendingInput){const p=pendingInput;pendingInput=null;p.inp.remove();p.rej('Program kullanıcı tarafından durduruldu.')}
+  else if(pyoState.activeOut){toast('ℹ️ Pyodide (WebAssembly) mevcut adım bitince sonlanır.')}
 }
 
 /* ================= IntelliSense, Parametre İpuçları & Parantez Yardımcıları ================= */
@@ -3432,6 +4255,7 @@ function renderWelcome(){
         <div class="wlc-acts">
           <button type="button" class="wlc-act" data-wa="new">➕ Yeni Python Dosyası</button>
           <button type="button" class="wlc-act" data-wa="open">📂 .py Dosyası Aç</button>
+          <button type="button" class="wlc-act" data-wa="store">🏪 Proje &amp; Eklenti Mağazası</button>
           <button type="button" class="wlc-act" data-wa="share">🔗 Paylaşım Linki Oluştur</button>
           <button type="button" class="wlc-act" data-wa="report">📄 Lab Ödev Teslim Raporu</button>
         </div>
@@ -3463,6 +4287,7 @@ $('#welcomeView').addEventListener('click',e=>{
     else if(act==='open')openPyAction();
     else if(act==='share')shareCurrentFile();
     else if(act==='report')openReportModal();
+    else if(act==='store')openStoreModal();
     return;
   }
   const f=e.target.closest('[data-wf]');if(f){openFile(f.dataset.wf);return}
@@ -3519,9 +4344,10 @@ function openFile(id){
   if(id===WELCOME_ID){openWelcome();return}
   const nxt=files.find(f=>f.id===id);if(!nxt)return;
   const cur=getActive();if(cur){cur.code=ed.value;cur.caret=ed.selectionStart}
-  if(id===activeId&&openIds.includes(id)&&!renamingId)return;
+  if(id===activeId&&openIds.includes(id)&&!renamingId){if(typeof closeMobileDrawer==='function')closeMobileDrawer();return}
   if(!openIds.includes(id))openIds.push(id);
   activeId=id;renamingId=null;
+  if(typeof closeMobileDrawer==='function')closeMobileDrawer();
   resetViews();
   edIDE.setValue(nxt.code);
   if(nxt.caret!=null)ed.selectionStart=ed.selectionEnd=Math.min(nxt.caret,ed.value.length);
@@ -3530,9 +4356,15 @@ function openFile(id){
 function newFile(name,code=''){
   const cur=getActive();if(cur){cur.code=ed.value;cur.caret=ed.selectionStart}
   const id='f'+(fileSeq++)+'_'+Date.now().toString(36);
-  files.push({id,name:uniqueName(name||`calisma_${files.length+1}.py`,null),code,origCode:code,dirty:false});
+  const finalName=uniqueName(name||`calisma_${files.length+1}.py`,null);
+  let initCode=code;
+  if(!initCode&&/\.py$/i.test(finalName)&&typeof isPluginActive==='function'&&isPluginActive('auto-docstring')){
+    initCode=`"""\n${finalName} — PyLab çalışma modülü.\nOtomatik Docstring eklentisi tarafından oluşturuldu.\n"""\n\n`;
+  }
+  files.push({id,name:finalName,code:initCode,origCode:initCode,dirty:false});
   openIds.push(id);activeId=id;renamingId=null;
-  resetViews();edIDE.setValue(code);renderAll();saveAll();runAnalysis(code);ed.focus();
+  if(typeof closeMobileDrawer==='function')closeMobileDrawer();
+  resetViews();edIDE.setValue(initCode);renderAll();saveAll();runAnalysis(initCode);ed.focus();
   return id;
 }
 function closeTab(id){
@@ -3895,10 +4727,117 @@ $('#gSearchCase').onclick=()=>{gCase=!gCase;$('#gSearchCase').classList.toggle('
 $('#gSearchRes').addEventListener('click',e=>{
   const h=e.target.closest('[data-fid]');if(!h)return;
   openFile(h.dataset.fid);edIDE.scrollToLine(+h.dataset.goln,true);
+  if(typeof closeMobileDrawer==='function')closeMobileDrawer();
+});
+
+/* ================= Mobil Görünüm, Çekmece, Hızlı Tuşlar & Menü ================= */
+const isMobileView=()=>window.innerWidth<768;
+function syncMobileNavActive(){
+  const sbOpen=document.body.classList.contains('mob-sb-open');
+  const pnOpen=document.body.classList.contains('mob-panel-open');
+  const menuOpen=!$('#mobileMenuSheet').hidden;
+  let active='code';
+  if(menuOpen)active='menu';
+  else if(sbOpen&&(curAct==='explorer'||curAct==='libraries'))active=curAct;
+  else if(sbOpen)active='menu';
+  else if(pnOpen)active='output';
+  $$('#mobileNav .mnav-btn').forEach(b=>b.classList.toggle('on',b.dataset.mnav===active));
+}
+function closeMobileDrawer(){
+  document.body.classList.remove('mob-sb-open');
+  const bd=$('#sbBackdrop');if(bd)bd.hidden=true;
+  syncMobileNavActive();
+}
+function openMobileDrawer(viewName){
+  closeMobileMenuSheet();
+  curAct=viewName;
+  $$('.act-btn[data-act]').forEach(b=>b.classList.toggle('on',b.dataset.act===viewName));
+  $$('.sb-view').forEach(v=>v.hidden=v.dataset.sb!==viewName);
+  document.body.classList.remove('sb-off');
+  document.body.classList.add('mob-sb-open');
+  const bd=$('#sbBackdrop');if(bd)bd.hidden=false;
+  if(viewName==='search'){setTimeout(()=>$('#gSearchIn').focus(),40);runGlobalSearch()}
+  if(viewName==='libraries')renderLibraries();
+  if(viewName==='security')runAnalysis(ed.value);
+  if(viewName==='remote'){updateBridgeHttpWarning();checkBridgeHealth(true)}
+  syncMobileNavActive();
+}
+function setMobilePanelOpen(open){
+  document.body.classList.toggle('mob-panel-open',!!open);
+  if(open)closeMobileDrawer();
+  syncMobileNavActive();
+  setTimeout(()=>edIDE.refresh(),0);
+}
+function openMobileMenuSheet(){
+  closeMobileDrawer();
+  const mi=$('#mobEngineInfo');if(mi)mi.textContent=engineModeLabel(engineMode);
+  $('#mobileMenuSheet').hidden=false;
+  syncMobileNavActive();
+}
+function closeMobileMenuSheet(){
+  const s=$('#mobileMenuSheet');if(s)s.hidden=true;
+  syncMobileNavActive();
+}
+$('#sbBackdrop').onclick=closeMobileDrawer;
+$$('[data-sb-close]').forEach(b=>b.onclick=closeMobileDrawer);
+$('#mobMoreBtn').onclick=openMobileMenuSheet;
+$('#mobSheetClose').onclick=closeMobileMenuSheet;
+$('#mobileMenuSheet').addEventListener('click',e=>{
+  if(e.target===$('#mobileMenuSheet')){closeMobileMenuSheet();return}
+  const act=e.target.closest('[data-mact]');if(!act)return;
+  const k=act.dataset.mact;
+  closeMobileMenuSheet();
+  if(k==='store')openStoreModal();
+  else if(k==='license')openLicenseModal();
+  else if(k==='remote'||k==='templates'||k==='search'||k==='security')openMobileDrawer(k);
+  else if(k==='trace')$('#traceK').click();
+  else if(k==='explain')$('#explainBtn').click();
+  else if(k==='flow')$('#flowBtn').click();
+  else if(k==='diff')$('#diffBtn').click();
+  else if(k==='share')$('#shareBtn').click();
+  else if(k==='report')$('#reportBtn').click();
+  else if(k==='welcome')openWelcome();
+  else if(k==='settings')toggleSetPop(true);
+});
+$('#mobEngineCycleBtn').onclick=()=>{cycleEngineMode();const mi=$('#mobEngineInfo');if(mi)mi.textContent=engineModeLabel(engineMode)};
+$('#mobileNav').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mnav]');if(!b)return;
+  const nav=b.dataset.mnav;
+  if(nav==='code'){closeMobileMenuSheet();closeMobileDrawer();setMobilePanelOpen(false);if(!isWelcomeActive())ed.focus()}
+  else if(nav==='output'){
+    closeMobileMenuSheet();closeMobileDrawer();
+    const isOpen=document.body.classList.contains('mob-panel-open');
+    setMobilePanelOpen(!isOpen);
+  }else if(nav==='explorer'||nav==='libraries'){
+    if(document.body.classList.contains('mob-sb-open')&&curAct===nav)closeMobileDrawer();
+    else openMobileDrawer(nav);
+  }else if(nav==='menu'){
+    if($('#mobileMenuSheet').hidden)openMobileMenuSheet();
+    else closeMobileMenuSheet();
+  }
+});
+$('#mobileKeys').addEventListener('mousedown',e=>{
+  if(e.target.closest('.mkey-btn'))e.preventDefault();
+});
+$('#mobileKeys').addEventListener('touchstart',e=>{
+  if(e.target.closest('.mkey-btn'))e.preventDefault();
+},{passive:false});
+$('#mobileKeys').addEventListener('click',e=>{
+  const runB=e.target.closest('#mobRunBtn');
+  if(runB){$('#runK').click();return}
+  const kb=e.target.closest('[data-mkey]');
+  if(!kb)return;
+  ensureEditableTab();
+  if(document.body.classList.contains('mob-panel-open'))setMobilePanelOpen(false);
+  edIDE.insertAtCursor(kb.dataset.mkey);
 });
 
 /* ================= Activity Bar & Sidebar Yönetimi ================= */
 function openSidebarView(name,toggleIfSame){
+  if(isMobileView()){
+    if(toggleIfSame&&document.body.classList.contains('mob-sb-open')&&curAct===name){closeMobileDrawer();return}
+    openMobileDrawer(name);return;
+  }
   const isOff=document.body.classList.contains('sb-off');
   if(toggleIfSame&&!isOff&&curAct===name){applySidebar(true);return}
   curAct=name;
@@ -4099,6 +5038,8 @@ function openReportModal(){
   $('#repStuName').value=st.name||'';
   $('#repStuNo').value=st.no||'';
   $('#repCourse').value=st.course||'Python Programlama Lab';
+  const proNotice=$('#repProCoverNotice');
+  if(proNotice)proNotice.hidden=!(typeof isPluginActive==='function'&&isPluginActive('pro-pdf-cover'));
   $('#repModal').hidden=false;
   $('#repStuName').focus();
 }
@@ -4119,6 +5060,22 @@ function generateLabReport(){
   const secRows=issues.length
     ?`<ul>${issues.map(it=>`<li><b>Satır ${it.line} (${it.sev==='err'?'Yüksek':it.sev==='warn'?'Uyarı':'Bilgi'}):</b> ${esc(it.title)} — ${esc(it.msg)}</li>`).join('')}</ul>`
     :`<p style="color:#15803d;font-weight:700">✅ Sorun bulunamadı — Kod güvenlik ve kalite kontrollerinden temiz geçti.</p>`;
+  const proCoverOn=typeof isPluginActive==='function'&&isPluginActive('pro-pdf-cover');
+  const proCoverBlock=proCoverOn
+    ?`<div style="border:2px solid #0f172a;border-radius:10px;padding:18px 22px;margin-bottom:18px;background:linear-gradient(135deg,#f8fafc,#eef2ff)">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1d4ed8">Yalova Üniversitesi · Çınarcık Meslek Yüksekokulu</div>
+        <div style="font-size:20px;font-weight:900;margin:6px 0 4px;color:#0f172a">KURUMSAL LABORATUVAR TESLİM KAPAĞI</div>
+        <div style="font-size:12.5px;color:#334155">Ders: <b>${esc(course)}</b> · Teslim Tarihi: <b>${esc(now)}</b></div>
+      </div>`
+    :'';
+  const proInventory=proCoverOn
+    ?`<h2>Çalışma Alanı Dosya Envanteri (${files.length} Dosya)</h2>
+      <table class="meta"><tr><td class="k">Dosya Adı</td><td class="k">Satır Sayısı</td><td class="k">Boyut</td></tr>${files.map(fl=>{const c=(fl.id===activeId)?ed.value:fl.code;return`<tr><td><b>${esc(fl.name)}</b></td><td>${c.split('\n').length} satır</td><td>${(new Blob([c]).size/1024).toFixed(2)} KB</td></tr>`}).join('')}</table>`
+    :'';
+  const proSignBox=proCoverOn
+    ?`<h2>Eğitmen Değerlendirme &amp; Onay</h2>
+      <table class="meta"><tr><td class="k">Kod Sağlık Notu</td><td>${h.grade} (${h.score}/100)</td><td class="k">Teslim Puanı</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / 100</td></tr><tr><td class="k">Öğrenci İmzası</td><td style="height:36px"></td><td class="k">Eğitmen Onayı</td><td style="height:36px"></td></tr></table>`
+    :'';
   const reportHtml=`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>PyLab Raporu - ${esc(fileName)}</title>
 <style>body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#111;margin:28px;line-height:1.45}
 h1{font-size:18px;margin:0 0 2px}h2{font-size:13.5px;margin:18px 0 6px;border-bottom:1px solid #d0d7de;padding-bottom:3px;text-transform:uppercase;letter-spacing:.04em;color:#333}
@@ -4132,12 +5089,14 @@ h1{font-size:18px;margin:0 0 2px}h2{font-size:13.5px;margin:18px 0 6px;border-bo
 .score{display:inline-block;padding:3px 9px;border-radius:5px;background:#eef6ff;border:1px solid #93c5fd;font-weight:800;font-family:Consolas,monospace}
 ul{margin:6px 0;padding-left:20px;font-size:12px}li{margin-bottom:4px}
 @media print{body{margin:14mm}}</style></head><body>
+${proCoverBlock}
 <h1>Yalova Üniversitesi · Çınarcık MYO · PyLab Uygulama Raporu</h1>
 <p class="sub">PyLab Editör ile oluşturuldu · ${esc(now)}</p>
 <table class="meta">
   <tr><td class="k">Öğrenci Adı Soyadı</td><td>${esc(stuName)}</td><td class="k">Öğrenci Numarası</td><td>${esc(stuNo)}</td></tr>
   <tr><td class="k">Ders / Uygulama</td><td>${esc(course)}</td><td class="k">Dosya Adı</td><td><b>${esc(fileName)}</b></td></tr>
 </table>
+${proInventory}
 <h2>Python Kaynak Kodu</h2>
 <table class="code-t">${numbered}</table>
 <h2>Son Konsol Çıktısı</h2>
@@ -4145,6 +5104,7 @@ ul{margin:6px 0;padding-left:20px;font-size:12px}li{margin-bottom:4px}
 <h2>Güvenlik &amp; Kod Sağlık Özeti</h2>
 <p><span class="score">Not: ${h.grade} (${h.score} / 100)</span> — ${esc(h.summary)}</p>
 ${secRows}
+${proSignBox}
 </body></html>`;
   closeReportModal();
   const win=window.open('','_blank');
@@ -4189,6 +5149,11 @@ function applyLayout(l){
   store.set('pylab-layout',layout);edIDE.refresh();
 }
 function togglePanelMin(forceOpen){
+  if(isMobileView()){
+    if(forceOpen){document.body.classList.add('mob-panel-open');syncMobileNavActive()}
+    else{setMobilePanelOpen(!document.body.classList.contains('mob-panel-open'))}
+    return;
+  }
   const w=$('#work');
   const min=forceOpen?false:!w.classList.contains('panel-min');
   w.classList.toggle('panel-min',min);
@@ -4231,6 +5196,7 @@ document.addEventListener('click',e=>{if(!setPop.hidden&&!e.target.closest('#set
 function showPanel(name){
   curPanel=name;
   togglePanelMin(true);
+  if(isMobileView()){document.body.classList.add('mob-panel-open');syncMobileNavActive()}
   $$('.ptab').forEach(b=>{const on=b.dataset.p===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});
   $$('.pane').forEach(p=>{p.hidden=p.dataset.p!==name});
   $('#panelScanBtn').hidden=name!=='security';
@@ -4822,7 +5788,11 @@ function runTrace(){
   if(traceState.open&&traceState.code===code){closeTrace();return}
   clearEdError();
   if(!code.trim()){showTraceMessage('İzlemek için önce editöre bir Python kodu yazın.');return}
-  const k=editorKnown(),libs=libsIn(code);
+  const k=editorKnown(),libs=libsIn(code),dsPkgs=detectWorkspacePyodidePackages(code);
+  if(dsPkgs.length){
+    showTraceMessage(`🧪 Bu kod veri bilimi paketi (<b>${esc(dsPkgs.join(', '))}</b>) kullanıyor ve Pyodide WebAssembly motorunda çalışır. Değişken İzleyici yalnızca standart Python (Skulpt) kodlarını adım adım izleyebilir.`,'<span class="trace-pill warn">Pyodide</span>');
+    return;
+  }
   if(libs.length||k.local){
     const reason=libs.length?`🔒 Bu kod harici kütüphane (<b>${esc(libs.map(l=>LIBS[l]).join(', '))}</b>) kullanıyor. Değişken İzleyici yalnızca tarayıcıda çalışan standart Python kodlarını adım adım izleyebilir.`:`🔒 ${esc(k.local)}`;
     showTraceMessage(reason,'<span class="trace-pill warn">Harici Kütüphane</span>');
@@ -5227,6 +6197,7 @@ function openRemoteTab({name,code,remote}){
   const id='f'+(fileSeq++)+'_'+Date.now().toString(36);
   files.push({id,name:uniqueName(name,null,true),code,origCode:code,dirty:false,remote});
   openIds.push(id);activeId=id;renamingId=null;
+  if(typeof closeMobileDrawer==='function')closeMobileDrawer();
   resetViews();edIDE.setValue(code);renderAll();saveAll();runAnalysis(code);ed.focus();
   return id;
 }
@@ -5841,7 +6812,100 @@ window.__pylabRemote={resolveCloudUrl,isInsecureRemoteBridgeUrl,parseGithubRepo,
 /* ================= 📚 Kütüphaneler Gezgini & Etkileşimli Modül Kataloğu ================= */
 const LIBRARY_CATALOG=[
   {
-    id:'math_cat',title:'🧮 Hesaplamalar',open:true,
+    id:'ds_cat',title:'🧪 Veri Bilimi & Bilimsel (Pyodide)',open:true,
+    items:[
+      {
+        mod:'numpy',file:'numpy (np)',alias:'np',imp:'import numpy as np',badge:'pyo',badgeLbl:'Pyodide',
+        desc:'Çok boyutlu diziler (ndarray), vektörize matematik, lineer cebir ve istatistiksel hesaplamalar.',
+        fns:[
+          ['np.array(veri)','Listeden NumPy dizisi (ndarray) oluşturur'],
+          ['np.arange(0, 10, 2)','Aralıklı sayı dizisi üretir'],
+          ['np.linspace(0, 1, 5)','Eşit aralıklı n nokta üretir'],
+          ['np.zeros((2, 3))','Sıfırlardan oluşan matris üretir'],
+          ['np.ones((2, 3))','Birlerden oluşan matris üretir'],
+          ['np.mean(dizi)','Aritmetik ortalama hesaplar'],
+          ['np.std(dizi)','Standart sapma hesaplar'],
+          ['np.dot(A, B)','Matris / iç çarpım hesaplar'],
+          ['np.reshape(dizi, (r, c))','Diziyi yeniden şekillendirir'],
+          ['np.linalg.solve(A, b)','Ax = b lineer denklemini çözer']
+        ],
+        example:`# numpy (np) — Pyodide Veri Bilimi Örneği\nimport numpy as np\n\nnotlar = np.array([72, 85, 90, 64, 78, 95, 81])\nprint("Notlar:", notlar)\nprint("Ortalama:", round(float(np.mean(notlar)), 2))\nprint("Standart Sapma:", round(float(np.std(notlar)), 2))\nprint("Min / Maks:", int(np.min(notlar)), "/", int(np.max(notlar)))\n\nA = np.array([[2, 1], [1, 3]])\nb = np.array([5, 10])\nx = np.linalg.solve(A, b)\nprint("Ax = b çözümü (x, y):", np.round(x, 3))\n`
+      },
+      {
+        mod:'pandas',file:'pandas (pd)',alias:'pd',imp:'import pandas as pd',badge:'pyo',badgeLbl:'Pyodide',
+        desc:'Tablo (DataFrame) ve seri (Series) yapılarıyla veri temizleme, gruplama ve istatistiksel özetler.',
+        fns:[
+          ['pd.DataFrame(sozluk)','Sözlükten tablo (DataFrame) oluşturur'],
+          ['pd.Series(veri)','Tek boyutlu etiketli seri oluşturur'],
+          ['pd.read_csv(dosya)','CSV verisini tabloya okur'],
+          ['pd.concat(listeler)','Tabloları birleştirir'],
+          ['pd.merge(df1, df2, on=...)','İki tabloyu anahtarla birleştirir'],
+          ['pd.date_range("2026-01-01", periods=5)','Tarih aralığı üretir']
+        ],
+        example:`# pandas (pd) — Öğrenci Not Analizi Örneği\nimport pandas as pd\n\nveri = {\n    "Ogrenci": ["Ayşe", "Mehmet", "Zeynep", "Ali", "Elif"],\n    "Bolum": ["Bilgisayar", "Bilgisayar", "Siber", "Siber", "Bilgisayar"],\n    "Vize": [75, 62, 88, 55, 91],\n    "Final": [85, 74, 94, 68, 96]\n}\ndf = pd.DataFrame(veri)\ndf["Ortalama"] = (df["Vize"] * 0.4 + df["Final"] * 0.6).round(1)\n\nprint(df.to_string(index=False))\nprint("\\nBölüm Ortalamaları:")\nprint(df.groupby("Bolum")["Ortalama"].mean().round(2))\nprint("\\nEn başarılı öğrenci:", df.loc[df["Ortalama"].idxmax(), "Ogrenci"])\n`
+      },
+      {
+        mod:'scipy',file:'scipy',alias:'scipy',imp:'import scipy',badge:'pyo',badgeLbl:'Pyodide',
+        desc:'Bilimsel hesaplama: istatistik (stats), optimizasyon (optimize), integral (integrate) ve lineer cebir.',
+        fns:[
+          ['scipy.stats','Olasılık dağılımları ve hipotez testleri'],
+          ['scipy.optimize','Kök bulma ve minimizasyon (minimize)'],
+          ['scipy.integrate','Sayısal integral alma (quad)'],
+          ['scipy.linalg','Gelişmiş lineer cebir işlemleri'],
+          ['scipy.signal','Sinyal işleme ve filtreler'],
+          ['scipy.interpolate','Ara değerleme (interpolasyon)']
+        ],
+        example:`# scipy — Bilimsel Hesaplama Örneği\nimport numpy as np\nfrom scipy import stats, integrate, optimize\n\nveri = [12, 15, 14, 10, 18, 21, 15, 16, 14, 17]\nprint("Çarpıklık (skew):", round(float(stats.skew(veri)), 3))\nprint("Pearson korelasyonu:", round(float(stats.pearsonr([1, 2, 3, 4], [2, 4, 5, 8]).statistic), 3))\n\nalan, hata = integrate.quad(lambda x: x ** 2, 0, 3)\nprint("∫ x² dx (0..3):", round(alan, 4), "| Tahmini hata:", hata)\n\nsonuc = optimize.minimize_scalar(lambda x: (x - 4) ** 2 + 2)\nprint("f(x)=(x-4)²+2 minimum x:", round(float(sonuc.x), 4), "| min f(x):", round(float(sonuc.fun), 4))\n`
+      },
+      {
+        mod:'matplotlib',file:'matplotlib (plt)',alias:'plt',imp:'import matplotlib.pyplot as plt',badge:'pyo',badgeLbl:'Pyodide',
+        desc:'Yüksek çözünürlüklü çizgi, sütun, dağılım ve histogram grafikleri. Çıktı otomatik 📊 GRAFİK sekmesinde PNG açılır.',
+        fns:[
+          ['plt.plot(x, y, label=...)','Çizgi grafiği çizer'],
+          ['plt.bar(x, y)','Sütun (çubuk) grafiği çizer'],
+          ['plt.scatter(x, y)','Dağılım (saçılım) grafiği çizer'],
+          ['plt.hist(veri, bins=10)','Histogram grafiği çizer'],
+          ['plt.subplots(figsize=(6, 4))','Şekil ve eksen oluşturur'],
+          ['plt.title("Başlık")','Grafik başlığı ekler'],
+          ['plt.xlabel("X")','X ekseni etiketi'],
+          ['plt.ylabel("Y")','Y ekseni etiketi'],
+          ['plt.legend()','Açıklama kutusunu (lejant) gösterir'],
+          ['plt.grid(True)','Izgara çizgilerini açar'],
+          ['plt.show()','Grafiği 📊 GRAFİK panelinde gösterir']
+        ],
+        example:`# matplotlib (plt) — PNG Grafik Çıktısı Örneği\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2 * np.pi, 100)\nplt.figure(figsize=(7, 4))\nplt.plot(x, np.sin(x), label="sin(x)", linewidth=2.2, color="#2563eb")\nplt.plot(x, np.cos(x), label="cos(x)", linewidth=2.2, linestyle="--", color="#10b981")\nplt.title("Çınarcık MYO · Trigonometrik Dalgalar")\nplt.xlabel("Radyan")\nplt.ylabel("Genlik")\nplt.legend()\nplt.grid(True, alpha=0.35)\nplt.show()\nprint("Grafik başarıyla oluşturuldu!")\n`
+      },
+      {
+        mod:'seaborn',file:'seaborn (sns)',alias:'sns',imp:'import seaborn as sns',badge:'pyo',badgeLbl:'Pyodide',
+        desc:'İstatistiksel veri görselleştirme: sütun, kutu, dağılım, ısı haritası ve regresyon grafikleri (micropip ile kurulur).',
+        fns:[
+          ['sns.set_theme(style="whitegrid")','Modern grafik teması seçer'],
+          ['sns.barplot(data=df, x=..., y=...)','Kategorik sütun grafiği'],
+          ['sns.lineplot(data=df, x=..., y=...)','İstatistiksel çizgi grafiği'],
+          ['sns.scatterplot(data=df, x=..., y=...)','Gruplu dağılım grafiği'],
+          ['sns.histplot(data=df, x=..., kde=True)','Dağılım histogramı ve yoğunluk eğrisi'],
+          ['sns.boxplot(data=df, x=..., y=...)','Kutu (boxplot) grafiği'],
+          ['sns.heatmap(matris, annot=True)','Isı haritası (korelasyon)'],
+          ['sns.regplot(data=df, x=..., y=...)','Doğrusal regresyon grafiği']
+        ],
+        example:`# seaborn (sns) — İstatistiksel Grafik Örneği (Bellek içi veri)\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme(style="whitegrid")\ndf = pd.DataFrame({\n    "Ders": ["Algoritma", "Veri Yapıları", "Ağ Temelleri", "Siber Güvenlik", "Veri Bilimi"],\n    "Ortalama": [76, 71, 82, 85, 89]\n})\n\nplt.figure(figsize=(7, 4))\nax = sns.barplot(data=df, x="Ders", y="Ortalama", hue="Ders", palette="viridis", legend=False)\nax.set_title("Dönem Sonu Ders Ortalamaları")\nax.set_ylim(0, 100)\nplt.xticks(rotation=15)\nplt.tight_layout()\nplt.show()\nprint("Seaborn grafiği hazır!")\n`
+      },
+      {
+        mod:'numba',file:'numba (njit)',alias:'numba',imp:'from numba import njit, prange',badge:'compat',badgeLbl:'Uyumluluk',badge2:'Pyodide',
+        desc:'Tarayıcı uyumluluk katmanı (pure Python): @njit, @jit, @vectorize, prange ve typed.List hatasız çalışır.',
+        fns:[
+          ['numba.njit','Hızlandırma dekoratörü (tarayıcıda pure Python)'],
+          ['numba.jit','JIT dekoratörü (uyumluluk modu)'],
+          ['numba.prange(n)','Paralel döngü aralığı (range takma adı)'],
+          ['numba.vectorize','Vektörize fonksiyon dekoratörü'],
+          ['numba.typed.List()','Tip güvenli liste uyumluluk sınıfı']
+        ],
+        example:`# numba — Tarayıcı Uyumluluk Modu Örneği\nfrom numba import njit, prange\n\n@njit\ndef pi_tahmin(adim):\n    toplam = 0.0\n    for i in prange(adim):\n        x = (i + 0.5) / adim\n        toplam += 4.0 / (1.0 + x * x)\n    return toplam / adim\n\nprint("Yaklaşık Pi (200.000 adım):", round(pi_tahmin(200000), 7))\n`
+      }
+    ]
+  },
+  {
+    id:'math_cat',title:'🧮 Hesaplamalar',open:false,
     items:[
       {
         mod:'math',file:'math.py',badge:'std',badgeLbl:'Standart',
@@ -6112,7 +7176,8 @@ function renderLibraries(){
     const cards=matched.map(({it,fnsToShow})=>{
       const cardKey=cat.isWorkspace?('ws:'+it.mod):it.mod;
       const cardOpen=q?true:openCards.has(cardKey);
-      const badgeCls=it.badge==='adv'?'b-adv':it.badge==='loc'?'b-loc':'b-std';
+      const badgeCls=it.badge==='adv'?'b-adv':it.badge==='loc'?'b-loc':it.badge==='pyo'?'b-pyo':it.badge==='compat'?'b-compat':'b-std';
+      const badge2Html=it.badge2?`<span class="lib-badge b-pyo">${esc(it.badge2)}</span>`:'';
       const canImport=!cat.isWorkspace||it.validId;
       const acts=[];
       if(canImport)acts.push(`<button type="button" class="btn sm run" data-lib-imp="${esc(it.mod)}">+ import</button>`);
@@ -6123,7 +7188,7 @@ function renderLibraries(){
         ?`<div class="lib-fns">${fnsToShow.map(([sig,ds])=>`<button type="button" class="lib-fn-btn" data-lib-snip="${esc(sig)}" title="İmlece ekle: ${esc(sig)}"><span class="lib-fn-sig">${esc(sig)}</span><span class="lib-fn-ds">${esc(ds)}</span></button>`).join('')}</div>`
         :(cat.isWorkspace?'<p class="lib-desc">Henüz fonksiyon veya sınıf tanımı yok.</p>':'');
       return `<details class="lib-card" data-libmod="${esc(cardKey)}"${cardOpen?' open':''}>
-        <summary><span class="lib-nm">${esc(it.file)}</span><span class="lib-badge ${badgeCls}">${esc(it.badgeLbl)}</span></summary>
+        <summary><span class="lib-nm">${esc(it.file)}</span>${badge2Html}<span class="lib-badge ${badgeCls}">${esc(it.badgeLbl)}</span></summary>
         <div class="lib-body">
           <p class="lib-desc">${esc(it.desc)}</p>
           ${acts.length?`<div class="lib-acts">${acts.join('')}</div>`:''}
@@ -6150,25 +7215,28 @@ function insertImportStatement(modName){
   ensureEditableTab();
   const f=getActive();if(!f)return;
   const code=ed.value;
+  const catItem=findCatalogItem(modName);
+  const impLine=(catItem&&catItem.imp)?catItem.imp:`import ${modName}`;
   const escMod=modName.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const re=new RegExp(`^\\s*(?:import\\s+${escMod}\\b|from\\s+${escMod}\\s+import\\b)`,'m');
+  const re=new RegExp(`^\\s*(?:import\\s+${escMod}(?:\\.[\\w.]+)?\\b|from\\s+${escMod}(?:\\.[\\w.]+)?\\s+import\\b)`,'m');
   if(re.test(code)){
-    toast(`ℹ️ "import ${modName}" zaten bu dosyada ekli.`);return;
+    toast(`ℹ️ "${impLine}" zaten bu dosyada ekli.`);return;
   }
   const lines=code.split('\n');
   let insIdx=0;
   while(insIdx<lines.length&&lines[insIdx].trim().startsWith('#'))insIdx++;
-  lines.splice(insIdx,0,`import ${modName}`);
+  lines.splice(insIdx,0,impLine);
   const next=lines.join('\n');
   f.code=next;f.dirty=true;
   edIDE.setValue(next);
-  renderAll();saveAll();runAnalysis(next);ed.focus();
-  toast(`➕ import ${modName} eklendi`);
+  renderAll();saveAll();runAnalysis(next);if(typeof closeMobileDrawer==='function')closeMobileDrawer();ed.focus();
+  toast(`➕ ${impLine} eklendi`);
 }
 function openLibraryExample(modName){
   const it=findCatalogItem(modName);
   if(!it||!it.example)return;
   newFile(`ornek_${modName}.py`,it.example);
+  if(typeof closeMobileDrawer==='function')closeMobileDrawer();
   toast(`⚡ ornek_${modName}.py açıldı — Çalıştır (Ctrl+Enter)`);
 }
 
@@ -6211,12 +7279,14 @@ $('#libCatList').addEventListener('click',e=>{
 });
 
 /* ================= Akıllı Modül IntelliSense Yardımcıları ================= */
+const DS_STD_ALIASES={np:'numpy',pd:'pandas',plt:'matplotlib',sns:'seaborn'};
 function resolveModuleAlias(name,code){
-  const re=/^\s*import\s+([A-Za-z_][A-Za-z0-9_]*)\s+as\s+([A-Za-z_][A-Za-z0-9_]*)\b/gm;
+  const re=/^\s*import\s+([A-Za-z_][A-Za-z0-9_.]*)\s+as\s+([A-Za-z_][A-Za-z0-9_]*)\b/gm;
   let m;
   while((m=re.exec(String(code||'')))){
-    if(m[2]===name)return m[1];
+    if(m[2]===name)return m[1].split('.')[0];
   }
+  if(DS_STD_ALIASES[name])return DS_STD_ALIASES[name];
   return name;
 }
 function getAvailableModuleItems(){
@@ -6250,7 +7320,9 @@ function getModuleCompletions(lhsName,code){
       let sig=String(rawSig||'').trim().replace(/^[A-Za-z_]\w*\s*=\s*/,'');
       if(sig.startsWith('.'))continue;
       const prefix=resolved+'.';
+      const aliasPrefix=(catItem.alias&&catItem.alias!==resolved)?catItem.alias+'.':'';
       if(sig.startsWith(prefix))sig=sig.slice(prefix.length);
+      else if(aliasPrefix&&sig.startsWith(aliasPrefix))sig=sig.slice(aliasPrefix.length);
       const pm=sig.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*(\(([^)]*)\))?/);
       if(!pm)continue;
       const nm=pm[1];
@@ -6714,11 +7786,1166 @@ function initPwa(){
   });
 }
 
+/* ================= 🏪 Faz 9: Proje & Eklenti Mağazası, Lisanslama & Şablon Paketleri ================= */
+const DEMO_PRO_KEY='PYLAB-PRO-2026-CMYO';
+const LICENSE_KEY_NAME='pylab-license';
+const PLUGINS_KEY_NAME='pylab-plugins';
+
+const STORE_PROJECTS=[
+  {
+    id:'not-otomasyonu',
+    icon:'🎓',
+    title:'Öğrenci Not & Karne Otomasyonu',
+    tier:'free',
+    price:'Ücretsiz',
+    cat:'edu',
+    catLbl:'🎓 Otomasyon & Ders',
+    engine:'skulpt',
+    entry:'ana.py',
+    desc:'Vize, final ve uygulama notlarından ağırlıklı ortalama, harf notu ve sınıf istatistikleri üreten 3 dosyalı otomasyon projesi.',
+    modules:['istatistik','import'],
+    files:[
+      {
+        name:'ana.py',
+        code:[
+          '"""Öğrenci Not & Karne Otomasyonu — Ana çalışma dosyası."""',
+          'import hesaplayici',
+          'import rapor',
+          '',
+          'def calistir():',
+          '    kayitlar = [',
+          '        {"no": "240101001", "ad": "Ayşe Yılmaz", "vize": 78, "final": 86, "uygulama": 92},',
+          '        {"no": "240101002", "ad": "Mehmet Demir", "vize": 64, "final": 72, "uygulama": 80},',
+          '        {"no": "240101003", "ad": "Zeynep Kaya", "vize": 90, "final": 94, "uygulama": 96},',
+          '        {"no": "240101004", "ad": "Can Şahin", "vize": 52, "final": 48, "uygulama": 65},',
+          '        {"no": "240101005", "ad": "Elif Çelik", "vize": 82, "final": 79, "uygulama": 88},',
+          '    ]',
+          '    sonuclar = []',
+          '    puanlar = []',
+          '    for k in kayitlar:',
+          '        puan = hesaplayici.agirlikli_puan(k["vize"], k["final"], k["uygulama"])',
+          '        harf = hesaplayici.harf_notu_bul(puan)',
+          '        sonuclar.append({',
+          '            "no": k["no"],',
+          '            "ad": k["ad"],',
+          '            "puan": puan,',
+          '            "harf": harf,',
+          '            "durum": "Geçti" if puan >= 60 else "Bütünleme",',
+          '        })',
+          '        puanlar.append(puan)',
+          '    ozet = hesaplayici.sinif_istatistikleri(puanlar)',
+          '    rapor.karne_tablosu_yazdir(sonuclar)',
+          '    rapor.istatistik_ozeti_yazdir(ozet)',
+          '',
+          'if __name__ == "__main__":',
+          '    calistir()',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'hesaplayici.py',
+        code:[
+          '"""Ağırlıklı not, harf notu ve istatistik hesaplama modülü."""',
+          'import istatistik',
+          '',
+          'def agirlikli_puan(vize, final, uygulama):',
+          '    """%30 vize, %50 final, %20 uygulama ağırlıklı ortalaması."""',
+          '    toplam = (vize * 0.30) + (final * 0.50) + (uygulama * 0.20)',
+          '    return round(toplam, 2)',
+          '',
+          'def harf_notu_bul(puan):',
+          '    """Sayısal puanı harf notuna dönüştürür."""',
+          '    if puan >= 90:',
+          '        return "AA"',
+          '    if puan >= 85:',
+          '        return "BA"',
+          '    if puan >= 78:',
+          '        return "BB"',
+          '    if puan >= 70:',
+          '        return "CB"',
+          '    if puan >= 60:',
+          '        return "CC"',
+          '    if puan >= 50:',
+          '        return "DC"',
+          '    return "FF"',
+          '',
+          'def sinif_istatistikleri(puanlar):',
+          '    """PyLab istatistik modülüyle sınıf özetini çıkarır."""',
+          '    en_az, en_cok = istatistik.min_max(puanlar)',
+          '    return {',
+          '        "kisi": len(puanlar),',
+          '        "ortalama": round(istatistik.ortalama(puanlar), 2),',
+          '        "medyan": round(istatistik.medyan(puanlar), 2),',
+          '        "sapma": round(istatistik.standart_sapma(puanlar), 2),',
+          '        "en_az": en_az,',
+          '        "en_cok": en_cok,',
+          '    }',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'rapor.py',
+        code:[
+          '"""Konsol karne tablosu ve istatistik özeti yazdırıcı."""',
+          '',
+          'def karne_tablosu_yazdir(sonuclar):',
+          '    """Öğrenci karne satırlarını düzenli tablo olarak basar."""',
+          '    print("=" * 60)',
+          '    print("   ÇINARCIK MYO · ÖĞRENCİ NOT & KARNE RAPORU")',
+          '    print("=" * 60)',
+          '    print("NO         | AD SOYAD        | PUAN  | HARF | DURUM")',
+          '    print("-" * 60)',
+          '    for s in sonuclar:',
+          '        satir = (',
+          '            str(s["no"]).ljust(10) + " | " +',
+          '            str(s["ad"]).ljust(15) + " | " +',
+          '            str(s["puan"]).rjust(5) + " | " +',
+          '            str(s["harf"]).center(4) + " | " +',
+          '            str(s["durum"])',
+          '        )',
+          '        print(satir)',
+          '    print("=" * 60)',
+          '',
+          'def istatistik_ozeti_yazdir(ozet):',
+          '    """Sınıf genel istatistik özetini konsola yazar."""',
+          '    print("SINIF İSTATİSTİKLERİ")',
+          '    print(f"• Öğrenci Sayısı : {ozet[\'kisi\']}")',
+          '    print(f"• Ortalama       : {ozet[\'ortalama\']}")',
+          '    print(f"• Medyan         : {ozet[\'medyan\']}")',
+          '    print(f"• Standart Sapma : {ozet[\'sapma\']}")',
+          '    print(f"• En Düşük / Yüksek: {ozet[\'en_az\']} / {ozet[\'en_cok\']}")',
+          ''
+        ].join('\n')
+      }
+    ]
+  },
+  {
+    id:'siber-arac-seti',
+    icon:'🛡️',
+    title:'Siber Güvenlik Araç Seti',
+    tier:'free',
+    price:'Ücretsiz',
+    cat:'cyber',
+    catLbl:'🛡️ Siber Güvenlik',
+    engine:'skulpt',
+    entry:'guvenlik_paneli.py',
+    desc:'Parola güç ölçümü, IPv4 doğrulama, Sezar + Base64 kodlama ve FNV-1a özet doğrulama hattı içeren 3 dosyalı laboratuvar seti.',
+    modules:['siber','kripto'],
+    files:[
+      {
+        name:'guvenlik_paneli.py',
+        code:[
+          '"""Siber Güvenlik Araç Seti — Eğitim amaçlı kontrol paneli."""',
+          'import parola_test',
+          'import sifreleme',
+          '',
+          'def calistir():',
+          '    print("=" * 58)',
+          '    print("   PYLAB SİBER GÜVENLİK ARAÇ SETİ")',
+          '    print("=" * 58)',
+          '    ornek_girdiler = ["kisa", "Guvenli2026!", "merhaba123", "Cmyo!Lab#94"]',
+          '    parola_test.girdi_gucu_raporla(ornek_girdiler)',
+          '    print("-" * 58)',
+          '    ip_ornekleri = ["192.168.1.10", "10.0.0.256", "172.16.4.2", "01.2.3.4"]',
+          '    parola_test.ip_gunlugu_denetle(ip_ornekleri)',
+          '    print("-" * 58)',
+          '    mesaj = "Cinarcik MYO Siber Lab Raporu 2026"',
+          '    kaydirma = 5',
+          '    paket = sifreleme.guvenli_paket_uret(mesaj, kaydirma)',
+          '    print(f"• Kodlu Paket (Base64): {paket[\'kodlu\']}")',
+          '    print(f"• Bütünlük Özeti      : {paket[\'ozet\']}")',
+          '    print(f"• En Sık Harf         : {paket[\'ilk_harf\']}")',
+          '    dogrulama = sifreleme.paketi_ac_ve_dogrula(paket, kaydirma)',
+          '    print(f"• Çözülen Metin       : {dogrulama[\'metin\']}")',
+          '    print(f"• Bütünlük Geçti mi?  : {dogrulama[\'gecerli\']}")',
+          '    print("=" * 58)',
+          '',
+          'if __name__ == "__main__":',
+          '    calistir()',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'parola_test.py',
+        code:[
+          '"""Girdi güç skoru ve IPv4 doğrulama yardımcıları."""',
+          'import siber',
+          '',
+          'def girdi_gucu_raporla(aday_listesi):',
+          '    """Aday dizgelerin siber.parola_gucu analizini yazar."""',
+          '    print("1) KARMAŞIKLIK & GÜÇ DENETİMİ")',
+          '    for oge in aday_listesi:',
+          '        sonuc = siber.parola_gucu(oge)',
+          '        etiket = str(oge).ljust(14)',
+          '        puan = str(sonuc["puan"]).rjust(3)',
+          '        print(f"  {etiket} -> {puan}/100 ({sonuc[\'seviye\']})")',
+          '',
+          'def ip_gunlugu_denetle(ip_listesi):',
+          '    """IPv4 adreslerini siber.ip_dogrula ile kontrol eder."""',
+          '    print("2) GÜVENLİK DUVARI IPv4 DOĞRULAMA")',
+          '    for adres in ip_listesi:',
+          '        durum = "GEÇERLİ" if siber.ip_dogrula(adres) else "RED"',
+          '        print(f"  {str(adres).ljust(16)} -> {durum}")',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'sifreleme.py',
+        code:[
+          '"""Sezar, Base64 ve FNV-1a bütünlük doğrulama modülü."""',
+          'import kripto',
+          'import siber',
+          '',
+          'def guvenli_paket_uret(metin, kaydirma=5):',
+          '    """Metni şifreler, Base64 kodlar ve özet değerini ekler."""',
+          '    donusmus = kripto.sezar_sifrele(metin, kaydirma)',
+          '    kodlu = siber.base64_kodla(donusmus)',
+          '    ozet = siber.basit_hash(metin)',
+          '    frekans = kripto.frekans_analizi(donusmus)',
+          '    ilk_harf = list(frekans.keys())[0] if frekans else "-"',
+          '    return {"kodlu": kodlu, "ozet": ozet, "ilk_harf": ilk_harf}',
+          '',
+          'def paketi_ac_ve_dogrula(paket, kaydirma=5):',
+          '    """Paketi çözer ve FNV-1a özetiyle bütünlüğü doğrular."""',
+          '    ham = siber.base64_coz(paket["kodlu"])',
+          '    metin = kripto.sezar_coz(ham, kaydirma)',
+          '    yeni_ozet = siber.basit_hash(metin)',
+          '    return {"metin": metin, "gecerli": yeni_ozet == paket["ozet"]}',
+          ''
+        ].join('\n')
+      }
+    ]
+  },
+  {
+    id:'satis-veri-analizi',
+    icon:'📊',
+    title:'Satış & Veri Analizi Paneli',
+    tier:'free',
+    price:'Ücretsiz',
+    cat:'datascience',
+    catLbl:'📊 Veri Bilimi',
+    engine:'pyodide',
+    entry:'analiz.py',
+    desc:'Pandas ve NumPy ile 6 aylık mağaza satış tablosu analizi ve Matplotlib ile 2 panelli PNG grafik paneli.',
+    modules:['pandas','numpy','matplotlib'],
+    files:[
+      {
+        name:'analiz.py',
+        code:[
+          '"""Satış & Veri Analizi Paneli — Pyodide (Pandas + Matplotlib)."""',
+          'import numpy as np',
+          'import pandas as pd',
+          'import veri_uretici',
+          'import grafik_ciz',
+          '',
+          'def calistir():',
+          '    tablo = veri_uretici.satis_verisi_olustur(42)',
+          '    print("=== 6 AYLIK SATIŞ VERİ ÖZETİ ===")',
+          '    print(tablo.head(6).to_string(index=False))',
+          '    aylik_ciro = tablo.groupby("Ay", sort=False)["Ciro"].sum()',
+          '    kat_ozet = tablo.groupby("Kategori")[["Adet", "Ciro", "Kar"]].sum()',
+          '    print("\\n=== KATEGORİ BAZLI ÖZET ===")',
+          '    print(kat_ozet.to_string())',
+          '    print(f"\\nToplam Ciro : {np.sum(tablo[\'Ciro\']):,.0f} TL")',
+          '    print(f"Toplam Kâr  : {np.sum(tablo[\'Kar\']):,.0f} TL")',
+          '    print(f"Ortalama Marj: %{np.mean(tablo[\'Kar\'] / tablo[\'Ciro\']) * 100:.1f}")',
+          '    grafik_ciz.panel_ciz(aylik_ciro, kat_ozet["Kar"])',
+          '',
+          'if __name__ == "__main__":',
+          '    calistir()',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'veri_uretici.py',
+        code:[
+          '"""Deterministik mağaza satış veri seti üreticisi."""',
+          'import numpy as np',
+          'import pandas as pd',
+          '',
+          'def satis_verisi_olustur(tohum=42):',
+          '    """6 ay × 3 kategori için örnek satış DataFrame\'i döndürür."""',
+          '    rng = np.random.default_rng(tohum)',
+          '    aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran"]',
+          '    kategoriler = ["Elektronik", "Kitap", "Aksesuar"]',
+          '    fiyatlar = {"Elektronik": 1850, "Kitap": 240, "Aksesuar": 420}',
+          '    marjlar = {"Elektronik": 0.22, "Kitap": 0.35, "Aksesuar": 0.42}',
+          '    satirlar = []',
+          '    for ay_idx, ay in enumerate(aylar):',
+          '        for kat in kategoriler:',
+          '            temel = 18 if kat == "Elektronik" else (65 if kat == "Kitap" else 42)',
+          '            adet = int(temel + ay_idx * 4 + rng.integers(-4, 10))',
+          '            ciro = float(adet * fiyatlar[kat])',
+          '            kar = round(ciro * marjlar[kat], 2)',
+          '            satirlar.append({"Ay": ay, "Kategori": kat, "Adet": adet, "Ciro": ciro, "Kar": kar})',
+          '    return pd.DataFrame(satirlar)',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'grafik_ciz.py',
+        code:[
+          '"""Matplotlib ile aylık ciro ve kategori kâr grafikleri."""',
+          'import matplotlib.pyplot as plt',
+          '',
+          'def panel_ciz(aylik_ciro, kat_kar):',
+          '    """2 panelli satış ve kâr karşılaştırma grafiğini çizer."""',
+          '    fig, eksenler = plt.subplots(1, 2, figsize=(10, 4.2))',
+          '    eksenler[0].plot(aylik_ciro.index, aylik_ciro.values, marker="o", linewidth=2.2, color="#2563eb")',
+          '    eksenler[0].set_title("Aylık Toplam Ciro (TL)")',
+          '    eksenler[0].grid(True, linestyle="--", alpha=0.45)',
+          '    eksenler[0].tick_params(axis="x", rotation=20)',
+          '    renkler = ["#10b981", "#f59e0b", "#8b5cf6"]',
+          '    eksenler[1].bar(kat_kar.index, kat_kar.values, color=renkler)',
+          '    eksenler[1].set_title("Kategori Bazlı Toplam Kâr (TL)")',
+          '    eksenler[1].grid(axis="y", linestyle="--", alpha=0.45)',
+          '    fig.suptitle("PyLab Satış & Veri Analizi Paneli", fontweight="bold")',
+          '    plt.tight_layout()',
+          '    plt.show()',
+          ''
+        ].join('\n')
+      }
+    ]
+  },
+  {
+    id:'bilimsel-regresyon',
+    icon:'📈',
+    title:'Bilimsel İstatistik & Regresyon Laboratuvarı',
+    tier:'pro',
+    price:'₺149',
+    cat:'datascience',
+    catLbl:'📊 Veri Bilimi',
+    engine:'pyodide',
+    entry:'regresyon.py',
+    desc:'SciPy ile doğrusal regresyon, Pearson korelasyon, Shapiro-Wilk normallik testi ve Seaborn regplot + kalıntı histogramı.',
+    modules:['scipy','numpy','seaborn'],
+    files:[
+      {
+        name:'regresyon.py',
+        code:[
+          '"""Bilimsel İstatistik & Regresyon Laboratuvarı (Pro)."""',
+          'import numpy as np',
+          'import istatistik_motoru',
+          'import gorsellestir',
+          '',
+          'def calistir():',
+          '    sicaklik = np.array([15, 18, 20, 22, 25, 27, 30, 32, 35, 38, 40, 42], dtype=float)',
+          '    verim = np.array([51.2, 56.8, 59.1, 63.4, 67.5, 70.2, 75.8, 78.1, 82.9, 86.4, 90.0, 93.2], dtype=float)',
+          '    sonuc = istatistik_motoru.regresyon_hesapla(sicaklik, verim)',
+          '    print("=" * 56)',
+          '    print("  BİLİMSEL İSTATİSTİK & REGRESYON RAPORU")',
+          '    print("=" * 56)',
+          '    print(f"• Model Denklemi : y = {sonuc[\'egim\']:.4f} * x + {sonuc[\'kesisim\']:.4f}")',
+          '    print(f"• R² Açıklayıcılık: {sonuc[\'r_kare\']:.4f}")',
+          '    print(f"• Pearson r      : {sonuc[\'pearson_r\']:.4f} (p = {sonuc[\'pearson_p\']:.2e})")',
+          '    print(f"• Shapiro-Wilk   : W = {sonuc[\'shapiro_w\']:.4f} (p = {sonuc[\'shapiro_p\']:.4f})")',
+          '    print("=" * 56)',
+          '    gorsellestir.regresyon_paneli_ciz(sicaklik, verim, sonuc["kalintilar"], sonuc["r_kare"])',
+          '',
+          'if __name__ == "__main__":',
+          '    calistir()',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'istatistik_motoru.py',
+        code:[
+          '"""SciPy tabanlı regresyon ve normallik testi hesaplayıcısı."""',
+          'import numpy as np',
+          'from scipy import stats',
+          '',
+          'def regresyon_hesapla(x_veri, y_veri):',
+          '    """Doğrusal regresyon, Pearson ve Shapiro-Wilk sonuçlarını döndürür."""',
+          '    lin = stats.linregress(x_veri, y_veri)',
+          '    tahmin = lin.slope * x_veri + lin.intercept',
+          '    kalintilar = y_veri - tahmin',
+          '    pr, pp = stats.pearsonr(x_veri, y_veri)',
+          '    sw, sp = stats.shapiro(kalintilar)',
+          '    return {',
+          '        "egim": float(lin.slope),',
+          '        "kesisim": float(lin.intercept),',
+          '        "r_kare": float(lin.rvalue ** 2),',
+          '        "pearson_r": float(pr),',
+          '        "pearson_p": float(pp),',
+          '        "shapiro_w": float(sw),',
+          '        "shapiro_p": float(sp),',
+          '        "kalintilar": kalintilar,',
+          '    }',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'gorsellestir.py',
+        code:[
+          '"""Seaborn ile regresyon doğrusu ve kalıntı dağılımı grafiği."""',
+          'import matplotlib.pyplot as plt',
+          'import seaborn as sns',
+          '',
+          'def regresyon_paneli_ciz(x_veri, y_veri, kalintilar, r_kare):',
+          '    """2 panelli regplot ve kalıntı histogramı üretir."""',
+          '    sns.set_theme(style="whitegrid")',
+          '    fig, eksenler = plt.subplots(1, 2, figsize=(10.2, 4.2))',
+          '    sns.regplot(x=x_veri, y=y_veri, ax=eksenler[0], color="#2563eb", scatter_kws={"s": 55})',
+          '    eksenler[0].set_title(f"Doğrusal Regresyon (R² = {r_kare:.4f})")',
+          '    eksenler[0].set_xlabel("Sıcaklık (°C)")',
+          '    eksenler[0].set_ylabel("Verim (%)")',
+          '    sns.histplot(kalintilar, kde=True, ax=eksenler[1], color="#10b981", bins=6)',
+          '    eksenler[1].set_title("Kalıntı (Hata) Dağılımı")',
+          '    eksenler[1].set_xlabel("Artık Değer")',
+          '    fig.suptitle("PyLab Bilimsel İstatistik & Regresyon", fontweight="bold")',
+          '    plt.tight_layout()',
+          '    plt.show()',
+          ''
+        ].join('\n')
+      }
+    ]
+  },
+  {
+    id:'matris-fizik-sim',
+    icon:'🧮',
+    title:'Gelişmiş Matris & Fizik Simülatörü',
+    tier:'pro',
+    price:'₺149',
+    cat:'edu',
+    catLbl:'🎓 Otomasyon & Ders',
+    engine:'skulpt',
+    entry:'simulasyon.py',
+    desc:'2B matris koordinat dönüşümü, serbest düşme enerji korunumu simülasyonu, Ohm kanunu devre tablosu ve SVG grafik raporu.',
+    modules:['fizik','matris','grafik'],
+    files:[
+      {
+        name:'simulasyon.py',
+        code:[
+          '"""Gelişmiş Matris & Fizik Simülatörü (Pro · Skulpt)."""',
+          'import fizik_motoru',
+          'import grafik_rapor',
+          '',
+          'def calistir():',
+          '    print("=" * 58)',
+          '    print("   GELİŞMİŞ MATRİS & FİZİK SİMÜLATÖRÜ")',
+          '    print("=" * 58)',
+          '    noktalar = [[1, 2], [3, 1], [4, 5]]',
+          '    donusmus = fizik_motoru.koordinat_donustur(noktalar, 2, 3)',
+          '    grafik_rapor.matris_raporu_yazdir(donusmus)',
+          '    print("-" * 58)',
+          '    satirlar = fizik_motoru.enerji_tablosu_uret(2.0, 20.0, 5)',
+          '    grafik_rapor.enerji_grafik_ciz(satirlar)',
+          '    print("-" * 58)',
+          '    devre = fizik_motoru.devre_akim_tablosu(12.0, [4, 6, 12, 24])',
+          '    grafik_rapor.devre_raporu_yazdir(devre)',
+          '    print("=" * 58)',
+          '',
+          'if __name__ == "__main__":',
+          '    calistir()',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'fizik_motoru.py',
+        code:[
+          '"""Matris dönüşümü, enerji korunumu ve Ohm kanunu motoru."""',
+          'import math',
+          'import fizik',
+          'import matris',
+          '',
+          'def koordinat_donustur(nokta_matrisi, sx, sy):',
+          '    """2B nokta matrisini ölçekleme matrisiyle çarpar."""',
+          '    olcek = [[sx, 0], [0, sy]]',
+          '    return matris.carp(nokta_matrisi, olcek)',
+          '',
+          'def enerji_tablosu_uret(kutle, baslangic_h, adim=5):',
+          '    """Serbest düşme boyunca potansiyel ve kinetik enerjiyi hesaplar."""',
+          '    yercekimi = 9.81',
+          '    toplam_e = fizik.potansiyel_enerji(kutle, baslangic_h, yercekimi)',
+          '    sonuc = []',
+          '    for i in range(adim + 1):',
+          '        yukseklik = baslangic_h * (1.0 - (i / float(adim)))',
+          '        ep = fizik.potansiyel_enerji(kutle, yukseklik, yercekimi)',
+          '        ek = max(0.0, toplam_e - ep)',
+          '        anlik_hiz = math.sqrt((2.0 * ek) / float(kutle))',
+          '        sonuc.append({',
+          '            "h": round(yukseklik, 1),',
+          '            "ep": round(ep, 2),',
+          '            "ek": round(ek, 2),',
+          '            "v": round(anlik_hiz, 2),',
+          '        })',
+          '    return sonuc',
+          '',
+          'def devre_akim_tablosu(gerilim, direncler):',
+          '    """Sabit gerilim altında direnç-akım ilişkisini hesaplar."""',
+          '    tablo = []',
+          '    for r in direncler:',
+          '        akim = fizik.ohm_kanunu(v=gerilim, r=r)',
+          '        guc = gerilim * akim',
+          '        tablo.append({"r": r, "i": round(akim, 3), "p": round(guc, 2)})',
+          '    return tablo',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'grafik_rapor.py',
+        code:[
+          '"""Fizik simülasyonu konsol tabloları ve SVG grafik çıktısı."""',
+          'import grafik',
+          'import matris',
+          '',
+          'def matris_raporu_yazdir(sonuc_matris):',
+          '    """Dönüştürülmüş matrisi hizalı yazdırır."""',
+          '    matris.yazdir(sonuc_matris, "1) ÖLÇEKLENMİŞ 2B KOORDİNAT MATRİSİ (sx=2, sy=3)")',
+          '',
+          'def enerji_grafik_ciz(satirlar):',
+          '    """Enerji korunumu tablosunu basar ve SVG çizgi grafiği çizer."""',
+          '    print("2) SERBEST DÜŞME ENERJİ KORUNUMU (m=2.0 kg)")',
+          '    etiketler = []',
+          '    kinetik = []',
+          '    for s in satirlar:',
+          '        print(f"  h={s[\'h\']:4.1f} m | Ep={s[\'ep\']:6.2f} J | Ek={s[\'ek\']:6.2f} J | v={s[\'v\']:5.2f} m/s")',
+          '        etiketler.append(f"{s[\'h\']}m")',
+          '        kinetik.append(s["ek"])',
+          '    grafik.cizgi(etiketler, kinetik, "Serbest Düşme Kinetik Enerji Değişimi (J)")',
+          '',
+          'def devre_raporu_yazdir(tablo):',
+          '    """Ohm kanunu yük analizini konsola yazar."""',
+          '    print("3) OHM KANUNU DEVRE ANALİZİ (V=12.0 V)")',
+          '    for d in tablo:',
+          '        print(f"  R={str(d[\'r\']).rjust(2)} Ω | I={d[\'i\']:5.3f} A | Güç={d[\'p\']:5.2f} W")',
+          ''
+        ].join('\n')
+      }
+    ]
+  },
+  {
+    id:'monte-carlo-numba',
+    icon:'⚡',
+    title:'Yüksek Performanslı Monte Carlo & Numba Paketi',
+    tier:'pro',
+    price:'₺149',
+    cat:'datascience',
+    catLbl:'📊 Veri Bilimi',
+    engine:'pyodide',
+    entry:'monte_carlo.py',
+    desc:'@njit dekoratörlü Monte Carlo Pi yakınsama ve portföy VaR %95 simülasyonu + 2 panelli yakınsama/dağılım PNG grafiği.',
+    modules:['numba','numpy','matplotlib'],
+    files:[
+      {
+        name:'monte_carlo.py',
+        code:[
+          '"""Monte Carlo & Numba Paketi — Simülasyon ve görselleştirme."""',
+          'import numpy as np',
+          'import matplotlib.pyplot as plt',
+          'import hizlandirici',
+          '',
+          'def calistir():',
+          '    ornek_noktalar, pi_tahmin = hizlandirici.pi_yakinsama_hesapla(8000, 42)',
+          '    son_fiyatlar = hizlandirici.geometrik_brown_yollari(100.0, 0.08, 0.22, 120, 600, 42)',
+          '    getiriler = (son_fiyatlar - 100.0) / 100.0',
+          '    var95 = float(np.percentile(getiriler, 5)) * 100.0',
+          '    print("=" * 56)',
+          '    print("  MONTE CARLO & NUMBA SİMÜLASYON RAPORU")',
+          '    print("=" * 56)',
+          '    print(f"• Pi Tahmini (8000 nokta): {pi_tahmin[-1]:.5f} (Gerçek: {np.pi:.5f})")',
+          '    print(f"• Portföy Ortalama Getiri: %{np.mean(getiriler) * 100:.2f}")',
+          '    print(f"• Riskteki Değer (VaR %95): %{var95:.2f}")',
+          '    print("=" * 56)',
+          '    fig, eksenler = plt.subplots(1, 2, figsize=(10.2, 4.1))',
+          '    eksenler[0].plot(ornek_noktalar, pi_tahmin, color="#2563eb", linewidth=1.8, label="Tahmin")',
+          '    eksenler[0].axhline(np.pi, color="#ef4444", linestyle="--", label="Gerçek π")',
+          '    eksenler[0].set_title("Monte Carlo π Yakınsaması")',
+          '    eksenler[0].set_xlabel("Örnek Sayısı")',
+          '    eksenler[0].legend()',
+          '    eksenler[1].hist(getiriler * 100.0, bins=24, color="#10b981", edgecolor="#065f46", alpha=0.8)',
+          '    eksenler[1].axvline(var95, color="#ef4444", linestyle="--", label=f"VaR %95 ({var95:.1f}%)")',
+          '    eksenler[1].set_title("Portföy Getiri Dağılımı (%)")',
+          '    eksenler[1].set_xlabel("Getiri (%)")',
+          '    eksenler[1].legend()',
+          '    fig.suptitle("PyLab Monte Carlo & Numba Analizi", fontweight="bold")',
+          '    plt.tight_layout()',
+          '    plt.show()',
+          '',
+          'if __name__ == "__main__":',
+          '    calistir()',
+          ''
+        ].join('\n')
+      },
+      {
+        name:'hizlandirici.py',
+        code:[
+          '"""Numba @njit hızlandırma uyumluluk çekirdekleri."""',
+          'import numpy as np',
+          'from numba import njit, prange',
+          '',
+          '@njit',
+          'def pi_yakinsama_hesapla(toplam_nokta, tohum=42):',
+          '    """Çeyrek daire yöntemiyle Monte Carlo Pi yakınsamasını hesaplar."""',
+          '    rng = np.random.default_rng(tohum)',
+          '    xs = rng.random(toplam_nokta)',
+          '    ys = rng.random(toplam_nokta)',
+          '    adimlar = []',
+          '    tahminler = []',
+          '    iceride = 0',
+          '    for i in prange(toplam_nokta):',
+          '        if (xs[i] * xs[i] + ys[i] * ys[i]) <= 1.0:',
+          '            iceride += 1',
+          '        if (i + 1) % 200 == 0:',
+          '            adimlar.append(i + 1)',
+          '            tahminler.append(4.0 * iceride / float(i + 1))',
+          '    return np.array(adimlar), np.array(tahminler)',
+          '',
+          '@njit',
+          'def geometrik_brown_yollari(s0, mu, sigma, adim_sayisi, yol_sayisi, tohum=42):',
+          '    """Basit Geometrik Brown Hareketi ile dönem sonu fiyatlarını üretir."""',
+          '    rng = np.random.default_rng(tohum)',
+          '    dt = 1.0 / float(adim_sayisi)',
+          '    sonlar = np.zeros(yol_sayisi)',
+          '    for y in prange(yol_sayisi):',
+          '        fiyat = s0',
+          '        z = rng.standard_normal(adim_sayisi)',
+          '        for k in range(adim_sayisi):',
+          '            fiyat = fiyat * np.exp((mu - 0.5 * sigma * sigma) * dt + sigma * np.sqrt(dt) * z[k])',
+          '        sonlar[y] = fiyat',
+          '    return sonlar',
+          ''
+        ].join('\n')
+      }
+    ]
+  }
+];
+
+const STORE_PLUGINS=[
+  {
+    id:'auto-docstring',
+    icon:'📝',
+    title:'Otomatik Docstring & Yorum Eklentisi',
+    tier:'free',
+    price:'Ücretsiz',
+    desc:'Yeni oluşturulan .py dosyalarına Türkçe modül başlığı ekler; sekme çubuğundaki 📝 düğmesiyle fonksiyon ve sınıflara otomatik docstring şablonu yerleştirir.'
+  },
+  {
+    id:'pro-pdf-cover',
+    icon:'🎨',
+    title:'Özel PDF Kurumsal Kapak Eklentisi',
+    tier:'pro',
+    price:'₺79',
+    desc:'Lab Ödev Teslim Raporu (PDF) çıktısına Yalova Üniversitesi · Çınarcık MYO kurumsal kapak kutusu, çoklu dosya envanteri ve eğitmen onay tablosu ekler.'
+  }
+];
+
+let storeFilter='all';
+let storePreviewProjId=null;
+let storePreviewFileIdx=0;
+let pendingInstallPack=null;
+
+function getLicenseState(){
+  const raw=store.get(LICENSE_KEY_NAME,null);
+  if(raw&&typeof raw==='object'&&raw.tier==='pro'&&raw.active===true){
+    return{tier:'pro',active:true,mode:(raw.mode==='demo'?'demo':'pro'),updatedAt:String(raw.updatedAt||'')};
+  }
+  return{tier:'free',active:false,mode:'free',updatedAt:''};
+}
+function isProActive(){
+  return getLicenseState().active===true;
+}
+function setLicenseState(next){
+  // Gizlilik gereği ham lisans anahtarı metni asla localStorage'a yazılmaz; yalnızca durum bayrağı saklanır.
+  const safe={tier:next.tier==='pro'?'pro':'free',active:!!next.active,mode:next.mode||'free',updatedAt:new Date().toISOString().slice(0,10)};
+  store.set(LICENSE_KEY_NAME,safe);
+  syncLicenseAndPluginUI();
+}
+function getPluginsState(){
+  const raw=store.get(PLUGINS_KEY_NAME,null);
+  const out={};
+  if(raw&&typeof raw==='object'){
+    for(const p of STORE_PLUGINS){out[p.id]=!!raw[p.id]}
+  }
+  return out;
+}
+function setPluginEnabled(pluginId,on){
+  const cur=getPluginsState();
+  cur[pluginId]=!!on;
+  store.set(PLUGINS_KEY_NAME,cur);
+  syncLicenseAndPluginUI();
+}
+function isPluginActive(pluginId){
+  const pl=STORE_PLUGINS.find(x=>x.id===pluginId);
+  if(!pl)return false;
+  if(pl.tier==='pro'&&!isProActive())return false;
+  return !!getPluginsState()[pluginId];
+}
+function computeProKeyChecksum(seg1){
+  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let h=0x5a3c9e17;
+  const s=String(seg1||'').toUpperCase();
+  for(let i=0;i<s.length;i++){
+    h=((h<<5)-h+s.charCodeAt(i)*131)>>>0;
+  }
+  let code='';
+  for(let i=0;i<4;i++){
+    code+=alphabet[(h>>>(i*6))%alphabet.length];
+  }
+  return code;
+}
+function validateProLicenseKey(raw){
+  const clean=String(raw||'').trim().toUpperCase();
+  if(!clean)return{ok:false,msg:'Lütfen bir lisans anahtarı girin.'};
+  if(clean===DEMO_PRO_KEY)return{ok:true,mode:'demo',msg:'Demo Pro anahtarı doğrulandı! Tüm Pro projeler ve eklentiler açıldı.'};
+  const m=clean.match(/^PYLAB-PRO-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
+  if(!m)return{ok:false,msg:'Geçersiz format. Beklenen biçim: PYLAB-PRO-XXXX-XXXX'};
+  const expected=computeProKeyChecksum(m[1]);
+  if(m[2]!==expected)return{ok:false,msg:'Lisans anahtarı doğrulama toplamı hatalı. Örnek deneme için Demo anahtarını kullanabilirsiniz.'};
+  return{ok:true,mode:'pro',msg:'Pro lisans anahtarı doğrulandı! Tüm Pro içerikler etkinleştirildi.'};
+}
+function applyAutoDocstringToActive(){
+  if(isWelcomeActive()||!getActive()){toast('Docstring eklemek için önce bir .py dosyası açın.');return}
+  const f=getActive();
+  const src=ed.value;
+  const lines=src.split('\n');
+  const out=[];
+  let added=0;
+  const firstNonEmpty=lines.find(l=>l.trim()!=='');
+  if(!firstNonEmpty||(!firstNonEmpty.trim().startsWith('"""')&&!firstNonEmpty.trim().startsWith("'''"))){
+    out.push(`"""${f.name} — PyLab çalışma modülü."""`);
+    added++;
+  }
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i];
+    out.push(line);
+    const dm=line.match(/^([ \t]*)(?:async\s+)?(def|class)\s+([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)/);
+    if(dm&&/:\s*(#.*)?$/.test(line)){
+      let nextNonEmpty='';
+      for(let k=i+1;k<lines.length;k++){
+        if(lines[k].trim()!==''){nextNonEmpty=lines[k].trim();break}
+      }
+      if(!nextNonEmpty.startsWith('"""')&&!nextNonEmpty.startsWith("'''")){
+        const ind=dm[1]+'    ';
+        const kind=dm[2]==='class'?'sınıfı':'fonksiyonu';
+        out.push(`${ind}"""${dm[3]} ${kind} için açıklama ekleyin."""`);
+        added++;
+      }
+    }
+  }
+  if(!added){toast('ℹ️ Dosyadaki tüm bloklarda zaten docstring bulunuyor.');return}
+  const next=out.join('\n');
+  f.code=next;f.dirty=true;
+  edIDE.setValue(next);
+  renderAll();saveAll();runAnalysis(next);
+  toast(`📝 ${added} adet Türkçe docstring şablonu eklendi`);
+}
+
+function syncLicenseAndPluginUI(){
+  const lic=getLicenseState();
+  const badge=$('#storePlanBadge');
+  if(badge){
+    if(lic.active){
+      badge.textContent='⭐ Pro Aktif';
+      badge.className='plan-badge pro';
+    }else{
+      badge.textContent='Plan: Ücretsiz';
+      badge.className='plan-badge free';
+    }
+  }
+  const licBtn=$('#storeLicenseBtn');
+  if(licBtn){
+    licBtn.textContent=lic.active?'🔑 Lisans Yönet':'🔑 Lisans / Pro\'ya Geç';
+  }
+  const docBtn=$('#tabDocstringBtn');
+  if(docBtn)docBtn.hidden=!isPluginActive('auto-docstring');
+  const revBtn=$('#revokeProBtn');
+  if(revBtn)revBtn.hidden=!lic.active;
+  const stBanner=$('#licStatusBanner');
+  if(stBanner){
+    if(lic.active){
+      const label=lic.mode==='demo'?'Demo Pro Lisansı':'PyLab Pro Lisansı';
+      stBanner.className='rm-ok-box';
+      stBanner.innerHTML=`⭐ <b>${label} Aktif</b> — Tüm Pro proje şablonları ve Pro eklentiler kullanıma açıktır.`;
+    }else{
+      stBanner.className='rm-note';
+      stBanner.innerHTML='Şu anda <b>Ücretsiz Plan</b> kullanıyorsunuz. Pro projeleri ve kurumsal eklentileri açmak için lisans anahtarı girin veya Demo anahtarını deneyin.';
+    }
+  }
+  const repNotice=$('#repProCoverNotice');
+  if(repNotice)repNotice.hidden=!isPluginActive('pro-pdf-cover');
+  if(!$('#storeModal').hidden){
+    renderStoreCatalog();
+    if(storePreviewProjId)renderStorePreview(storePreviewProjId);
+  }
+}
+
+function renderStoreCatalog(){
+  const view=$('#storeCatalogView');
+  if(!view)return;
+  const q=trFold($('#storeSearchIn').value||'').trim();
+  const pro=isProActive();
+  const plugs=getPluginsState();
+
+  const matchProject=p=>{
+    if(storeFilter==='plugins')return false;
+    if(storeFilter==='free'&&p.tier!=='free')return false;
+    if(storeFilter==='pro'&&p.tier!=='pro')return false;
+    if((storeFilter==='datascience'||storeFilter==='cyber'||storeFilter==='edu')&&p.cat!==storeFilter)return false;
+    if(!q)return true;
+    const hay=trFold([p.title,p.desc,p.catLbl,p.engine,...p.modules,...p.files.map(f=>f.name)].join(' '));
+    return hay.includes(q);
+  };
+  const matchPlugin=pl=>{
+    if(storeFilter==='free'&&pl.tier!=='free')return false;
+    if(storeFilter==='pro'&&pl.tier!=='pro')return false;
+    if(storeFilter==='datascience'||storeFilter==='cyber'||storeFilter==='edu')return false;
+    if(!q)return true;
+    return trFold(pl.title+' '+pl.desc+' eklenti plugin').includes(q);
+  };
+
+  const projList=STORE_PROJECTS.filter(matchProject);
+  const plugList=STORE_PLUGINS.filter(matchPlugin);
+  let html='';
+
+  if(projList.length){
+    const cards=projList.map(p=>{
+      const locked=p.tier==='pro'&&!pro;
+      const tierBadge=p.tier==='pro'
+        ?`<span class="sbadge sb-pro">⭐ Pro · ${esc(p.price)}</span>`
+        :`<span class="sbadge sb-free">🆓 Ücretsiz</span>`;
+      const engBadge=p.engine==='pyodide'
+        ?`<span class="sbadge sb-pyodide">🧪 Pyodide</span>`
+        :`<span class="sbadge sb-skulpt">🐍 Skulpt</span>`;
+      const installBtn=locked
+        ?`<button type="button" class="btn sm pro-lock" data-sunlock="${esc(p.id)}">🔒 Pro ile Aç</button>`
+        :`<button type="button" class="btn sm run" data-sinstall="${esc(p.id)}">⬇️ Projeyi Kur</button>`;
+      return `<article class="scard${p.tier==='pro'?' is-pro':''}">
+        <div class="scard-top">
+          <div class="scard-ico">${p.icon}</div>
+          <div class="scard-hd">
+            <div class="scard-ttl">${esc(p.title)}</div>
+            <div class="scard-badges">
+              ${tierBadge}${engBadge}
+              <span class="sbadge sb-cat">${esc(p.catLbl)}</span>
+              <span class="sbadge sb-files">${p.files.length} dosya</span>
+            </div>
+          </div>
+        </div>
+        <p class="scard-desc">${esc(p.desc)}</p>
+        <div class="scard-mods">${p.files.map(f=>`<span class="scard-mod">${esc(f.name)}</span>`).join('')}</div>
+        <div class="scard-acts">
+          <button type="button" class="btn sm" data-sprev="${esc(p.id)}">👁️ Önizle</button>
+          ${installBtn}
+        </div>
+      </article>`;
+    }).join('');
+    html+=`<section><h3 class="store-sec-title">📦 Çok Dosyalı Hazır Projeler <span class="store-sec-cnt">${projList.length}</span></h3><div class="store-grid">${cards}</div></section>`;
+  }
+
+  if(plugList.length){
+    const pcards=plugList.map(pl=>{
+      const locked=pl.tier==='pro'&&!pro;
+      const enabled=!!plugs[pl.id]&&!locked;
+      const tierBadge=pl.tier==='pro'
+        ?`<span class="sbadge sb-pro">⭐ Pro · ${esc(pl.price)}</span>`
+        :`<span class="sbadge sb-free">🆓 Ücretsiz</span>`;
+      const actionBtn=locked
+        ?`<button type="button" class="btn sm pro-lock" data-plunlock="${esc(pl.id)}">🔒 Pro ile Aç</button>`
+        :`<button type="button" class="btn sm${enabled?' stop':' run'}" data-pltog="${esc(pl.id)}">${enabled?'⏹ Devre Dışı Bırak':'🔌 Eklentiyi Etkinleştir'}</button>`;
+      const extraBtn=(pl.id==='auto-docstring'&&enabled)
+        ?`<button type="button" class="btn sm" data-plrun="auto-docstring">⚡ Aktif Dosyaya Uygula</button>`
+        :'';
+      return `<article class="scard${pl.tier==='pro'?' is-pro':''}">
+        <div class="scard-top">
+          <div class="scard-ico">${pl.icon}</div>
+          <div class="scard-hd">
+            <div class="scard-ttl">${esc(pl.title)}</div>
+            <div class="scard-badges">${tierBadge}<span class="sbadge sb-cat">🔌 Eklenti</span></div>
+          </div>
+        </div>
+        <p class="scard-desc">${esc(pl.desc)}</p>
+        <div class="scard-acts">
+          ${actionBtn}${extraBtn}
+          <span class="scard-status${enabled?'':' off'}" style="margin-left:auto">${locked?'🔒 Kilitli':(enabled?'● Etkin':'○ Pasif')}</span>
+        </div>
+      </article>`;
+    }).join('');
+    html+=`<section><h3 class="store-sec-title">🔌 Çalışma Alanı Eklentileri <span class="store-sec-cnt">${plugList.length}</span></h3><div class="store-grid">${pcards}</div></section>`;
+  }
+
+  view.innerHTML=html||'<div class="store-empty">Aramanız veya seçili filtreyle eşleşen proje ya da eklenti bulunamadı.</div>';
+}
+
+function renderStorePreview(projId){
+  const p=STORE_PROJECTS.find(x=>x.id===projId);
+  if(!p){storePreviewProjId=null;$('#storePreviewView').hidden=true;$('#storeCatalogView').hidden=false;return}
+  storePreviewProjId=p.id;
+  if(storePreviewFileIdx>=p.files.length)storePreviewFileIdx=0;
+  $('#storeCatalogView').hidden=true;
+  $('#storePreviewView').hidden=false;
+  $('#storePrevTitle').textContent=`${p.icon} ${p.title}`;
+  $('#storePrevDesc').textContent=p.desc;
+  const engBadge=p.engine==='pyodide'?'<span class="sbadge sb-pyodide">🧪 Pyodide</span>':'<span class="sbadge sb-skulpt">🐍 Skulpt</span>';
+  const tierBadge=p.tier==='pro'?`<span class="sbadge sb-pro">⭐ Pro · ${esc(p.price)}</span>`:'<span class="sbadge sb-free">🆓 Ücretsiz</span>';
+  $('#storePrevBadges').innerHTML=`${tierBadge}${engBadge}<span class="sbadge sb-cat">${esc(p.catLbl)}</span><span class="sbadge sb-files">${p.files.length} dosya</span>`;
+  const instBtn=$('#storePrevInstallBtn');
+  if(p.tier==='pro'&&!isProActive()){
+    instBtn.textContent='🔒 Pro ile Aç';
+    instBtn.className='btn sm pro-lock';
+  }else{
+    instBtn.textContent='⬇️ Projeyi Kur';
+    instBtn.className='btn sm run';
+  }
+  $('#storePrevTabs').innerHTML=p.files.map((f,i)=>`<button type="button" class="sprev-tab${i===storePreviewFileIdx?' on':''}" role="tab" data-spidx="${i}">🐍 ${esc(f.name)}${f.name===p.entry?' ★':''}</button>`).join('');
+  const curFile=p.files[storePreviewFileIdx]||p.files[0];
+  $('#storePrevCode').innerHTML=hl(curFile.code);
+}
+function closeStorePreview(){
+  storePreviewProjId=null;
+  storePreviewFileIdx=0;
+  $('#storePreviewView').hidden=true;
+  $('#storeCatalogView').hidden=false;
+}
+function openStoreModal(initialFilter){
+  toggleSetPop(false);$('#cmdModal').hidden=true;$('#keyModal').hidden=true;$('#repModal').hidden=true;$('#bridgeModal').hidden=true;$('#ghCommitModal').hidden=true;$('#libSrcModal').hidden=true;$('#flowchartModal').hidden=true;$('#zipImportModal').hidden=true;$('#diffModal').hidden=true;
+  if(typeof closeMobileDrawer==='function')closeMobileDrawer();
+  if(typeof closeMobileMenuSheet==='function')closeMobileMenuSheet();
+  if(initialFilter){
+    storeFilter=initialFilter;
+    $$('#storeFilters .sflt-btn').forEach(b=>b.classList.toggle('on',b.dataset.sfilter===storeFilter));
+  }
+  closeStorePreview();
+  syncLicenseAndPluginUI();
+  renderStoreCatalog();
+  $('#storeModal').hidden=false;
+}
+function closeStoreModal(){
+  $('#storeModal').hidden=true;
+  closeStorePreview();
+  if(!isWelcomeActive())ed.focus();
+}
+
+function openLicenseModal(){
+  $('#licenseMsg').innerHTML='';
+  $('#licenseKeyIn').value='';
+  syncLicenseAndPluginUI();
+  $('#licenseModal').hidden=false;
+  setTimeout(()=>{try{$('#licenseKeyIn').focus()}catch(_){}},20);
+}
+function closeLicenseModal(){
+  $('#licenseModal').hidden=true;
+}
+function activateProLicense(rawKey){
+  const res=validateProLicenseKey(rawKey);
+  const msgEl=$('#licenseMsg');
+  if(!res.ok){
+    msgEl.innerHTML=`<div class="rm-err-box">✖ ${esc(res.msg)}</div>`;
+    return false;
+  }
+  setLicenseState({tier:'pro',active:true,mode:res.mode});
+  msgEl.innerHTML=`<div class="rm-ok-box">⭐ ${esc(res.msg)}</div>`;
+  toast('⭐ PyLab Pro etkinleştirildi! Tüm Pro projeler ve eklentiler açıldı.');
+  return true;
+}
+
+function openProjectInstallModal(pack){
+  if(!pack||!Array.isArray(pack.files)||!pack.files.length){toast('Kurulacak dosya bulunamadı.');return}
+  pendingInstallPack=pack;
+  $('#projInstTitle').textContent=`⬇️ ${pack.icon?pack.icon+' ':''}${pack.title}`;
+  $('#projInstDesc').textContent=`${pack.files.length} dosyalı proje çalışma alanına kurulacak. Mevcut dosyalarınıza ekleyebilir veya temiz bir çalışma alanı olarak açabilirsiniz.`;
+  $('#projInstList').innerHTML=pack.files.map(f=>{
+    const lns=String(f.code||'').split('\n').length;
+    const isEntry=f.name===pack.entry;
+    return `<li><span>🐍 ${esc(f.name)}${isEntry?' <b style="color:var(--accent)">(giriş)</b>':''}</span><span>${lns} satır</span></li>`;
+  }).join('');
+  $('#projInstallModal').hidden=false;
+}
+function closeProjectInstallModal(){
+  $('#projInstallModal').hidden=true;
+  pendingInstallPack=null;
+}
+function applyProjectInstall(mode){
+  const pack=pendingInstallPack;
+  if(!pack){closeProjectInstallModal();return}
+  const entryTarget=String(pack.entry||pack.files[0].name).toLowerCase();
+  let openTargetId=null;
+  if(mode==='replace'){
+    files=[];openIds=[];activeId=null;fileSeq=1;
+    pack.files.forEach(pf=>{
+      const id='f'+(fileSeq++)+'_'+Date.now().toString(36)+'_'+Math.floor(Math.random()*999);
+      const code=String(pf.code||'').replace(/\r\n?/g,'\n');
+      const name=uniqueName(pf.name,null,true);
+      files.push({id,name,code,origCode:code,dirty:false});
+      if(name.toLowerCase()===entryTarget)openTargetId=id;
+    });
+    if(!openTargetId&&files.length)openTargetId=files[0].id;
+    openIds=[openTargetId];
+    activeId=openTargetId;
+    resetViews();
+    const af=getActive();
+    if(af)edIDE.setValue(af.code);
+  }else{
+    pack.files.forEach(pf=>{
+      const code=String(pf.code||'').replace(/\r\n?/g,'\n');
+      const exist=files.find(f=>f.name.toLowerCase()===pf.name.toLowerCase());
+      if(exist){
+        exist.code=code;exist.origCode=code;exist.dirty=false;
+        if(exist.name.toLowerCase()===entryTarget)openTargetId=exist.id;
+      }else{
+        const id='f'+(fileSeq++)+'_'+Date.now().toString(36)+'_'+Math.floor(Math.random()*999);
+        const name=uniqueName(pf.name,null,true);
+        files.push({id,name,code,origCode:code,dirty:false});
+        if(name.toLowerCase()===entryTarget)openTargetId=id;
+      }
+    });
+    if(!openTargetId&&files.length)openTargetId=files[0].id;
+    if(openTargetId){
+      if(!openIds.includes(openTargetId))openIds.push(openTargetId);
+      activeId=openTargetId;
+      resetViews();
+      const af=getActive();
+      if(af)edIDE.setValue(af.code);
+    }
+  }
+  const title=pack.title;
+  const count=pack.files.length;
+  closeProjectInstallModal();
+  closeStoreModal();
+  if(typeof clearCachedUserModules==='function')clearCachedUserModules();
+  renderAll();saveAll();runAnalysis(ed.value);
+  toast(`✅ Proje kuruldu: ${title} (${count} dosya)`);
+}
+
+function exportTemplatePack(){
+  saveAll();
+  const actName=getActiveTabName();
+  const stem=(actName||'pylab-proje').replace(/\.py$/i,'').replace(/[^\w-]+/g,'_')||'pylab_proje';
+  const payload={
+    format:'pylab-template-pack',
+    version:1,
+    title:stem+' Paketi',
+    description:'PyLab Editör çalışma alanından dışa aktarılan özel şablon paketi.',
+    entry:actName||(files[0]?files[0].name:'ana.py'),
+    createdAt:new Date().toISOString(),
+    files:files.map(f=>({name:f.name,code:(f.id===activeId?ed.value:f.code)}))
+  };
+  const fileName=`${stem}.pylab-paket.json`;
+  downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),fileName);
+  toast(`📤 Şablon paketi dışa aktarıldı: ${fileName}`);
+}
+async function importTemplatePackFile(file){
+  if(!file)return;
+  if(file.size>2*1024*1024){toast('✖ Paket boyutu 2 MB sınırını aşıyor.');return}
+  try{
+    const obj=JSON.parse(await file.text());
+    if(!obj||obj.format!=='pylab-template-pack'||!Array.isArray(obj.files)||!obj.files.length){
+      throw new Error('Geçersiz .pylab-paket.json biçimi.');
+    }
+    const cleanFiles=[];
+    for(const item of obj.files){
+      if(!item||typeof item.name!=='string'||typeof item.code!=='string')continue;
+      const safe=safeZipEntryName(item.name);
+      if(!safe)continue;
+      cleanFiles.push({name:safe,code:item.code.replace(/\r\n?/g,'\n')});
+    }
+    if(!cleanFiles.length)throw new Error('Paket içinde geçerli dosya bulunamadı.');
+    openProjectInstallModal({
+      icon:'📦',
+      title:String(obj.title||'Özel Şablon Paketi').slice(0,80),
+      entry:(typeof obj.entry==='string'&&cleanFiles.some(f=>f.name===safeZipEntryName(obj.entry)))?safeZipEntryName(obj.entry):cleanFiles[0].name,
+      files:cleanFiles
+    });
+  }catch(err){
+    toast('✖ '+(err&&err.message?err.message:'Paket dosyası okunamadı.'));
+  }
+}
+
+$('#storeActBtn').onclick=()=>openStoreModal();
+$('#storeCloseBtn').onclick=closeStoreModal;
+$('#storeLicenseBtn').onclick=openLicenseModal;
+$('#storeModal').addEventListener('click',e=>{if(e.target===$('#storeModal'))closeStoreModal()});
+$('#storeSearchIn').addEventListener('input',()=>{if(storePreviewProjId)closeStorePreview();renderStoreCatalog()});
+$('#storeFilters').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sfilter]');if(!b)return;
+  storeFilter=b.dataset.sfilter;
+  $$('#storeFilters .sflt-btn').forEach(x=>x.classList.toggle('on',x===b));
+  closeStorePreview();
+  renderStoreCatalog();
+});
+$('#storeCatalogView').addEventListener('click',e=>{
+  const prev=e.target.closest('[data-sprev]');
+  if(prev){storePreviewFileIdx=0;renderStorePreview(prev.dataset.sprev);return}
+  const inst=e.target.closest('[data-sinstall]');
+  if(inst){
+    const p=STORE_PROJECTS.find(x=>x.id===inst.dataset.sinstall);
+    if(p)openProjectInstallModal(p);
+    return;
+  }
+  const unl=e.target.closest('[data-sunlock],[data-plunlock]');
+  if(unl){openLicenseModal();return}
+  const tog=e.target.closest('[data-pltog]');
+  if(tog){
+    const pl=STORE_PLUGINS.find(x=>x.id===tog.dataset.pltog);
+    if(!pl)return;
+    if(pl.tier==='pro'&&!isProActive()){openLicenseModal();return}
+    const next=!getPluginsState()[pl.id];
+    setPluginEnabled(pl.id,next);
+    toast(next?`🔌 Eklenti etkinleştirildi: ${pl.title}`:`⏹ Eklenti devre dışı bırakıldı: ${pl.title}`);
+    return;
+  }
+  const runPl=e.target.closest('[data-plrun]');
+  if(runPl&&runPl.dataset.plrun==='auto-docstring'){
+    closeStoreModal();
+    applyAutoDocstringToActive();
+  }
+});
+$('#storePrevBackBtn').onclick=closeStorePreview;
+$('#storePrevTabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-spidx]');if(!b||!storePreviewProjId)return;
+  storePreviewFileIdx=+b.dataset.spidx;
+  renderStorePreview(storePreviewProjId);
+});
+$('#storePrevInstallBtn').onclick=()=>{
+  const p=STORE_PROJECTS.find(x=>x.id===storePreviewProjId);if(!p)return;
+  if(p.tier==='pro'&&!isProActive()){openLicenseModal();return}
+  openProjectInstallModal(p);
+};
+$('#storeExportPackBtn').onclick=exportTemplatePack;
+$('#storeImportPackBtn').onclick=()=>$('#packFileIn').click();
+$('#packFileIn').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';
+  await importTemplatePackFile(f);
+});
+$('#tabDocstringBtn').onclick=applyAutoDocstringToActive;
+
+$('#licenseClose').onclick=$('#licenseOkBtn').onclick=closeLicenseModal;
+$('#licenseModal').addEventListener('click',e=>{if(e.target===$('#licenseModal'))closeLicenseModal()});
+$('#activateKeyBtn').onclick=()=>activateProLicense($('#licenseKeyIn').value);
+$('#licenseKeyIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();activateProLicense($('#licenseKeyIn').value)}});
+$('#tryDemoKeyBtn').onclick=()=>{
+  $('#licenseKeyIn').value=DEMO_PRO_KEY;
+  activateProLicense(DEMO_PRO_KEY);
+};
+$('#revokeProBtn').onclick=()=>{
+  setLicenseState({tier:'free',active:false,mode:'free'});
+  $('#licenseMsg').innerHTML='<div class="rm-note">↩ Ücretsiz plana dönüldü. Pro içerikler yeniden kilitlendi.</div>';
+  toast('↩ Ücretsiz plana dönüldü');
+};
+$('#buyProBtn').onclick=()=>{
+  if(PYLAB_CHECKOUT_URL){
+    window.open(PYLAB_CHECKOUT_URL,'_blank','noopener,noreferrer');
+    toast('💳 Güvenli ödeme sayfası yeni sekmede açıldı');
+  }else{
+    $('#licenseMsg').innerHTML='<div class="rm-warn-box">ℹ️ Ödeme bağlantısı henüz yapılandırılmadı. Eğitmen/geliştirici <code>index.html</code> içindeki <code>PYLAB_CHECKOUT_URL</code> sabitine Shopier, Iyzico veya LemonSqueezy linkini ekleyebilir. Şimdi denemek için <b>🧪 Demo Pro Anahtarı Dene</b> düğmesini kullanın.</div>';
+  }
+};
+
+$('#projInstClose').onclick=$('#projInstCancel').onclick=closeProjectInstallModal;
+$('#projInstMerge').onclick=()=>applyProjectInstall('merge');
+$('#projInstReplace').onclick=()=>applyProjectInstall('replace');
+$('#projInstallModal').addEventListener('click',e=>{if(e.target===$('#projInstallModal'))closeProjectInstallModal()});
+
+window.__pylabStore={STORE_PROJECTS,STORE_PLUGINS,DEMO_PRO_KEY,validateProLicenseKey,computeProKeyChecksum,isProActive,isPluginActive,getLicenseState};
+
 /* ================= Komut Paleti (Ctrl+Shift+P / F1) & Kısayollar Modalı ================= */
 function getCommands(){
   const cmds=[
     {cat:'Çalıştır',lbl:'▶ Kodu Çalıştır',kbd:'Ctrl+Enter',fn:()=>$('#runK').click()},
     {cat:'Çalıştır',lbl:'■ Programı Durdur',kbd:'',fn:stopPython},
+    {cat:'Motor',lbl:'⚡ Motor: Otomatik (Skulpt + Pyodide)',kbd:engineMode==='auto'?'Aktif':'',fn:()=>setEngineMode('auto',false)},
+    {cat:'Motor',lbl:'🐍 Motor: Skulpt (Hızlı)',kbd:engineMode==='skulpt'?'Aktif':'',fn:()=>setEngineMode('skulpt',false)},
+    {cat:'Motor',lbl:'🧪 Motor: Pyodide (Veri Bilimi · CPython 3.12)',kbd:engineMode==='pyodide'?'Aktif':'',fn:()=>setEngineMode('pyodide',false)},
     {cat:'Hata Ayıkla',lbl:'🔎 Değişkenleri Adım Adım İzle',kbd:'',fn:()=>$('#traceK').click()},
     {cat:'Analiz',lbl:'🔍 Kodu Satır Satır Açıkla',kbd:'',fn:explainCode},
     {cat:'Analiz',lbl:'🔀 Görsel Akış Şeması Oluştur (SVG)',kbd:'',fn:openFlowchartModal},
@@ -6738,6 +8965,12 @@ function getCommands(){
     {cat:'Görünüm',lbl:'🗺️ Kod Haritasını (Minimap) Aç / Kapat',kbd:'',fn:()=>applyMinimap(!minimapOn)},
     {cat:'Görünüm',lbl:'👋 Hoş Geldiniz Ekranını Aç',kbd:'',fn:openWelcome},
     {cat:'Görünüm',lbl:'📚 Kütüphaneler Panelini Aç',kbd:'',fn:()=>openSidebarView('libraries',false)},
+    {cat:'Mağaza',lbl:'🏪 Mağaza — Proje & Eklenti Mağazasını Aç',kbd:'',fn:()=>openStoreModal('all')},
+    {cat:'Mağaza',lbl:'🔌 Mağaza — Eklentileri Görüntüle',kbd:'',fn:()=>openStoreModal('plugins')},
+    {cat:'Mağaza',lbl:'🔑 Lisans / Pro Yönetimi',kbd:'',fn:openLicenseModal},
+    {cat:'Mağaza',lbl:'📤 Çalışma Alanını Şablon Paketi Olarak Dışa Aktar',kbd:'',fn:exportTemplatePack},
+    {cat:'Mağaza',lbl:'📥 Özel Şablon Paketi Yükle (.pylab-paket.json)',kbd:'',fn:()=>$('#packFileIn').click()},
+    {cat:'Eklenti',lbl:'📝 Aktif Dosyaya Otomatik Docstring Ekle',kbd:'',fn:applyAutoDocstringToActive},
     {cat:'Paylaş',lbl:'🔗 Aktif Dosyayı Linkle Paylaş',kbd:'',fn:shareCurrentFile},
     {cat:'Rapor',lbl:'📄 Lab Ödev Teslim Raporu (PDF)',kbd:'',fn:openReportModal},
     {cat:'Uzak Erişim',lbl:'☁️ Uzak Erişim Panelini Aç',kbd:'',fn:()=>openSidebarView('remote',false)},
@@ -6840,6 +9073,14 @@ document.addEventListener('keydown',e=>{
     toast('✔ Kaydedildi (tarayıcı belleği)');return;
   }
   if(e.key==='Escape'){
+    if(!$('#projInstallModal').hidden){e.preventDefault();closeProjectInstallModal();return}
+    if(!$('#licenseModal').hidden){e.preventDefault();closeLicenseModal();return}
+    if(!$('#storeModal').hidden){
+      e.preventDefault();
+      if(storePreviewProjId)closeStorePreview();
+      else closeStoreModal();
+      return;
+    }
     if(!$('#cmdModal').hidden){e.preventDefault();closeCmdPalette();return}
     if(!$('#keyModal').hidden){e.preventDefault();closeKeyModal();return}
     if(!$('#repModal').hidden){e.preventDefault();closeReportModal();return}
@@ -6849,6 +9090,8 @@ document.addEventListener('keydown',e=>{
     if(!$('#flowchartModal').hidden){e.preventDefault();closeFlowchartModal();return}
     if(!$('#zipImportModal').hidden){e.preventDefault();closeZipImportModal();return}
     if(!$('#diffModal').hidden){e.preventDefault();closeDiffModal();return}
+    if(!$('#mobileMenuSheet').hidden){e.preventDefault();closeMobileMenuSheet();return}
+    if(document.body.classList.contains('mob-sb-open')){e.preventDefault();closeMobileDrawer();return}
     if(!setPop.hidden){e.preventDefault();toggleSetPop(false);return}
     if(!$('#findBox').hidden&&document.activeElement!==ed){e.preventDefault();closeFind();return}
     if(zenOn){e.preventDefault();toggleZen(false);return}
@@ -6859,7 +9102,10 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowRight'){e.preventDefault();traceState.idx=Math.min(traceState.steps.length-1,traceState.idx+1);renderTraceStep()}
   else if(e.key==='Escape'){e.preventDefault();closeTrace()}
 });
-window.addEventListener('resize',()=>{if(wordWrap)edIDE.refresh();scheduleMinimap()});
+window.addEventListener('resize',()=>{
+  if(!isMobileView()){closeMobileDrawer();closeMobileMenuSheet()}
+  if(wordWrap)edIDE.refresh();scheduleMinimap();
+});
 window.addEventListener('beforeunload',()=>{
   try{saveAll()}catch(e){}
   try{
@@ -6876,9 +9122,18 @@ window.addEventListener('beforeunload',()=>{
 
 function updateEngine(){
   const el=$('#engine');
+  if(engineMode==='pyodide'){
+    if(pyoState.instance){el.textContent='🧪 Pyodide hazır';el.className='engine pyo';return true}
+    el.textContent='🧪 Pyodide (Hazır)';el.className='engine pyo';return true;
+  }
+  if(pyoState.instance&&engineMode==='auto'){
+    el.textContent='✅ Skulpt + Pyodide';el.className='engine ok';return true;
+  }
   if(engineReady()){el.textContent='✅ Python hazır';el.className='engine ok';return true}
   return false;
 }
+$('#engineMode').onchange=e=>setEngineMode(e.target.value,false);
+$('#stEngine').onclick=cycleEngineMode;
 (function initEngine(){
   let tries=0;
   const iv=setInterval(()=>{
@@ -6898,6 +9153,9 @@ applySidebar(!!store.get('pylab-sidebar',false));
 loadFiles();
 checkShareHash();
 showPanel('console');
+if(isMobileView()){document.body.classList.remove('mob-panel-open');syncMobileNavActive()}
+setEngineMode('auto',true);
+syncLicenseAndPluginUI();
 initPwa();
 </script>
 </body>

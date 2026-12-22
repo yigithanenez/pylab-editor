@@ -25,6 +25,28 @@
 - [x] **Duyarlı Başlık Çubuğu Cilası:** Geniş/dar dizüstü ekranlarında `Komut Paleti...` çubuğunun sağ düğmelerle çakışmaması için `flex` yerleşim iyileştirmesi
 - [x] Statik, birim (Store + Deflate ZIP, LCS Diff, PNG başlıkları) ve canlı tarayıcı testleri (0 JS konsol hatası)
 
-## Faz 8 — Gelecek Fikirler (başlanmadı)
-- [ ] Öğretmen için laboratuvar ödev/otomatik test paketi içe aktarma
-- [ ] Gerçek laboratuvar bilgisayarlarında (Edge/Chrome) çevrimdışı PWA saha testi
+## Faz 8 — Hibrit Veri Bilimi Motoru (Pyodide WebAssembly) & Tam Mobil Uyum
+- [x] **Hibrit Motor Yönlendirici (`⚡ Otomatik` / `🐍 Skulpt` / `🧪 Pyodide`):** Skulpt 1.2.0 anında varsayılan kalır; `numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn` veya `numba` algılandığında Pyodide v0.27.5 CDN’den tembel (lazy) yüklenir
+- [x] **Tam Veri Bilimi Desteği:** `pyodide.loadPackage(...)` + `seaborn` için `micropip`, `/home/pyodide/` çalışma alanı senkronizasyonu, yerel `setStdout`/`setStderr` UTF-8 akışı, `builtins.input` ve Türkçe Hata Tercümanı entegrasyonu
+- [x] **Matplotlib & Seaborn → `📊 GRAFİK` PNG Köprüsü:** `Agg` arka ucu ve `plt.show()` yaması ile yüksek DPI PNG çıktıları, otomatik sekme geçişi ve **`📥 SVG / PNG İndir`** desteği
+- [x] **`numba` Uyumluluk Katmanı:** Saf Python `@jit`, `@njit`, `@vectorize`, `@guvectorize`, `prange` ve `typed.List` + konsolda dürüst Türkçe bilgi bandı
+- [x] **`📚 Kütüphaneler` & IntelliSense:** Yeni **`🧪 Veri Bilimi & Bilimsel (Pyodide)`** kategorisi (6 kart), `Pyodide` / `Uyumluluk` rozetleri, deyimsel `+ import`, çalışır Türkçe örnekler ve `np.`/`pd.`/`plt.`/`sns.`/`scipy.`/`numba.` tamamlama
+- [x] **Tam Mobil & Tablet Duyarlı Arayüz (`< 768px`):** Sabit alt gezinme çubuğu (`#mobileNav`), Python hızlı tuş şeridi (`#mobileKeys`), soldan açılır çekmece kenar çubuğu (`#sbBackdrop`, `✕`), hızlı menü (`#mobileMenuSheet`), `96vw` modallar ve sıfır yatay taşma
+- [x] **`sw.js` v8:** `pypi.org`, `files.pythonhosted.org` ve `/pyodide/` önbellek dışı bırakıldı
+- [x] Statik, birim ve canlı tarayıcı testleri (Skulpt regresyon + 6/6 Pyodide veri bilimi paketi + `390×844` mobil, 0 JS konsol hatası)
+
+## Faz 9 — WordPress Tarzı Proje & Eklenti Mağazası (`🏪 Mağaza`) ve Pro Lisanslama Mimarisi
+- [x] **Mağaza Arayüzü (`#storeModal`):** Etkinlik çubuğu `🏪`, mobil `#mobileMenuSheet`, Hoş Geldiniz ekranı ve Komut Paleti (`Ctrl+Shift+P`) bağlantıları; canlı arama ve 7 filtre hapı (`Tümü`, `🆓 Ücretsiz`, `⭐ Pro`, `📊 Veri Bilimi`, `🛡️ Siber Güvenlik`, `🎓 Otomasyon & Ders`, `🔌 Eklentiler`)
+- [x] **6 Çok Dosyalı Hazır Türkçe Proje (17 `.py` dosyası, tamamı `analyzePython` 100/100 A+):**
+  - Ücretsiz: `🎓 Öğrenci Not & Karne Otomasyonu` (Skulpt), `🛡️ Siber Güvenlik Araç Seti` (Skulpt), `📊 Satış & Veri Analizi Paneli` (Pyodide)
+  - Pro: `📈 Bilimsel İstatistik & Regresyon Laboratuvarı` (Pyodide + SciPy + Seaborn), `🧮 Gelişmiş Matris & Fizik Simülatörü` (Skulpt + SVG Grafik), `⚡ Yüksek Performanslı Monte Carlo & Numba Paketi` (Pyodide + Numba)
+- [x] **Çok Dosyalı Pyodide Algılaması (`detectWorkspacePyodidePackages`):** Yardımcı çalışma alanı `.py` dosyalarındaki `numpy`/`pandas`/`scipy`/`matplotlib`/`seaborn`/`numba` içe aktarımlarını özyinelemeli tespit eder
+- [x] **2 Çalışma Alanı Eklentisi (`pylab-plugins`):** `📝 Otomatik Docstring & Yorum Eklentisi` (Ücretsiz) ve `🎨 Özel PDF Kurumsal Kapak Eklentisi` (Pro)
+- [x] **Önizleme & 1-Tık Kurulum (`#projInstallModal`):** Mağaza içi dosya sekmeli kod önizleme, `➕ Mevcut dosyalara ekle` / `🚀 Yeni çalışma alanı olarak aç`
+- [x] **Pro Lisanslama & Ödeme Kancası (`#licenseModal`):** Yapılandırılabilir `PYLAB_CHECKOUT_URL` sabiti (Shopier / Iyzico / LemonSqueezy / Gumroad), deterministik sağlama doğrulaması, **`🧪 Demo Pro Anahtarı Dene`** (`PYLAB-PRO-2026-CMYO`), `localStorage`’da yalnızca `pylab-license` durum bayrağı (ham anahtar saklanmaz) ve `Ücretsiz Plana Dön`
+- [x] **`.pylab-paket.json` Dışa / İçe Aktarma:** Çalışma alanını özel şablon paketi olarak indirip geri yükleme
+- [x] **`sw.js` v9** & tam mobil uyum (`390×844` tek sütun kartlar, sıfır yatay taşma, 0 JS konsol hatası)
+
+## Faz 10 — Gelecek Fikirler (başlanmadı)
+- [ ] Gerçek ödeme sağlayıcısı (`PYLAB_CHECKOUT_URL`) ve öğretmen ödev/otomatik test paketi entegrasyonu
+- [ ] Gerçek laboratuvar bilgisayarlarında (Edge/Chrome) ve telefonlarda saha testi

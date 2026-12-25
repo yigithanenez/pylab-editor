@@ -4464,7 +4464,11 @@ function deleteFile(id){
 function startRename(id,where){renamingId=id;renamingIn=where;renderAll()}
 function commitRename(id,val){
   const t=files.find(x=>x.id===id);renamingId=null;
-  if(t&&val!=null&&String(val).trim())t.name=uniqueName(val,id);
+  if(t&&val!=null&&String(val).trim()){
+    const gh=t.remote&&t.remote.kind==='github',old=t.name;
+    t.name=uniqueName(val,id,gh);
+    if(gh&&t.name!==old)markGithubRename(t);
+  }
   renderAll();saveAll();renderBreadcrumbs(ed.value,ed.selectionStart||0);
 }
 function bindRename(root){
@@ -6277,7 +6281,9 @@ function openRemoteTab({name,code,remote}){
     if(match.dirty&&!confirm(`“${match.name}” sekmesinde kaydedilmemiş değişiklikler var. Uzaktaki sürümle değiştirilsin mi?`)){
       openFile(match.id);return match.id;
     }
-    match.code=code;match.origCode=code;match.dirty=false;match.remote=remote;
+    match.code=code;match.origCode=code;match.dirty=false;
+    if(remote.kind==='github'&&match.remote.newPath)remote.newPath=match.remote.newPath;
+    match.remote=remote;
     const wasActive=activeId===match.id;
     if(wasActive){edIDE.setValue(code);renderAll();runAnalysis(code)}
     else openFile(match.id);
@@ -6441,6 +6447,36 @@ function createNewGithubFile(){
   });
   toast('➕ Yeni uzak dosya sekmede açıldı. Kaydetmek için Commit & Push yapın.');
 }
+/* Yeniden adlandırma depoya bir sonraki Commit & Push ile tek commit olarak yansır. */
+function markGithubRename(f){
+  const r=f.remote,np=r.path.slice(0,r.path.lastIndexOf('/')+1)+f.name;
+  if(!r.sha){r.path=np;return}
+  if(np===r.path){delete r.newPath;return}
+  r.newPath=np;
+  toast('✎ Depoda da değişmesi için Commit & Push yapın.');
+}
+async function pushGithubRename(r,newPath,message,code){
+  const base=`/repos/${encodeURIComponent(r.owner)}/${encodeURIComponent(r.repo)}/git`,br=encodeGithubPath(r.branch);
+  const get=p=>ghApiFetch(base+p,{cache:'no-store'});
+  const send=(method,p,body)=>ghApiFetch(base+p,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const conflict=()=>Object.assign(new Error('Çakışma (409): Dosya veya dal GitHub üzerinde değişmiş. Önce "Yenile (Pull)" yapıp tekrar deneyin.'),{status:409});
+  const head=(await get('/ref/heads/'+br)).object.sha;
+  const baseTree=(await get('/commits/'+head)).tree.sha;
+  const tree=await get(`/trees/${baseTree}?recursive=1`);
+  if(tree.truncated)throw new Error('Repo çok büyük olduğu için dosya buradan yeniden adlandırılamıyor.');
+  const cur=tree.tree.find(x=>x.path===r.path);
+  if(!cur||cur.sha!==r.sha)throw conflict();
+  if(tree.tree.some(x=>x.path===newPath))throw new Error(`Depoda “${newPath}” zaten var. Başka bir ad seçin.`);
+  const blob=await send('POST','/blobs',{content:utf8ToBase64(code),encoding:'base64'});
+  const nt=await send('POST','/trees',{base_tree:baseTree,tree:[
+    {path:newPath,mode:cur.mode,type:'blob',sha:blob.sha},
+    {path:r.path,mode:cur.mode,type:'blob',sha:null}
+  ]});
+  const commit=await send('POST','/commits',{message,tree:nt.sha,parents:[head]});
+  try{await send('PATCH','/refs/heads/'+br,{sha:commit.sha,force:false})}
+  catch(err){throw err.status===422?conflict():err}
+  return blob.sha;
+}
 function openGhCommitModal(){
   const f=getActive();
   if(!f||!f.remote||f.remote.kind!=='github'){
@@ -6455,8 +6491,8 @@ function openGhCommitModal(){
       $('#ghToken').focus();return;
     }
   }
-  $('#ghCommitMeta').textContent=`${f.remote.owner}/${f.remote.repo} (${f.remote.branch}) → ${f.remote.path}`;
-  $('#ghCommitMsg').value=f.remote.sha?`${f.name} güncellendi`:`${f.name} eklendi`;
+  $('#ghCommitMeta').textContent=`${f.remote.owner}/${f.remote.repo} (${f.remote.branch}) → ${f.remote.path}${f.remote.newPath?` ⇒ ${f.remote.newPath}`:''}`;
+  $('#ghCommitMsg').value=f.remote.newPath?`${f.remote.path} → ${f.remote.newPath} olarak yeniden adlandırıldı`:f.remote.sha?`${f.name} güncellendi`:`${f.name} eklendi`;
   $('#ghCommitModal').hidden=false;
   $('#ghCommitMsg').focus();$('#ghCommitMsg').select();
 }
@@ -6468,18 +6504,27 @@ async function performGithubPush(){
   const r=f.remote;
   const btn=$('#ghCommitConfirm');btn.disabled=true;btn.textContent='⏳ Gönderiliyor...';
   try{
-    const payload={
-      message,
-      content:utf8ToBase64(ed.value),
-      branch:r.branch
-    };
-    if(r.sha)payload.sha=r.sha;
-    const res=await ghApiFetch(`/repos/${encodeURIComponent(r.owner)}/${encodeURIComponent(r.repo)}/contents/${encodeGithubPath(r.path)}`,{
-      method:'PUT',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload)
-    });
-    if(res&&res.content&&res.content.sha)r.sha=res.content.sha;
+    if(r.newPath){
+      const from=r.path,to=r.newPath;
+      r.sha=await pushGithubRename(r,to,message,ed.value);
+      r.path=to;delete r.newPath;
+      if(remoteState.gh.owner===r.owner&&remoteState.gh.repo===r.repo&&remoteState.gh.branch===r.branch){
+        remoteState.gh.tree=remoteState.gh.tree.filter(x=>x.path!==from);
+      }
+    }else{
+      const payload={
+        message,
+        content:utf8ToBase64(ed.value),
+        branch:r.branch
+      };
+      if(r.sha)payload.sha=r.sha;
+      const res=await ghApiFetch(`/repos/${encodeURIComponent(r.owner)}/${encodeURIComponent(r.repo)}/contents/${encodeGithubPath(r.path)}`,{
+        method:'PUT',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload)
+      });
+      if(res&&res.content&&res.content.sha)r.sha=res.content.sha;
+    }
     f.code=ed.value;f.origCode=ed.value;f.dirty=false;
     renderAll();saveAll();
     closeGhCommitModal();

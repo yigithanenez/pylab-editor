@@ -4158,10 +4158,11 @@ function createCodeIDE(cfg){
 
 /* ================= PyLab: Dosyalar, Sekmeler, Anahat, Breadcrumbs ================= */
 const ed=$('#ed'),edShell=$('#edShell');
-let files=[],openIds=[],activeId=null,fileSeq=1,renamingId=null,curPanel='console',curAct='explorer',lastOutline=[];
+let files=[],openIds=[],activeId=null,fileSeq=1,renamingId=null,renamingIn='list',filesLoaded=false,curPanel='console',curAct='explorer',lastOutline=[];
 const getActive=()=>files.find(f=>f.id===activeId)||null;
 function getActiveTabName(){const f=getActive();return f?f.name:'main.py'}
 function saveAll(){
+  if(!filesLoaded)return; // açılışta dosyalar yüklenmeden kaydın üzerine boş liste yazılmasın
   const f=getActive();if(f)f.code=ed.value;
   store.set('pylab-files',{v:1,seq:fileSeq,active:activeId,open:openIds,files:files.map(({id,name,code})=>({id,name,code}))});
 }
@@ -4387,7 +4388,7 @@ function renderTabs(){
     }
     const t=files.find(f=>f.id===id);if(!t)return'';
     const on=id===activeId;
-    const inner=renamingId===id
+    const inner=renamingId===id&&renamingIn==='tabs'
       ?`<input type="text" class="ed-tab-inp" data-ren="${id}" value="${esc(t.name)}" aria-label="Dosya adı">`
       :`<span class="ed-tab-nm">${fileIcon(t)} ${esc(t.name)}</span>${t.dirty?'<span class="ed-tab-dot" title="Kaydedilmemiş değişiklik (Ctrl+S)">●</span>':''}<button type="button" class="ed-tab-x" data-close="${id}" title="Sekmeyi kapat (dosya silinmez)" aria-label="${esc(t.name)} sekmesini kapat">×</button>`;
     const tip=t.remote?fileRemoteTitle(t)+' · Yeniden adlandırmak için çift tıkla':'Geçmek için tıkla · Yeniden adlandırmak için çift tıkla';
@@ -4400,7 +4401,7 @@ function renderExplorer(){
   if(!files.length){el.innerHTML='<p class="empty-note">Dosya yok. “+” ile yeni dosya aç.</p>';return}
   el.innerHTML=files.map(f=>{
     const on=f.id===activeId,op=openIds.includes(f.id);
-    const inner=renamingId===f.id
+    const inner=renamingId===f.id&&renamingIn==='list'
       ?`<input type="text" class="ren" data-ren="${f.id}" value="${esc(f.name)}" aria-label="Dosya adı">`
       :`<span>${fileIcon(f)}</span><span class="fn" title="${esc(fileRemoteTitle(f))}">${esc(f.name)}</span>${f.dirty?'<span class="dirty" title="Değiştirildi">●</span>':''}<span class="fx"><button type="button" data-rename="${f.id}" title="Yeniden adlandır">✎</button><button type="button" data-del="${f.id}" title="Sil">🗑</button></span>`;
     return `<div class="file${on?' on':''}${op?' open':''}" role="option" aria-selected="${on}" tabindex="0" data-fid="${f.id}">${inner}</div>`;
@@ -4459,6 +4460,8 @@ function deleteFile(id){
   if(!files.length){activeId=null;openWelcome();return}
   if(wasActive){activeId=null;openFile(openIds.find(x=>x!==WELCOME_ID)||files[0].id)}else{renderAll();saveAll()}
 }
+// Ad kutusu yalnızca tek yerde (sekme ya da dosya listesi) açılır; iki kutu odağı birbirinden çalıp işlemi iptal ediyordu.
+function startRename(id,where){renamingId=id;renamingIn=where;renderAll()}
 function commitRename(id,val){
   const t=files.find(x=>x.id===id);renamingId=null;
   if(t&&val!=null&&String(val).trim())t.name=uniqueName(val,id);
@@ -4483,29 +4486,29 @@ $('#edTabs').addEventListener('click',e=>{
 });
 $('#edTabs').addEventListener('dblclick',e=>{
   const tb=e.target.closest('[data-tid]');if(!tb||e.target.closest('[data-close]')||tb.dataset.tid===WELCOME_ID)return;
-  renamingId=tb.dataset.tid;renderAll();
+  startRename(tb.dataset.tid,'tabs');
 });
 bindRename($('#edTabs'));
 $('#fileList').addEventListener('click',e=>{
   const del=e.target.closest('[data-del]');if(del){e.stopPropagation();deleteFile(del.dataset.del);return}
-  const rn=e.target.closest('[data-rename]');if(rn){e.stopPropagation();renamingId=rn.dataset.rename;renderAll();return}
+  const rn=e.target.closest('[data-rename]');if(rn){e.stopPropagation();startRename(rn.dataset.rename,'list');return}
   if(e.target.closest('input[data-ren]'))return;
   const f=e.target.closest('[data-fid]');if(f)openFile(f.dataset.fid);
 });
 $('#fileList').addEventListener('dblclick',e=>{
   const f=e.target.closest('[data-fid]');if(!f||e.target.closest('button'))return;
-  renamingId=f.dataset.fid;renderAll();
+  startRename(f.dataset.fid,'list');
 });
 $('#fileList').addEventListener('keydown',e=>{
   const f=e.target.closest('[data-fid]');if(!f||e.target.closest('input'))return;
   if(e.key==='Enter'){e.preventDefault();openFile(f.dataset.fid)}
-  else if(e.key==='F2'){e.preventDefault();renamingId=f.dataset.fid;renderAll()}
+  else if(e.key==='F2'){e.preventDefault();startRename(f.dataset.fid,'list')}
   else if(e.key==='Delete'){e.preventDefault();deleteFile(f.dataset.fid)}
 });
 bindRename($('#fileList'));
 
 function loadFiles(){
-  const s=store.get('pylab-files',null);
+  const s=store.get('pylab-files',null);filesLoaded=true;
   if(s&&Array.isArray(s.files)){
     const seen=new Set();
     files=s.files.filter(f=>f&&typeof f.name==='string').map((f,i)=>{let id=String(f.id||'f'+(i+1));while(seen.has(id))id+='x';seen.add(id);const c=typeof f.code==='string'?f.code:'';return{id,name:f.name,code:c,origCode:c,dirty:false}});

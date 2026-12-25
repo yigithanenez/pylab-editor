@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-25 (Hata düzeltmesi — Dosya yeniden adlandırma)
+- Açık bir dosyada `✎`, çift tık veya `F2` ile yeniden adlandırma başlatıldığında ad kutusunun anında kapanması giderildi. Kutu artık yalnızca işlemin başlatıldığı yerde (sekme veya dosya listesi) açılır.
+- Yeni adın sayfa yenilenince kaybolması giderildi: açılışta `saveAll()`, dosyalar yüklenmeden çalışıp `pylab-files` kaydını boş listeyle eziyordu (`filesLoaded` koruması).
+
 ## 2026-12-22 (Faz 9.1 — Projeksiyon / Tam Ekran Çözünürlük Uyumu & Ayrı Mobil Duyarlılık Kuralları)
 - **Projeksiyon & Sınıf Ekranı Kırılımları (`1920×1080` @ %125–%150 DPI, `1366×768`, `1280×720`, `1024×768`, `:fullscreen` / F11):**
   - `html, body` ve `:fullscreen` için `100dvh` + `overflow-x: clip` kök kabuk koruması eklendi; `zoom` hilesi kullanılmadan imleç, IntelliSense ve akış şeması koordinatları korundu.
